@@ -1,6 +1,6 @@
 <!DOCTYPE html><body><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
 import {abrojo,costronD,velo,barco,title,MODELS,cart,GOODS,THREE,seed} from './modelos.js';
-const PX=64,SS=2,K=.8; // px por casilla, supersampling, proyección vertical
+const PX=96,SS=2,K=.8; // px por casilla, supersampling, proyección vertical
 const R=new THREE.WebGLRenderer({antialias:false,alpha:true});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.setClearColor(0,0);
 const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
 function setCam(l,r,t,b){cam.position.set(0,50,0);cam.up.set(0,0,-1);cam.lookAt(0,0,0);cam.updateMatrixWorld();
@@ -8,7 +8,7 @@ function setCam(l,r,t,b){cam.position.set(0,50,0);cam.up.set(0,0,-1);cam.lookAt(
   const P=new THREE.Matrix4().makeOrthographic(l,r,t,b,.1,100);const Sh=new THREE.Matrix4().set(1,0,0,0, 0,1,K,K*50, 0,0,1,0, 0,0,0,1);cam.projectionMatrix.copy(P).multiply(Sh);cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert()}
 const dirs=[];const sun=new THREE.Vector3(-.62,1,.52).normalize();
 for(let i=0;i<10;i++){const a=i*2.4,r=.05*Math.sqrt(i/10);dirs.push([sun.clone().add(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r)).normalize(),'#fff0d6',2.55/10])}
-for(let i=0;i<26;i++){const u=(i+.5)/26,y=Math.sqrt(1-u*.94),r=Math.sqrt(1-y*y),a=i*2.39996;dirs.push([new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r+.12).normalize(),'#cfe2f2',1.5/26])}
+for(let i=0;i<34;i++){const u=(i+.5)/34,y=Math.sqrt(1-u*.94),r=Math.sqrt(1-y*y),a=i*2.39996;dirs.push([new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r+.12).normalize(),'#cfe2f2',1.5/34])}
 window.bake=(name,w,h,fn)=>{
   const sc=new THREE.Scene(),g=new THREE.Group();seed(7);fn(g);sc.add(g);g.updateMatrixWorld(true);
   const bb=new THREE.Box3().setFromObject(g),H=Math.max(.3,bb.max.y);
@@ -16,14 +16,16 @@ window.bake=(name,w,h,fn)=>{
   const W=Math.ceil((r-l)*PX),Hh=Math.ceil((t-b)*PX),W2=W*SS,H2=Hh*SS;setCam(l,l+W/PX,t,t-Hh/PX);
   const rt=new THREE.WebGLRenderTarget(W2,H2,{type:THREE.HalfFloatType,samples:0});
   const plane=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshLambertMaterial({color:'#fff'}));plane.rotation.x=-Math.PI/2;plane.receiveShadow=true;plane.userData.p=1;
-  const L=new THREE.DirectionalLight(0xffffff,1);L.castShadow=true;L.shadow.mapSize.set(1024,1024);const q=Math.max(w,H,2)*1.25+.6;Object.assign(L.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:.1,far:40});L.shadow.bias=-.0008;L.shadow.normalBias=.015;sc.add(L,L.target);L.target.position.set(0,H*.3,0);
+  const L=new THREE.DirectionalLight(0xffffff,1);L.castShadow=true;L.shadow.mapSize.set(1536,1536);const q=Math.max(w,H,2)*1.25+.6;Object.assign(L.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:.1,far:40});L.shadow.bias=-.0006;L.shadow.normalBias=.012;sc.add(L,L.target);L.target.position.set(0,H*.3,0);
   const hid=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
   const A=new Float32Array(W2*H2*4),B=new Float32Array(W2*H2),buf=new Uint16Array(W2*H2*4),f=THREE.DataUtils.fromHalfFloat;
   const LUT=window.LUT||(window.LUT=(()=>{const a=new Float32Array(65536);for(let i=0;i<65536;i++)a[i]=f(i);return a})());
   const obj=[];g.traverse(o=>o.isMesh&&obj.push(o));const ms=obj.map(o=>o.material);let flat=0;R.setRenderTarget(rt);
-  for(const[d,c,I]of dirs){L.position.copy(d).multiplyScalar(18).add(L.target.position);L.color.set(c);L.intensity=I*Math.PI/2.2;
+  const ph=[...new Set(ms)].filter(m=>m.isMeshPhongMaterial).map(m=>[m,m.specular.r]);/* el cielo apenas da brillo: si no, los tejados planos se lavan */
+  for(const[d,c,I]of dirs){for(const[m,v]of ph)m.specular.setScalar(I<.1?v*.10:v);L.position.copy(d).multiplyScalar(18).add(L.target.position);L.color.set(c);L.intensity=I*Math.PI/2.2;
     sc.remove(plane);R.shadowMap.autoUpdate=true;R.shadowMap.needsUpdate=true;R.clear();R.render(sc,cam);R.readRenderTargetPixels(rt,0,0,W2,H2,buf);for(let i=0;i<A.length;i++)A[i]+=LUT[buf[i]]/((i&3)===3?dirs.length:1);
     R.shadowMap.autoUpdate=false;sc.add(plane);obj.forEach(o=>{if(!o.material.transparent)o.material=hid;else o.visible=false});R.clear();R.render(sc,cam);R.readRenderTargetPixels(rt,0,0,W2,H2,buf);for(let i=0;i<B.length;i++)B[i]+=LUT[buf[i*4+1]];obj.forEach((o,i)=>{o.material=ms[i];o.visible=true});flat+=0}
+  for(const[m,v]of ph)m.specular.setScalar(v);
   // luz emitida
   sc.remove(plane);const bl=new THREE.MeshBasicMaterial({color:0});obj.forEach((o,i)=>{const gl=ms[i].userData&&ms[i].userData.glow;if(ms[i].transparent&&!gl){o.visible=false;return}o.material=gl?new THREE.MeshBasicMaterial({color:gl}):bl});const E=new Uint16Array(W2*H2*4);R.clear();R.render(sc,cam);R.readRenderTargetPixels(rt,0,0,W2,H2,E);
   let mx=0;for(let i=0;i<B.length;i++)if(B[i]>mx)mx=B[i];
@@ -31,7 +33,7 @@ window.bake=(name,w,h,fn)=>{
   for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){let c=[0,0,0],a=0,sh=0,e=[0,0,0];for(let j=0;j<SS;j++)for(let i=0;i<SS;i++){const k=((Hh-1-y)*SS+j)*W2+x*SS+i;for(let n=0;n<3;n++){c[n]+=A[k*4+n];e[n]+=LUT[E[k*4+n]]}a+=A[k*4+3];sh+=1-Math.min(1,B[k]/mx)}const n=SS*SS;a/=n;sh=Math.min(.62,sh/n*.8);const T=a+sh*(1-a),o=(y*W+x)*4;if(T>0.004){for(let k=0;k<3;k++){const v=s(Math.min(1,tone(c[k]/n/Math.max(a,.001))));out.data[o+k]=255*(v*a+[.10,.13,.22][k]*sh*(1-a))/T}out.data[o+3]=255*T}
     const l=Math.max(...e)/n;if(l>.01){any=1;for(let k=0;k<3;k++)em.data[o+k]=255*s(Math.min(1,e[k]/n/l));em.data[o+3]=255*Math.min(1,s(l))}}
   const cv=document.createElement('canvas');cv.width=W;cv.height=Hh;const cx=cv.getContext('2d');cx.putImageData(out,0,0);const u=cv.toDataURL('image/png');let ue='';if(any){cx.clearRect(0,0,W,Hh);cx.putImageData(em,0,0);ue=cv.toDataURL('image/png')}
-  rt.dispose();return{name,w,h,W,H:Hh,ox:-l*PX,oy:t*PX,u,ue}};
+  rt.dispose();return{name,px:PX,w,h,W,H:Hh,ox:-l*PX,oy:t*PX,u,ue}};
 window.titleImg=()=>{const S=1500,sc=new THREE.Scene(),g=title();sc.add(g);const pc=new THREE.PerspectiveCamera(30,1,.1,100);pc.position.set(0,9.4,17.6);pc.lookAt(0,5.1,0);
   const rt=new THREE.WebGLRenderTarget(S,S,{type:THREE.HalfFloatType,samples:4}),A=new Float32Array(S*S*4),buf=new Uint16Array(S*S*4);R.setRenderTarget(rt);
   const L=new THREE.DirectionalLight(0xffffff,1);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:.1,far:50});L.shadow.bias=-.0008;L.shadow.normalBias=.02;sc.add(L,L.target);R.shadowMap.autoUpdate=true;const LUT=window.LUT;
@@ -41,5 +43,5 @@ window.titleImg=()=>{const S=1500,sc=new THREE.Scene(),g=title();sc.add(g);const
   x.fillStyle='#0c4552';x.fillRect(0,0,S,S);const gr=x.createRadialGradient(S/2,S*.62,S*.2,S/2,S*.62,S*.62);gr.addColorStop(0,'#2f98a0');gr.addColorStop(.55,'#155f6c');gr.addColorStop(1,'#0c4552');x.fillStyle=gr;x.fillRect(0,0,S,S);let r=9;const rn=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<220;i++){x.fillStyle='rgba(255,255,255,'+(.25+rn()*.7)+')';x.beginPath();x.arc(rn()*S,rn()*S*.75,.7+rn()*1.8,0,7);x.fill()}
   for(const[X,Y,Q,c1,c2]of[[1010,330,62,'#ffd98a','#c9803a'],[430,470,24,'#f3b0c8','#a04a78']]){const m=x.createRadialGradient(X-Q*.4,Y+Q*.1,Q*.1,X,Y,Q*1.1);m.addColorStop(0,c1);m.addColorStop(1,c2);x.fillStyle=m;x.beginPath();x.arc(X,Y,Q,0,7);x.fill()}
   x.shadowColor='#7fe0dc';x.shadowBlur=70;x.drawImage(t,0,0);x.shadowBlur=0;x.drawImage(t,0,0);return cv.toDataURL('image/jpeg',.88)};
-window.names=()=>Object.keys(MODELS);const EX={abrojo:[1,abrojo],costron:[1.5,costronD],velo:[1,velo],barco:[1.6,barco]};window.one=n=>{const q=n.match(/^(abrojo|costron|velo|barco)_(\d)$/);if(q)return bake(n,EX[q[1]][0],EX[q[1]][0],EX[q[1]][1](+q[2]));if(n.startsWith('car_')){const[,g,d]=n.split('_');return bake(n,1,1,cart(g,+d))}const[w,h,f]=MODELS[n];return bake(n,w,h,f)};window.goods=GOODS;window.ready=1;
+window.names=()=>Object.keys(MODELS);const EX={abrojo:[1,abrojo],costron:[1.5,costronD],velo:[1,velo],barco:[1.6,barco]};window.one=n=>{const q=n.match(/^(abrojo|costron|velo|barco)_(\d)$/);if(q)return bake(n,EX[q[1]][0],EX[q[1]][0],EX[q[1]][1](+q[2]));if(n.startsWith('car_')){const[,g,d]=n.split('_');return bake(n,1,1,cart(g,+d))}const[w,h,f]=MODELS[n];return bake(n,w,h,f)};window.goods=GOODS;window.PX=PX;window.ready=1;
 </script></body>

@@ -12,11 +12,11 @@ from playwright.sync_api import sync_playwright
 os.makedirs('out',exist_ok=True)
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-sv=http.server.ThreadingHTTPServer(('127.0.0.1',8123),Q);threading.Thread(target=sv.serve_forever,daemon=True).start()
+sv=http.server.ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('PUERTO','8123'))),Q);threading.Thread(target=sv.serve_forever,daemon=True).start()
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path=os.environ.get('CHROME'),args=['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     pg=b.new_page();pg.on('console',lambda m:print('C',m.text[:200]) if m.type=='error' else None);pg.on('pageerror',lambda e:print('E',e))
-    pg.goto('http://127.0.0.1:8123/bake.html');pg.wait_for_function('window.ready',timeout=20000)
+    pg.goto(f'http://127.0.0.1:{sv.server_port}/bake.html');pg.wait_for_function('window.ready',timeout=20000)
     if sys.argv[1:]==['title']:
         pg.evaluate("one('mata0')");open('out/title.jpg','wb').write(base64.b64decode(pg.evaluate('titleImg()').split(',')[1]));os._exit(0)
     ns=sys.argv[1:] or pg.evaluate('names()')+[f'car_{g}_{d}' for g in pg.evaluate('goods') for d in range(8)]+[f'abrojo_{i}' for i in range(4)]+[f'costron_{i}' for i in range(8)]+[f'velo_{i}' for i in range(3)]+[f'barco_{i}' for i in range(8)]

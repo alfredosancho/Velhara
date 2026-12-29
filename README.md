@@ -20,7 +20,9 @@ Y después, abrir <http://localhost:8000>.
 
 - **Logística:** todo viaja en carretas por las calles que trazas, o en barcaza entre puertos.
 - **Producción:** diez recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
-- **Civilización:** 24 tecnologías, cuatro etapas y una decisión de gobierno en cada salto.
+- **Civilización:** 26 tecnologías, cuatro etapas y una decisión de gobierno en cada salto.
+- **Energía:** turbinas, placas solares, geotermia y reactores que hay que refrigerar con agua. La que sobra acelera la industria.
+- **Expediciones:** la nave abre la niebla por donde pasa.
 - **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
 - **La Costra:** una amenaza que se puede contener con defensas y terminar curando sus nidos. También se puede desactivar.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
@@ -48,6 +50,9 @@ En `js/velhara.js`, los datos están al principio:
 - `T`: tecnologías. `ERA` y `CIV`: etapas y decisiones.
 - `GOALS`: objetivos. `EV`: sucesos. `RUIN`: la historia de las ruinas.
 - `ENM`: criaturas de la Costra.
+- `reactor()`: calor, parada automática y fusión del reactor. `SOL`: rendimiento de las placas en cada estación.
+
+El mundo mide 184×184 casillas de paisaje. Las partidas de versiones anteriores (`v` menor que 5) llevan la marca `viejo`: conservan su mapa de 152×152 en el centro, con un anillo de islas nuevas alrededor. Por eso `mkGEN` y `mkWLD` mantienen las medidas antiguas y no conviene tocarlas.
 
 Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
 
