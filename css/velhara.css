@@ -20,6 +20,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 .sab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}.sab div{background:#e3eeee;border-radius:8px;padding:8px 12px}.sab b{display:block;font:400 26px/1.1 "Dela Gothic One",sans-serif}.sab span{font-size:14px;color:var(--soft)}
 .cap{margin-top:12px}.cap i,.stk i{display:block;height:12px;border-radius:6px;background:#e3eeee;overflow:hidden}.cap i b,.stk i b{display:block;height:100%}.cap span{display:block;margin-top:5px;font-size:15px}
 .stk{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:7px 10px;align-items:center;font-size:15px;font-variant-numeric:tabular-nums}.stk i{height:9px}.stk span:nth-child(4n+3),.stk span:nth-child(4n){text-align:right}
+.war{background:#fdeceb;border-radius:10px;padding:11px 13px;margin-bottom:6px}.war p{font-size:15px}.war .acts{margin-top:9px}.war .btn{flex:0 1 auto;min-height:44px;padding:6px 13px;font-size:15px;background:#fff}.war .red{background:var(--coral);color:#fff}
 .heat span{display:block;font-size:15px;margin-bottom:5px}.heat i{display:block;height:12px;border-radius:6px;background:#e3eeee;overflow:hidden}.heat i b{display:block;height:100%}
 .note{font-size:15px;margin-bottom:10px}
 .pb{position:relative;height:30px;background:#e3eeee;border-radius:6px;overflow:hidden;margin-top:6px}.pb i{position:absolute;inset:0 auto 0 0;background:var(--sun)}.pb span{position:relative;font-size:14px;font-weight:600;line-height:30px;padding-left:10px}
