@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Velhara</title>
+<meta name="claude:search" content="Velhara es un juego de estrategia y logística en español: fundas una colonia en un planeta de coral y niebla, trazas caminos, encadenas producción, investigas y eliges qué civilización quieres ser. Mapa de casillas cuadradas con edificios y paisaje modelados en 3D, estaciones, tormentas, ruinas y una gran obra final. Constructor de ciudades, colony sim, city builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/velhara.css">
+<link rel="icon" href="assets/icono-192.png">
+<link rel="apple-touch-icon" href="assets/icono-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0d3640">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Velhara">
+</head><body>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<canvas id="cv" aria-label="Mapa del planeta"></canvas>
+<div id="top"><div id="res"></div><div id="clock"><svg id="dial" viewBox="-21 -21 42 42" role="img" aria-label="Estación"></svg><button id="spd" aria-label="Velocidad">1×</button></div></div>
+<button id="goal" hidden></button>
+<button id="homeb" aria-label="Volver a la nave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d3640" stroke-width="2.500"><circle cx="12" cy="12" r="6"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></button>
+<button id="alarm" hidden></button>
+<div id="toasts" aria-live="polite"></div>
+<div id="place" hidden></div>
+<div id="sheet" hidden></div>
+<nav id="bar">
+<button data-tab="build"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V12a9 9 0 0 1 18 0v9h-6v-6H9v6z"/></svg>Construir</button>
+<button data-tab="tech"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z"/></svg>Saber</button>
+<button data-tab="folk"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21c0-6 3-8 7-8s7 2 7 8zM16 21c0-4-.6-6-2-7.600 5-1 9 1.600 9 7.600z"/></svg>Pueblo</button>
+<button data-tab="menu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v3H3zm0 5.500h18v3H3zM3 16h18v3H3z"/></svg>Menú</button>
+</nav>
+<div id="modal" hidden></div>
+<input type="file" id="file" accept=".json,application/json" hidden aria-label="Archivo de partida">
+
+<div id="title">
+<img src="assets/portada.jpg" alt="La nave de la colonia posada en un pequeño planeta de coral">
+<h1>Velhara</h1>
+<div class="w"><p>Ocho personas, una nave que ya no volverá a despegar y un planeta que parece dormido. Traza caminos, produce, aprende y decide qué civilización crece aquí.</p>
+<p id="nota" hidden style="font-size:14px;color:var(--soft)">La colonia de la primera versión, la de casillas hexagonales, no se puede continuar aquí.</p>
+<div class="acts"><button class="btn" id="cont" hidden>Continuar</button><button class="btn" id="new">Fundar la colonia</button><button class="btn alt" id="openf">Cargar partida desde un archivo</button></div>
+<p id="ferr" role="alert" hidden class="warn"></p></div>
+</div>
+
+<script src="js/piezas.js"></script>
+<script src="js/velhara.js"></script>
+</body></html>

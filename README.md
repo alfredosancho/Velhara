@@ -1,0 +1,70 @@
+# Velhara
+
+Juego de navegador en español: ocho personas llegan a un planeta de coral y niebla con una nave que ya no volverá a despegar. Traza caminos, encadena producción, aprende y decide qué civilización crece allí.
+
+Nombre, historia, mapas, criaturas y arte son propios. Funciona en móvil, tablet y ordenador, sin instalar nada.
+
+![Portada de Velhara](assets/portada.jpg)
+
+## Jugar en local
+
+Hace falta un servidor web sencillo, porque el navegador no carga bien los archivos al abrirlos directamente:
+
+```bash
+python3 -m http.server 8000
+```
+
+Y después, abrir <http://localhost:8000>.
+
+## Qué tiene
+
+- **Logística:** todo viaja en carretas por las calles que trazas, o en barcaza entre puertos.
+- **Producción:** diez recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
+- **Civilización:** 24 tecnologías, cuatro etapas y una decisión de gobierno en cada salto.
+- **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
+- **La Costra:** una amenaza que se puede contener con defensas y terminar curando sus nidos. También se puede desactivar.
+- **Partidas:** guardado automático en el navegador y en archivos `.json`.
+
+## Estructura
+
+| Ruta | Contenido |
+| --- | --- |
+| `index.html` | Página y textos fijos |
+| `css/velhara.css` | Estilos de la interfaz |
+| `js/velhara.js` | El juego: datos, mundo, reglas, dibujo e interfaz, por secciones |
+| `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
+| `assets/` | Piezas, portada e iconos |
+| `herramientas/piezas/` | Modelos 3D y su conversión a imágenes |
+| `pruebas/partida.py` | Prueba automática básica |
+
+No hay paso de compilación: se edita y se recarga. La única dependencia externa del juego son dos tipografías de Google Fonts.
+
+### Dónde tocar
+
+En `js/velhara.js`, los datos están al principio:
+
+- `B`: edificios, con su coste, producción y descripción. `SZ` es su tamaño en casillas.
+- `T`: tecnologías. `ERA` y `CIV`: etapas y decisiones.
+- `GOALS`: objetivos. `EV`: sucesos. `RUIN`: la historia de las ruinas.
+- `ENM`: criaturas de la Costra.
+
+Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
+
+## Regenerar las piezas
+
+Los edificios, árboles, montañas y criaturas se modelan por código en `herramientas/piezas/modelos.js` con three.js.
+
+```bash
+cd herramientas/piezas
+npm install
+pip install playwright pillow && playwright install chromium
+npm run piezas
+```
+
+Esto actualiza `assets/piezas.webp` y `js/piezas.js`.
+
+## Probar
+
+```bash
+python3 pruebas/partida.py
+```

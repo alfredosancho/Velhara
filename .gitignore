@@ -1,0 +1,5 @@
+node_modules/
+herramientas/piezas/out/
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,7 @@
+{
+  "name": "velhara-piezas",
+  "private": true,
+  "description": "Modelos 3D de Velhara y su conversión a imágenes",
+  "scripts": { "piezas": "python3 bake.py && python3 pack.py", "portada": "python3 bake.py title" },
+  "dependencies": { "three": "0.170.0" }
+}
