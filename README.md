@@ -24,6 +24,7 @@ Y después, abrir <http://localhost:8000>.
 - **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
 - **La Costra:** una amenaza que se puede contener con defensas y terminar curando sus nidos. También se puede desactivar.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
+- **Pantalla completa** en los navegadores que la permiten.
 
 ## Estructura
 

@@ -42,8 +42,9 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 .tabs button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;background:#e3eeee;font-weight:800;font-size:15px}.tabs .on{background:var(--ink);color:#fff}
 .card{display:grid;grid-template-columns:66px 1fr;gap:10px;width:100%;text-align:left;padding:9px 0;border-top:1px solid var(--line);align-items:center}
 .card canvas{width:66px;height:62px}
-#alarm{position:fixed;right:8px;top:128px;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--coral);color:#fff;font-weight:800;font-size:15px;z-index:2;font-variant-numeric:tabular-nums}#alarm[hidden]{display:none}.al #goal{max-width:min(330px,calc(100vw - 168px))}
-#homeb{position:fixed;right:8px;top:74px;width:46px;height:46px;border-radius:10px;background:#fff;display:grid;place-items:center;z-index:2}.card p{font-size:14px;color:var(--soft);line-height:1.3}
+#alarm{position:fixed;right:8px;top:180px;min-height:44px;padding:6px 12px;border-radius:10px;background:var(--coral);color:#fff;font-weight:800;font-size:15px;z-index:2;font-variant-numeric:tabular-nums}#alarm[hidden]{display:none}.al .toast{max-width:calc(100vw - 168px)}
+#homeb,#fsb{position:fixed;right:8px;top:74px;width:46px;height:46px;border-radius:10px;background:#fff;display:grid;place-items:center;z-index:2}
+#fsb{top:126px}#fsb[hidden]{display:none}.card p{font-size:14px;color:var(--soft);line-height:1.3}
 .card.off{opacity:.55}
 .cost{display:flex;flex-wrap:wrap;gap:3px 10px;font-weight:800;font-size:14px;margin-top:3px}.cost .no{color:var(--coral)}
 .tech{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:66px 1fr;gap:4px 12px;align-items:center}.tech canvas{width:66px;height:62px}.tech .btn{margin-top:6px;width:100%}

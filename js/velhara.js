@@ -942,6 +942,13 @@ function goodHtml(){const g=gd0;
 $('res').onclick=e=>{const c=e.target.closest('[data-g]');if(!c||!run)return;pl=null;ghost=-1;sel=-1;if(tab==='good'&&gd0===c.dataset.g)tab='';else{gd0=c.dataset.g;tab='good'}uiSheet();uiPlace()};
 function uiGoal(){const g=GOALS[G.goal],e=$('goal');e.hidden=!g||!run||!!pl||!!tab;if(g)e.innerHTML=e._c?`<b>${g[0]}</b>`:`<b>${g[0]}</b><span>${g[1]}</span>`}
 let hb=0;$('homeb').onclick=()=>{/* nave y, uno a uno, los puertos de otras tierras */const l=[byId[H[G.home].b],...G.bs.filter(b=>b.t==='puerto'&&H[b.i].co)];if(performance.now()-hb>4000)l.n=0;hn_=performance.now()-hb<4000?(hn_+1)%l.length:0;hb=performance.now();const c=ctr(l[hn_]);cam.x=c.x;cam.y=c.y};let hn_=0;
+/* pantalla completa: solo se ofrece donde el navegador la permite (en iPhone no existe para páginas) */
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement||null,fsOk=()=>{const d=document,e=d.documentElement;return!!(e.requestFullscreen||e.webkitRequestFullscreen)&&d.fullscreenEnabled!==false&&d.webkitFullscreenEnabled!==false};
+const fsNo=()=>toast('Aquí no se puede poner a pantalla completa. Prueba a abrir el juego en el navegador',1);
+function fsGo(){const d=document,e=d.documentElement;try{const p=fsOn()?(d.exitFullscreen||d.webkitExitFullscreen).call(d):e.requestFullscreen?e.requestFullscreen({navigationUI:'hide'}):e.webkitRequestFullscreen();if(p&&p.catch)p.catch(fsNo)}catch(x){fsNo()}}
+function fsUi(){const b=$('fsb'),on=!!fsOn();b.hidden=!fsOk();b.setAttribute('aria-label',on?'Salir de pantalla completa':'Pantalla completa');b.querySelector('path').setAttribute('d',on?'M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5':'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5');if(tab==='menu')uiSheet();setTimeout(()=>{size();lim()},120)}
+for(const x of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(x,fsUi);
+$('fsb').onclick=fsGo;
 $('alarm').onclick=()=>{if(alrt){cam.x=alrt[0];cam.y=alrt[1];cam.z=Math.min(cam.z,1);lim()}};
 $('goal').onclick=()=>{$('goal')._c=!$('goal')._c;uiGoal()};
 const icoW=`<svg class="i" viewBox="0 0 18 18" fill="#fff" aria-hidden="true">${SHP.sab}</svg>`;
@@ -965,7 +972,7 @@ function uiSheet(keep){
   }else if(tab==='menu'){
     if(keep)return;
     h=hd('Menú')+`<h3>Partida</h3><p class="note">Se guarda sola en este navegador. Con un archivo puedes tener varias o seguir en otro dispositivo.</p><div class="acts" style="margin-top:0"><button class="btn" data-a="fsave">Guardar en archivo</button><button class="btn alt" data-a="fload">Cargar archivo</button></div><p id="fmsg" class="note" role="status" style="margin:8px 0 0"></p><div class="acts"><button class="btn alt" data-a="new">Nueva colonia</button></div>
-    <div class="sec"><h3>Ajustes</h3></div><div class="acts" style="margin-top:0"><button class="btn alt" data-a="snd">${G.snd?'Quitar sonido':'Poner sonido'}</button><button class="btn alt" data-a="tags">${G.tags===0?'Mostrar cargas':'Ocultar cargas'}</button><button class="btn alt" data-a="peace">${G.peace?'Activar ataques':'Quitar ataques'}</button>${globe.ok?`<button class="btn alt" data-a="globe">${globe.on?'Ver mapa plano':'Ver planeta curvo'}</button>`:''}</div><details class="sec"><summary>Pasar la partida como texto</summary><p class="note" style="margin-top:8px">Por si no puedes guardar archivos: copia este código y pégalo en el otro dispositivo.</p><textarea id="code" aria-label="Código de partida" placeholder="Pega aquí un código"></textarea><div class="acts"><button class="btn alt" data-a="copy">Copiar código</button><button class="btn alt" data-a="load">Cargar código</button></div></details>
+    <div class="sec"><h3>Ajustes</h3></div><div class="acts" style="margin-top:0">${fsOk()?`<button class="btn alt" data-a="fs">${fsOn()?'Salir de pantalla completa':'Pantalla completa'}</button>`:''}<button class="btn alt" data-a="snd">${G.snd?'Quitar sonido':'Poner sonido'}</button><button class="btn alt" data-a="tags">${G.tags===0?'Mostrar cargas':'Ocultar cargas'}</button><button class="btn alt" data-a="peace">${G.peace?'Activar ataques':'Quitar ataques'}</button>${globe.ok?`<button class="btn alt" data-a="globe">${globe.on?'Ver mapa plano':'Ver planeta curvo'}</button>`:''}</div><details class="sec"><summary>Pasar la partida como texto</summary><p class="note" style="margin-top:8px">Por si no puedes guardar archivos: copia este código y pégalo en el otro dispositivo.</p><textarea id="code" aria-label="Código de partida" placeholder="Pega aquí un código"></textarea><div class="acts"><button class="btn alt" data-a="copy">Copiar código</button><button class="btn alt" data-a="load">Cargar código</button></div></details>
     <div class="sec"><h3>Cómo funciona</h3><div class="log"><div><b>Saber.</b> Son puntos: los dan la nave, las escuelas y los observatorios, y se gastan en tecnologías.</div><div><b>Caminos.</b> Todo viaja en carretas. Un edificio tiene que tocar un camino que llegue a la nave o a un almacén.</div><div><b>Vecinos.</b> Arrastra el edificio antes de ponerlo y verás cuánto rinde. Cuenta lo que tenga a 4 casillas.</div><div><b>Penumbra.</b> La cuarta estación. Los huertos casi paran y los hogares lejos del calor pierden gente.</div><div><b>Equilibrio.</b> La industria y la tala lo bajan. Con poco equilibrio las tormentas llegan antes y rompen más.</div><div><b>Cargas.</b> El globo sobre cada carreta dice qué lleva. Toca una calle para ver cuánto pasa por ella, o un edificio para ver sus rutas en curso.</div><div><b>Otros continentes.</b> Explora el mar, aprende Navegación y pon dos puertos: uno en casa y otro en la costa nueva. Las barcazas llevan comida, agua, fibra, piedra y tela.</div><div><b>La Costra.</b> A partir de Villa llegan criaturas desde la tierra gris. El aviso rojo dice cuándo y por dónde. Las torres de canto junto a los nidos acaban con los ataques.</div><div><b>Tráfico.</b> Si se juntan más de 2 carretas en una casilla, se frenan. Usa almacenes, rutas alternativas o calzadas. Deja huecos entre edificios para poder prolongar las calles.</div></div></div>`;
   }else if(tab==='sel')h=selHtml();else if(tab==='good')h=goodHtml();
   s.innerHTML=h;s.scrollTop=keep?y:0;
@@ -1021,6 +1028,7 @@ $('sheet').onclick=e=>{
     case'unroad':H[sel].road=0;ver++;tab='';sel=-1;break;
     case'traffic':over=!over;break;
     case'snd':G.snd=!G.snd;uiSheet();return;
+    case'fs':fsGo();return;
     case'peace':G.peace=G.peace?0:1;if(G.peace){G.en=[];G.wd=null;G.wT=-1;G.at=0}uiSheet();return;
     case'tags':G.tags=G.tags===0?1:0;uiSheet();return;
     case'globe':globe.on=!globe.on;globe.c.hidden=!globe.on;try{localStorage.setItem('velhara-plano',globe.on?'':'1')}catch(x){}lim();uiSheet();return;
@@ -1084,6 +1092,7 @@ addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e
 $('cont').onclick=()=>start(0,old);$('new').onclick=()=>start(newSeed());
 const hot=window.claude?.hot;
 const boot=d=>{if(d&&d.g&&d.g.v>=2)start(0,d.g);requestAnimationFrame(frame)};
+fsUi();
 hot?.snapshot?.(()=>run?{g:saveObj()}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 window.__v={WLD,ports,seaNet,flow,send,lands,cartPos,threats,LANDS,reveal,RS,WS,get FX(){return FX},get wk(){return wk},CHn:()=>CH.filter(Boolean).length,clean,saveObj,step,toScr,toMap,globe,view_:()=>[VW,VH,SD],trace,route,PR_:()=>PR,loadObj,exits,ctr,foot,mid,layPath,suggest,near,H_:()=>H,get G(){return G},H,B,T,NB,build,can,bon,sim,start,linkPath,dist,tot,pay,upCost,techOk,status,byId:()=>byId,ask:()=>cur,pick:i=>{const o=cur[2][i];cur=null;o[2]();if(!cur)nextQ()},bump:()=>ver++,popN,cam,expCost,uiAll};
