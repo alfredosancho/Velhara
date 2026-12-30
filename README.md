@@ -94,7 +94,7 @@ python3 bake.py --pueblo n && python3 pack.py n   # naiu; con t, torek
 python3 vinetas.py                                # las imágenes de la pantalla de elección
 ```
 
-Los modelos comunes toman la forma y los colores de cada pueblo en `style()`; los que son solo suyos están en `pueblos.js`.
+Los modelos comunes toman la forma y los colores de cada pueblo en `style()`; los que son solo suyos están en `pueblos.js`. `formas.js` tiene las formas con detalle: tejas, escamas, hojas, sillares, gemas y la textura de cada material. Los nombres que acaban en `b` son la segunda versión de una casa.
 
 ## Probar
 
