@@ -19,12 +19,15 @@ Y después, abrir <http://localhost:8000>.
 ## Qué tiene
 
 - **Logística:** todo viaja en carretas por las calles que trazas, o en barcaza entre puertos.
-- **Producción:** diez recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
-- **Civilización:** 30 tecnologías, cuatro etapas y una decisión de gobierno en cada salto.
+- **Producción:** trece recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
+- **Civilización:** 49 tecnologías, cinco etapas y una decisión de gobierno en cada salto.
 - **Energía:** turbinas, placas solares, geotermia y reactores que hay que refrigerar con agua. La que sobra acelera la industria.
 - **Expediciones:** la nave abre la niebla por donde pasa.
 - **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
 - **La Costra:** siete criaturas con tácticas distintas y ocho defensas que se combinan. Solo salen por grietas visibles de la costa, y cada grieta se cierra al curar su nido. También se puede desactivar.
+- **Ocio y salud:** siete lugares de ocio, cuyo efecto depende de la variedad que cada hogar tiene cerca; brotes que se contagian, clínicas y hospitales.
+- **Inteligencia artificial:** un núcleo que coordina la colonia, drones que reparan, defensas sin gente y un gestor que decide lo corriente. Con todo ello la colonia puede bastarse sola.
+- **Sistema planetario:** al alejar el mapa del todo aparecen otros cinco planetas, cada uno con su terreno, su vegetación y sus reglas. Desde el cosmódromo se lanzan satélites, suministros y naves colonia. Las colonias autónomas siguen vivas sin que nadie las mire y solo llaman por accidentes o ataques inesperados.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
 - **Pantalla completa** en los navegadores que la permiten.
 
@@ -50,12 +53,18 @@ En `js/velhara.js`, los datos están al principio:
 - `T`: tecnologías. `ERA` y `CIV`: etapas y decisiones.
 - `GOALS`: objetivos. `EV`: sucesos. `RUIN`: la historia de las ruinas.
 - `ENM`: criaturas de la Costra. `WAV`: tipos de oleada. `creatures()` mueve a las criaturas, `defend()` hace actuar a las defensas y `pickRift()` elige dónde se abren las grietas.
+- `PLN`: planetas, con su rendimiento por edificio, su paleta y los ajustes de su mapa. `SY` guarda las demás colonias y `goTo()` cambia de una a otra.
+- `INC`: imprevistos de una colonia autónoma. `selfOK()`: qué hace falta para serlo. `JOBS`: encargos del cosmódromo.
+- `health()` y `care()`: salud, brotes y ocio de cada hogar.
+- `sysFrame()`: la vista del sistema planetario.
 - `obra()`: animación de las construcciones.
 - `reactor()`: calor, parada automática y fusión del reactor. `SOL`: rendimiento de las placas en cada estación.
 
 El mundo mide 184×184 casillas de paisaje. Las partidas de versiones anteriores (`v` menor que 5) llevan la marca `viejo`: conservan su mapa de 152×152 en el centro, con un anillo de islas nuevas alrededor. Por eso `mkGEN` y `mkWLD` mantienen las medidas antiguas y no conviene tocarlas.
 
 Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
+
+Al publicar cambios, sube el número `?v=` de los tres archivos en `index.html` para que ningún navegador mezcle versiones.
 
 ## Regenerar las piezas
 

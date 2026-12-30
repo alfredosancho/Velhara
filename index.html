@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <title>Velhara</title>
-<meta name="claude:search" content="Velhara es un juego de estrategia y logística en español: fundas una colonia en un planeta de coral y niebla, trazas caminos, encadenas producción, investigas y eliges qué civilización quieres ser. Mapa de casillas cuadradas con edificios y paisaje modelados en 3D, estaciones, tormentas, ruinas y una gran obra final. Constructor de ciudades, colony sim, city builder.">
+<meta name="claude:search" content="Velhara es un juego de estrategia y logística en español: fundas una colonia en un planeta de coral y niebla, trazas caminos, encadenas producción, investigas y eliges qué civilización quieres ser. Mapa de casillas cuadradas con edificios y paisaje modelados en 3D, estaciones, tormentas, ruinas, ocio, hospitales, inteligencia artificial y otros planetas que colonizar. Constructor de ciudades, colony sim, city builder.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/velhara.css">
+<link rel="stylesheet" href="css/velhara.css?v=6">
 <link rel="icon" href="assets/icono-192.png">
 <link rel="apple-touch-icon" href="assets/icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,8 +17,11 @@
 <canvas id="cv" aria-label="Mapa del planeta"></canvas>
 <div id="top"><div id="res"></div><div id="clock"><svg id="dial" viewBox="-21 -21 42 42" role="img" aria-label="Estación"></svg><button id="spd" aria-label="Velocidad">1×</button></div></div>
 <button id="goal" hidden></button>
+<div id="mb">
 <button id="homeb" aria-label="Volver a la nave"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d3640" stroke-width="2.500"><circle cx="12" cy="12" r="6"/><path d="M12 1v6M12 17v6M1 12h6M17 12h6"/></svg></button>
 <button id="fsb" hidden aria-label="Pantalla completa"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d3640" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+<button id="sysb" aria-label="Ver el sistema planetario"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0d3640" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M7.6 14.6C3.6 17.4 1.6 19.8 2.4 20.9c1.2 1.6 7.500-1.700 13-6.700s8-9.800 6.700-11.100c-.9-.9-3.600.5-7 3"/></svg></button>
+</div>
 <button id="alarm" hidden></button>
 <div id="toasts" aria-live="polite"></div>
 <div id="place" hidden></div>
@@ -29,6 +32,9 @@
 <button data-tab="folk"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="7" r="4"/><circle cx="17" cy="9" r="3"/><path d="M1 21c0-6 3-8 7-8s7 2 7 8zM16 21c0-4-.6-6-2-7.600 5-1 9 1.600 9 7.600z"/></svg>Pueblo</button>
 <button data-tab="menu"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v3H3zm0 5.500h18v3H3zM3 16h18v3H3z"/></svg>Menú</button>
 </nav>
+<canvas id="sys" hidden aria-hidden="true"></canvas>
+<div id="sysl" hidden></div>
+<div id="sysp" hidden></div>
 <div id="modal" hidden></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Archivo de partida">
 
@@ -41,6 +47,6 @@
 <p id="ferr" role="alert" hidden class="warn"></p></div>
 </div>
 
-<script src="js/piezas.js"></script>
-<script src="js/velhara.js"></script>
+<script src="js/piezas.js?v=6"></script>
+<script src="js/velhara.js?v=6"></script>
 </body></html>

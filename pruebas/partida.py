@@ -54,6 +54,12 @@ with sync_playwright() as p:
     pag.evaluate("document.querySelector('[data-op=\"0\"]').click()")
     pag.wait_for_timeout(1500)
     despues = pag.evaluate(ESTADO)
+    # vista del sistema planetario: se abre, enseña los seis planetas y se cierra
+    pag.evaluate('__v.openSys()')
+    pag.wait_for_function('__v.sys && __v.sys.t >= 1', timeout=30000)
+    planetas = pag.locator('#sysl button').count()
+    pag.locator('#sysp [data-y=back]').click()
+    pag.wait_for_function('!__v.sys', timeout=30000)
     if len(sys.argv) > 1:
         pag.screenshot(path=sys.argv[1])
     nav.close()
@@ -63,6 +69,8 @@ if len(hechos) < 4:
     fallos.append(f'solo se construyó {hechos}')
 if antes[:3] != despues[:3] or abs(antes[3] - despues[3]) > 1:  # al cargar avanza una décima
     fallos.append(f'la partida cargada no coincide: {antes} -> {despues}')
+if planetas != 6:
+    fallos.append(f'el sistema enseña {planetas} planetas')
 print('Construido:', ', '.join(hechos))
 print('Habitantes, edificios, calles, segundos:', despues)
 print('FALLOS:\n' + '\n'.join(fallos) if fallos else 'Todo correcto')

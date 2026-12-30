@@ -16,7 +16,7 @@ for r,k,im in items:
     bb=im.getchannel('A').point(lambda v:255 if v>5 else 0).getbbox()
     im=im.crop(bb);its.append((im,r,k,bb))
 its.sort(key=lambda t:-t[0].height)
-W=3072;x=y=rh=0;pos=[]
+W=4096;x=y=rh=0;pos=[]
 for im,r,k,bb in its:
     if x+im.width+4>W:x=0;y+=rh+4;rh=0
     pos.append((x,y));rh=max(rh,im.height);x+=im.width+4
