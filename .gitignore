@@ -1,4 +1,4 @@
-node_modules/
+node_modules
 herramientas/piezas/out/
 __pycache__/
 *.pyc
