@@ -119,6 +119,14 @@ textarea{width:100%;height:80px;font:16px monospace;border:2px solid var(--line)
 #title h1{position:relative;font:400 clamp(46px,14vw,120px)/1 "Dela Gothic One",sans-serif;padding:26px 20px 0;text-align:center}
 #title p{max-width:46ch}#title .acts{margin:0;width:100%;max-width:420px}
 
+/* Flota */
+#flb[hidden]{display:none!important}#flb.on{background:var(--sun)!important}
+#flo{position:fixed;inset:0;z-index:20;background:#0a1f2d;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}#flo[hidden]{display:none}#flo iframe{display:block;width:100%;height:100%;border:0}
+.flr{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;padding:8px;background:#0d2c3a;border-radius:10px}
+.fll{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin-top:10px}.fll button{display:grid;justify-items:center;gap:2px;padding:8px 6px;border-radius:10px;background:#0d2c3a;color:#fff;text-align:center;border:3px solid transparent}.fll button[aria-pressed=true]{border-color:var(--sun)}.fll b{font-size:15px;line-height:1.2}.fll span{font-size:13px;line-height:1.25;color:#b3cfd3}
+.seg{display:flex;gap:6px;margin-top:6px}.seg button{flex:1;min-height:44px;border-radius:8px;background:#e3eeee;font-weight:600;font-size:15px}.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.flj{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:start}.flj>img{background:#0d2c3a;border-radius:10px;padding:4px;width:62px;height:72px}
+
 /* Zonas que el móvil reserva (muesca, esquinas, barra de gestos) */
 #top{padding-top:env(safe-area-inset-top)}
 

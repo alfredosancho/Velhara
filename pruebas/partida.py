@@ -64,6 +64,25 @@ with sync_playwright() as p:
     estrellas = pag.locator('#sysl button').count()
     pag.locator('#sysp [data-y=back]').click()
     pag.wait_for_function('!__v.sys', timeout=30000)
+    # travesía: zarpar, volver a la colonia, seguir, ganar y fundar
+    pag.evaluate('''() => { const v = __v; v.GA.fl = ['fragata', 'corbeta', 'corbeta'].map((h, i) => ({ h, f: 'yo', n: 'Nave' + i, xp: 0 })); v.GA.cv = 1; v.flZarpa({ on: new Set([0, 1, 2]), conv: true, len: 2 }); }''')
+    def flota():
+        pag.wait_for_function('__v.FLO', timeout=30000)
+        m = next(f for f in pag.frames if '/flota/' in f.url)
+        m.wait_for_function("typeof G !== 'undefined' && G && scene === 'map'", timeout=60000)
+        return m
+    m = flota()
+    m.evaluate('() => { close(); G.scrap = 333; AC.volver(); }')
+    pag.wait_for_function('!__v.FLO')
+    pag.evaluate('__v.flAbre()')
+    m = flota()
+    sigue = m.evaluate('() => [G.scrap, G.fleet.length]')
+    m.evaluate('() => { close(); over(G, 1); }')
+    m.locator('#dlg [data-a=volver]').click()
+    pag.wait_for_function('!__v.FLO')
+    pag.locator('[data-op="0"]').click()
+    pag.locator('[data-op="0"]').click()
+    travesia = pag.evaluate('() => [__v.GA.fl.length, __v.GA.vi, __v.GA.tr, Object.keys(__v.SY).length]')
     if len(sys.argv) > 1:
         pag.screenshot(path=sys.argv[1])
     nav.close()
@@ -75,6 +94,10 @@ if antes[:3] != despues[:3] or abs(antes[3] - despues[3]) > 1:  # al cargar avan
     fallos.append(f'la partida cargada no coincide: {antes} -> {despues}')
 if estrellas != 32:
     fallos.append(f'la galaxia enseña {estrellas} estrellas')
+if sigue != [333, 6]:
+    fallos.append(f'la travesía no sigue donde estaba: {sigue}')
+if travesia != [3, 1, None, 1]:
+    fallos.append(f'la travesía no acaba bien: {travesia}')
 if planetas != 6:
     fallos.append(f'el sistema enseña {planetas} planetas')
 print('Construido:', ', '.join(hechos))

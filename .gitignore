@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .DS_Store
 herramientas/piezas/out-*/
+herramientas/flota/out/

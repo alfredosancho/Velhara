@@ -30,6 +30,7 @@ Y después, abrir <http://localhost:8000>.
 - **Inteligencia artificial:** un núcleo que coordina la colonia, drones que reparan, defensas sin gente y un gestor que decide lo corriente. Con todo ello la colonia puede bastarse sola.
 - **Sistema planetario:** al alejar el mapa del todo aparecen otros cinco planetas, cada uno con su terreno, su vegetación y sus reglas. Desde el cosmódromo se lanzan satélites, suministros y naves colonia. Las colonias autónomas siguen vivas sin que nadie las mire y solo llaman por accidentes o ataques inesperados.
 - **Galaxia:** al alejar otra vez aparece una espiral con 31 estrellas más. El radiotelescopio las pone en el mapa, las sondas las visitan y las naves arca fundan colonias en sus 52 planetas. Hay yacimientos, otras civilizaciones y cinco ecos que llevan al centro.
+- **Flota y travesías:** con el astillero de guerra, el cosmódromo monta naves de combate. Con ellas se sale a buscar a la Cosechadora, la nave madre del Enjambre, en otro juego dentro de este: mapas con patrullas, tiendas y facciones, y combates en tiempo real con pausa. Las naves que vuelven conservan piezas y veteranía, traen recursos, y un convoy que llegue entero funda una colonia en otra estrella.
 - **Varios jugadores:** hasta cuatro en la misma wifi, cada uno con su colonia. Se conectan leyendo un código QR, sin servidores. Los planetas de los demás aparecen en el sistema: se pueden visitar en directo, enviar recursos o drones de refuerzo y compartir el mapa de estrellas.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
 - **Pantalla completa** en los navegadores que la permiten.
@@ -45,9 +46,11 @@ Y después, abrir <http://localhost:8000>.
 | `js/piezas-n.js`, `js/piezas-t.js` | Posición de las piezas de cada pueblo (generado) |
 | `js/red.js` | Conexión entre aparatos (WebRTC sin servidores) y códigos QR |
 | `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
+| `flota/` | Las travesías: Flota Errante con las naves de cada pueblo (ver abajo) |
 | `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
 | `assets/` | Piezas, portada e iconos |
 | `herramientas/piezas/` | Modelos 3D y su conversión a imágenes |
+| `herramientas/flota/` | Modelos 3D de las naves y su conversión |
 | `pruebas/partida.py` | Prueba automática básica |
 
 No hay paso de compilación: se edita y se recarga. La única dependencia externa del juego son dos tipografías de Google Fonts.
@@ -66,6 +69,7 @@ En `js/velhara.js`, los datos están al principio:
 - `health()` y `care()`: salud, brotes y ocio de cada hogar.
 - `SDAT`: estrellas de la galaxia y lo que hay en cada una. `SIS` les da posición y `genPL()` genera sus planetas, siempre los mismos. No cambies el orden ni las semillas: las partidas guardadas usan esos números.
 - `GA`: lo explorado, común a todas las colonias. `galTick()` mueve las naves y el radiotelescopio.
+- `flHtml()`, `flZarpa()`, `flAbre()` y `flFin()`: el hangar, la salida, el marco con la travesía y lo que trae al acabar. `NVS`: cascos que caben en el hangar.
 - `sysFrame()` y `galDraw()`: las vistas del sistema y de la galaxia.
 - `obra()`: animación de las construcciones.
 - `reactor()`: calor, parada automática y fusión del reactor. `SOL`: rendimiento de las placas en cada estación.
@@ -75,6 +79,31 @@ El mundo mide 184×184 casillas de paisaje. Las partidas de versiones anteriores
 Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
 
 Al publicar cambios, sube el número `?v=` de todos los archivos en `index.html` para que ningún navegador mezcle versiones.
+
+## La flota
+
+`flota/` es Flota Errante, un juego aparte que también se puede abrir suelto. Dentro de Velhara va en un marco (`#flo`) y se hablan con mensajes:
+
+| Mensaje | Quién | Qué lleva |
+| --- | --- | --- |
+| `lista` | flota | Ya puede empezar |
+| `ir` | Velhara | La travesía (`GA.tr`): naves, convoy, mapas, dificultad y la partida guardada |
+| `estado` | flota | La partida entera en texto, en cada guardado. Velhara la guarda en `GA.tr.sv`, así que viaja con los archivos de la colonia |
+| `fin` | flota | Cómo ha acabado y qué naves vuelven |
+| `volver` | flota | Cerrar el marco y seguir con la colonia |
+
+- `flota/flota.js`: reglas, mapas, combate e interfaz. `flota/enlace.js`: la conexión y el arranque.
+- `flota/naves.js`: dibujo. Cada nave trae color, relieve y luz propia, y se ilumina en vivo según hacia dónde mira.
+- `flota/lista.js`, `flota/naves/` y `flota/mini/`: generados.
+
+Para rehacer las naves, con las dependencias de `herramientas/piezas` instaladas:
+
+```bash
+cd herramientas/flota
+python3 horno.py && python3 empaca.py
+```
+
+Al publicar, sube también el `?v=` de `flota/index.html` y vuelve a ejecutar `empaca.py`, o cambia `v` en `flota/lista.js`.
 
 ## Regenerar las piezas
 
