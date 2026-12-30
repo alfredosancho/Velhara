@@ -2130,7 +2130,7 @@ const boot=d=>{if(d&&d.g&&d.g.v>=2)start(0,d.g);if(hu){if(!run&&old&&old.bs)star
    El navegador puede guardar la página unos minutos. Se mira si hay otra publicada: en la portada se carga sola; en partida, se avisa. */
 const MIA=+((document.querySelector('script[src*="velhara.js"]')?.src.match(/[?]v=(\d+)/)||[])[1]||0);let nueva=0,mirT=0;
 const actualiza=()=>{save();location.replace(location.pathname+'?v='+nueva+location.hash)};
-async function mirar(){if(!MIA||document.hidden||Date.now()-mirT<60000)return;mirT=Date.now();try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=+(((await r.text()).match(/velhara\.js[?]v=(\d+)/)||[])[1]||0);if(!(v>MIA)||v===nueva)return;nueva=v;
+async function mirar(){if(!MIA||document.hidden||Date.now()-mirT<60000)return;mirT=Date.now();try{const r=await fetch(location.pathname,{cache:'reload'});/* pide la dirección normal y, de paso, renueva la copia que guarda el navegador */if(!r.ok)return;const v=+(((await r.text()).match(/velhara\.js[?]v=(\d+)/)||[])[1]||0);if(!(v>MIA)||v===nueva)return;nueva=v;
   if(!run&&$('pue').hidden&&!hu&&!location.search.includes('v='+v)){actualiza();return}$('nver').hidden=false}catch(e){}}
 $('nver').onclick=e=>{if(e.target.closest('[data-x]')){$('nver').hidden=true;return}if(VI)exitVisit();actualiza()};
 mirar();setInterval(mirar,300000);document.addEventListener('visibilitychange',mirar);
