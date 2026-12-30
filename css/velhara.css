@@ -76,6 +76,7 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 .sy #toasts{z-index:7;top:calc(env(safe-area-inset-top) + 10px)}.sy #alarm,.sy #goal{visibility:hidden}
 #place{position:fixed;left:8px;right:8px;bottom:calc(66px + env(safe-area-inset-bottom));background:var(--ink);color:#fff;border-radius:12px;padding:10px 12px;z-index:4;display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;font-size:15px;line-height:1.3;max-width:560px}
 #place .btn{padding:8px 14px}
+#nver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:4px;background:#fff;border-radius:12px;padding:6px;width:max-content;max-width:94vw}#nver[hidden]{display:none}
 /* elegir pueblo */
 #pue{position:fixed;inset:0;z-index:10;background:var(--ink);overflow:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}#pue[hidden]{display:none}
 #pue .in{max-width:940px;margin:auto}#pue .in>.hd h2,#pue .in>p{color:#fff}#pue .in>p{opacity:.85;margin-bottom:12px}#pue .x{color:#fff}
