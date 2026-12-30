@@ -84,10 +84,11 @@ Al publicar cambios, sube el número `?v=` de todos los archivos en `index.html`
 
 ## La portada y la llegada
 
-`js/inicio.js` pinta el planeta, las naves y las nubes en un lienzo aparte. Al empezar, `llegada()` prepara la partida debajo, `VelharaInicio.baja()` hace el descenso y avisa cuando la nave toca suelo. Mientras dura, `LL` tiene la simulación parada y la nave del mapa escondida. Un toque la salta. Sin WebGL, o si el sistema pide menos movimiento, hay un fundido.
+`js/inicio.js` pinta el planeta, las naves y las nubes en un lienzo aparte. Al empezar, `llegada()` prepara la partida debajo, `VelharaInicio.baja()` hace el descenso y avisa cuando la nave toca suelo. Mientras dura, `LL` tiene la simulación parada y la nave del mapa escondida. Un toque la salta. La nave de cada pueblo se modela en `herramientas/piezas/arribo.js` y es también su primer edificio: el último fotograma del tren de aterrizaje cae justo encima de la pieza del mapa. Si cambias el modelo, rehaz `naves.py` y la pieza `nave` de los dos pueblos. Sin WebGL, o si el sistema pide menos movimiento, hay un fundido.
 
 ```bash
 python3 herramientas/portada/planeta.py   # suelo, relieve, nubes y ruido, en assets/portada/
+python3 herramientas/portada/naves.py     # las dos naves en vuelo y su tren de aterrizaje
 python3 herramientas/portada/foto.py      # assets/portada.jpg
 ```
 

@@ -18,7 +18,7 @@ up:[{fib:16,agu:12,tel:7},{fib:20,vid:10,tel:12}],
 GD:{tel:['Seda','#b06ac0']},
 w:[[/\bun captador\b/g,'una raíz bebedora'],[/\bUn captador\b/g,'Una raíz bebedora'],[/\bcaptador al lado\b/g,'raíz bebedora al lado'],[/\bCaptador al lado\b/g,'Raíz bebedora al lado'],[/\bhuertos\b/g,'frutales'],[/\bhuerto\b/g,'frutal'],[/\bpodadora\b/g,'recolectora'],[/\bPodadora\b/g,'Recolectora'],[/\btela\b/g,'seda'],[/\bTela\b/g,'Seda'],[/\buna estufa\b/g,'una raíz madre'],[/\bestufas\b/g,'raíces madre'],[/\bArponera y mantas\b/g,'Esporas y mantas'],[/\bArponera y bobina atraviesan\b/g,'Esporas y anguilas atraviesan'],[/\bArponera\b/g,'Esporas'],[/\bbobinas\b/g,'anguilas'],[/\bbobina\b/g,'poza de anguilas']],
 B:{
-nave:{n:'Nave semilla',d:'Se abrió al posarse y ya ha echado raíces. Refugio, almacén y calor para los primeros.'},
+nave:{n:'Nave semilla',d:'Se posó sobre sus cinco velas y ya ha echado raíces. Refugio, almacén y calor para los primeros.'},
 hogar:{n:'Vaina',d:'Hogar para 5. Bebe mucha agua y come poco.',cost:{fib:13,agu:4}},
 huerto:{n:'Frutal de coral',d:'Comida. No quiere tierra llana: rinde según el coral vivo que tenga alrededor. En la Penumbra da menos de la mitad.',cost:{fib:11}},
 pozo:{n:'Raíz bebedora',d:'Agua del subsuelo, en cualquier sitio. Junto al mar o al hielo da casi el doble.',cost:{fib:10,pie:4}},
@@ -77,7 +77,7 @@ GD:{com:['Sal','#5f9fb4'],fib:['Arcilla','#b8623c'],tel:['Cerámica','#9a7fd0']}
 SHP:{com:'<path d="M9 1l4 5v6l-4 5-4-5V6z"/><path d="M14 9l3 3-2 4-3-1zM4 9l-3 3 2 4 3-1z"/>',fib:'<path d="M1 4h7v4H1zM10 4h7v4h-7zM5 9.500h8v4H5zM1 9.500h3v4H1zM14 9.500h3v4h-3z"/>',tel:'<path d="M6 1h6v3l3 4v5l-3 4H6l-3-4V8l3-4z"/>'},
 w:[[/\bcomida\b/g,'sal'],[/\bComida\b/g,'Sal'],[/\bfibra\b/g,'arcilla'],[/\bFibra\b/g,'Arcilla'],[/\btela\b/g,'cerámica'],[/\bTela\b/g,'Cerámica'],[/\blos cultivos\b/g,'los molinos'],[/\bhuertos\b/g,'molinos'],[/\bhuerto\b/g,'molino'],[/\bpodadora\b/g,'barrera'],[/\bPodadora\b/g,'Barrera'],[/\bComerlas\b/g,'Molerlas'],[/\bDejarlos comer\b/g,'Dejarlos lamer la sal'],[/\bfiebre gris\b/g,'grieta gris'],[/\benfermos\b/g,'agrietados'],[/\benfermo\b/g,'agrietado'],[/\bHa nacido la primera persona de este planeta\b/g,'Se ha tallado la primera persona de este planeta'],[/\bPrimer nacimiento\b/g,'La primera talla'],[/\bMantas guardianas\b/g,'Lanzador magnético'],[/\bArponera y mantas\b/g,'Arponera y lanzador']],
 B:{
-nave:{n:'Nave yunque',d:'Un solo bloque tallado. No aterrizó: cayó, que era lo previsto. Refugio y almacén.'},
+nave:{n:'Nave yunque',d:'Un solo bloque tallado, con patas de forja. Bajó a plomo, que era lo previsto. Refugio y almacén.'},
 hogar:{n:'Celda',d:'Hogar tallado en piedra para 5. Gasta sal y muy poca agua.',cost:{pie:13}},
 huerto:{n:'Molino de sales',d:'Sal, de la que viven los torek. Rinde lo mismo todo el año, y más sobre roca.',cost:{pie:8},pol:.4},
 tala:{n:'Barrera',d:'Arcilla, en terreno llano. Cuanto más llano pise, mejor.',cost:{pie:7}},

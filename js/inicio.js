@@ -1,12 +1,13 @@
 /* Portada y llegada al planeta.
    Un solo lienzo WebGL pinta el planeta, las naves y las nubes. En la portada está quieto y girando; al empezar, la cámara baja con la
    nave, atraviesa las nubes y se abre sobre el mapa de verdad, que ya está listo debajo. No sabe nada de las reglas: velhara.js le dice
-   dónde aterrizar y él avisa cuando toca suelo. Las imágenes salen de herramientas/portada y las naves son las de flota/. */
+   dónde aterrizar y él avisa cuando toca suelo. Las imágenes salen de herramientas/portada. La nave es el mismo modelo que el primer edificio
+   de cada pueblo: al posarse, su último fotograma cae exactamente encima de la pieza del mapa y no hay cambio que ver. */
 window.VelharaInicio=(()=>{'use strict';
 const V='?v='+(((document.currentScript||{}).src||'').match(/[?]v=(\d+)/)||[,''])[1],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lim=(v,a,b)=>v<a?a:v>b?b:v,mez=(a,b,k)=>a+(b-a)*k,sua=k=>{k=lim(k,0,1);return k*k*(3-2*k)},tr=(t,a,b)=>sua((t-a)/(b-a));
-const NAV=['n_colonia','n_corbeta','t_colonia','t_corbeta'],RUI=`float R1(vec2 p){return texture2D(tR,p).r;}`;
-const PLA=`precision highp float;uniform vec2 uS,uC,uF;uniform float uR,uT,uLo,uLa,uN,uZ,uA,uH;uniform vec3 uL;uniform sampler2D tC,tD,tN,tR;${RUI}
+const RUI=`float R1(vec2 p){return texture2D(tR,p).r;}`;
+const PLA=`precision highp float;uniform vec2 uS,uC,uF;uniform float uR,uT,uLo,uLa,uN,uZ,uA,uH,uB;uniform vec3 uL;uniform sampler2D tC,tD,tN,tR;${RUI}
 float hs(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
 vec3 cielo(vec2 f){float k=max(uS.x,uS.y);vec2 u=f/k;vec3 c=mix(vec3(.030,.120,.175),vec3(.014,.052,.092),clamp(length(u-vec2(.12,.10))*1.1,0.,1.));
   float a=R1(u*.55+.1),b=texture2D(tR,u*1.3+vec2(.4,a*.18)).b,d=smoothstep(.45,.95,a*.62+b*.5);c+=d*mix(vec3(.02,.12,.14),vec3(.13,.07,.19),texture2D(tR,u*.35+.5).g)*.9;
@@ -29,6 +30,7 @@ void main(){vec2 f=vec2(gl_FragCoord.x,uS.y-gl_FragCoord.y);vec4 N=nubes(f);vec3
       float d0=dot(n,L),d=dot(nn,L),dia=smoothstep(-.16,.34,d0),luz=dia*(.34+.78*max(0.,d));
       vec2 nu=u+vec2(uT*.0011,0.);float k=texture2D(tN,nu).r,ks=texture2D(tN,nu+vec2(L.x*ct-L.y*st,(L.x*st+L.y*ct))*vec2(.0055,.010)*(1.2-z*.4)).r;
       k=clamp(k*1.08+(R1(u*vec2(24.,12.)+uT*.0012)-.5)*.35*smoothstep(.05,.5,k),0.,1.);
+      if(uB>0.){float q=R1(u*vec2(9.,4.5)+uT*.002)*.66+R1(u*vec2(27.,13.5)+.3)*.22+texture2D(tR,u*vec2(74.,37.)+.2).b*.12;k=clamp(k*(1.+uB*.5)+smoothstep(.70-uB*.42,1.12-uB*.34,q)*.92,0.,1.);}
       vec3 s=A*(vec3(.030,.050,.085)+luz*vec3(.98,.93,.87));vec3 H=normalize(L+vec3(0.,0.,1.));float sp=pow(max(0.,dot(nn,H)),42.);s+=w*sp*dia*vec3(1.,.93,.78)*.62;s*=1.-ks*.46*dia;
       s+=D.b*vec3(1.,.72,.34)*(1.-smoothstep(-.10,.12,d0))*1.5*(1.-k*.8);
       vec3 cn=vec3(.035,.055,.095)+dia*(.42+.72*max(0.,d0))*vec3(1.05,1.01,.97);s=mix(s,cn,k*.93);
@@ -39,65 +41,85 @@ void main(){vec2 f=vec2(gl_FragCoord.x,uS.y-gl_FragCoord.y);vec4 N=nubes(f);vec3
     vec2 v=f/uS-.5;c*=1.-dot(v,v)*.34;c=c*(1.+c*.10);c+=(hs(f+uT)-.5)/255.;}
   gl_FragColor=vec4(mix(c*uA,N.rgb,N.a),max(uA,N.a));}`;
 const VQ='attribute vec2 a;uniform vec2 uS,uP,uD;uniform float uG;varying vec2 v;void main(){v=a*.5+.5;float c=cos(uG),s=sin(uG);vec2 q=a*uD*.5;q=vec2(q.x*c-q.y*s,q.x*s+q.y*c)+uP;gl_Position=vec4(q.x/uS.x*2.-1.,1.-q.y/uS.y*2.,0.,1.);}';
-/* uM 0: nave con luz. 1: su sombra. 2: llama. 3: polvo. 4: resplandor. 5: pétalo o esquirla */
-const FQ=`precision highp float;varying vec2 v;uniform sampler2D tC,tN,tE,tR;uniform float uM,uK,uT,uG,uQ;uniform vec3 uX;${RUI}
-void main(){if(uM<.5){vec4 c=texture2D(tC,v);if(c.a<.004)discard;vec3 n=normalize(texture2D(tN,v).rgb*2.-1.),L=normalize(vec3(-.52,-.60,.60));float cg=cos(uG),sg=sin(uG);L=vec3(L.x*cg+L.y*sg,-(-L.x*sg+L.y*cg),L.z);
-    float d=max(0.,dot(n,L)),s=pow(max(0.,dot(n,normalize(L+vec3(0.,0.,1.)))),26.),r=pow(clamp(1.-n.z,0.,1.),2.4);vec3 a=c.rgb/max(c.a,.001),g=vec3(dot(a,vec3(.333)));a=mix(g,a,1.26)*(.36+1.0*d)*vec3(1.05,1.,.96)+s*.24+r*vec3(.05,.12,.17)+texture2D(tE,v).rgb;
-    /* roce con el aire */float ca=smoothstep(.75,.05,v.y)*uQ;a+=vec3(1.,.42,.12)*(r*1.6+.22+.5*smoothstep(.30,.02,v.y))*ca;gl_FragColor=vec4(a,1.)*c.a*uK;}
-  else if(uM<1.5){float a=0.;for(int i=0;i<4;i++)for(int j=0;j<4;j++)a+=texture2D(tC,v+(vec2(float(i),float(j))-1.5)*uQ,uQ*70.).a;gl_FragColor=vec4(0.,.03,.06,1.)*a/16.*uK;}
+/* uM 0: nave, mezcla de dos fotogramas (uV y uW: esquina y tamaño de cada uno). 1: sombra. 2: llama. 3: polvo. 4: resplandor. 5: pétalo. 6: luces de la nave */
+const FQ=`precision highp float;varying vec2 v;uniform sampler2D tC,tN,tR;uniform float uM,uK,uT,uG,uQ,uF;uniform vec3 uX;uniform vec4 uV,uW;${RUI}
+void main(){if(uM<.5){vec4 c=texture2D(tC,uV.xy+v*uV.zw,-.6);if(uF>0.)c=mix(c,texture2D(tN,uW.xy+v*uW.zw,-.6),uF);if(c.a<.004)discard;
+    /* roce con el aire: la panza se enciende */float b=smoothstep(.42,.86,v.y)*uQ,l=dot(c.rgb,vec3(.33));vec3 a=c.rgb+c.a*(vec3(1.,.40,.10)*(.28+l*.5)*b);gl_FragColor=vec4(a,c.a)*uK;}
+  else if(uM<1.5){float r=length(v-.5)*2.;gl_FragColor=vec4(0.,.02,.05,1.)*smoothstep(1.,uQ,r)*uK;}
   else if(uM<2.5){float y=v.y,x=(v.x-.5)*2.,w=mix(.62,.05,pow(y,.7))*(1.+.10*sin(uT*41.+y*9.));float a=smoothstep(w,0.,abs(x))*pow(1.-y,1.25);float n=smoothstep(w*.42,0.,abs(x))*pow(1.-y,2.2);gl_FragColor=vec4(uX*a+vec3(1.)*n*.9,0.)*uK;}
   else if(uM<3.5){vec2 p=v-.5;float r=length(p)*2.,d=R1(v*.34+uG)*.7+texture2D(tR,v*.9+uG).b*.3,a=smoothstep(1.,.25,r+(.5-d)*1.1)*uK;float l=.74+.5*(d-.5)-(p.x+p.y)*.32;gl_FragColor=vec4(uX*l,1.)*a;}
-  else if(uM>4.5){vec2 p=(v-.5)*2.;float a=smoothstep(1.,.75,length(vec2(p.x,p.y*(1.+.25*p.x))));gl_FragColor=vec4(uX*(.82-p.y*.22),1.)*a*uK;}
-  else{float r=length(v-.5)*2.;gl_FragColor=vec4(uX,0.)*pow(max(0.,1.-r),2.2)*uK;}}`;
+  else if(uM<4.5){float r=length(v-.5)*2.;gl_FragColor=vec4(uX,0.)*pow(max(0.,1.-r),2.2)*uK;}
+  else if(uM<5.5){vec2 p=(v-.5)*2.;float a=smoothstep(1.,.75,length(vec2(p.x,p.y*(1.+.25*p.x))));gl_FragColor=vec4(uX*(.82-p.y*.22),1.)*a*uK;}
+  else gl_FragColor=vec4(texture2D(tC,v).rgb,0.)*uK;}`;
 let cv,g=null,PP,PQ,U,Q,T={},W=1,H=1,dp=1,mal=false,vivo=false,raf=0,t0=0,listo=null,E=null,naves={},alfa=0,lento=0,ult=0;
 const img=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error(u));i.src=u});
 const tex=(f,rep,mip,src)=>{const t=g.createTexture();g.bindTexture(g.TEXTURE_2D,t);g.texImage2D(g.TEXTURE_2D,0,f,f,g.UNSIGNED_BYTE,src);const w=rep?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,w);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,rep===2?g.REPEAT:g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,mip?g.LINEAR_MIPMAP_LINEAR:g.LINEAR);if(mip)g.generateMipmap(g.TEXTURE_2D);return t};
 const prog=(v,f)=>{const p=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,v],[g.FRAGMENT_SHADER,f]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw new Error(g.getShaderInfoLog(h));g.attachShader(p,h)}g.bindAttribLocation(p,0,'a');g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw new Error('enlace');const u={},n=g.getProgramParameter(p,g.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const k=g.getActiveUniform(p,i).name;u[k]=g.getUniformLocation(p,k)}return{p,u}};
-/* las naves llegan partidas en sus tres mapas, a 512 para que se puedan reducir bien */
-function corta(i){const n=i.width/3;return[0,1,2].map(k=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,k*n,0,n,n,0,0,512,512);return c})}
+/* WebGL 1 solo reduce bien imágenes de lado potencia de dos */
+const cuad=(i,a,b)=>{const c=document.createElement('canvas');c.width=a;c.height=b;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(i,0,0,a,b);return c};
+const suave=(i,a,b)=>{g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);const t=tex(g.RGBA,0,1,cuad(i,a,b));g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);return t};
+/* tren de aterrizaje: ocho fotogramas en dos filas. Se pide cuando la portada ya se ve */
+const tren={};const pideT=p=>{if(!tren[p]&&g){tren[p]='va';img('assets/portada/nave-'+p+'-tren.webp'+V).then(i=>{tren[p]=i},()=>{tren[p]=''})}};
 function prepara(){if(listo)return listo;cv=document.getElementById('ini');
   try{g=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,powerPreference:'high-performance'});if(!g)throw new Error('sin WebGL');const lm=PLA.replace(/lim\(uN\*1\.6\)/,'clamp(uN*1.6,0.,1.)');PP=prog('attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}',lm);PQ=prog(VQ,FQ);
     U=PP.u;Q=PQ.u;g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),g.STATIC_DRAW);g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.enable(g.BLEND);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA)}
   catch(e){console.warn('Portada fija:',e.message);mal=true;cv.hidden=true;document.body.classList.add('inifija');return listo=Promise.resolve(false)}
   cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(vivo&&!E){mal=true;cv.hidden=true;document.body.classList.add('inifija')}vivo=false;if(E)fin()});
-  const P='assets/portada/';return listo=Promise.all(['suelo','datos','nubes','ruido'].map(n=>img(P+n+'.webp'+V)).concat(NAV.map(n=>img(window.VELHARA_NAVES_INI?window.VELHARA_NAVES_INI[n]:'flota/naves/'+n+'.webp'+V)))).then(l=>{if(!g||g.isContextLost())return false;
+  const P='assets/portada/';return listo=Promise.all(['suelo','datos','nubes','ruido'].map(n=>img(P+n+'.webp'+V)).concat(['n','n-luz','t','t-luz'].map(n=>img(P+'nave-'+n+'.webp'+V)))).then(l=>{if(!g||g.isContextLost())return false;
     T.C=tex(g.RGB,1,0,l[0]);T.D=tex(g.RGB,1,0,l[1]);T.N=tex(g.RGB,1,0,l[2]);T.R=tex(g.RGB,2,1,l[3]);
-    NAV.forEach((n,i)=>{const c=corta(l[4+i]);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);const a=tex(g.RGBA,0,1,c[0]);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);naves[n]=[a,tex(g.RGB,0,1,c[1]),tex(g.RGB,0,1,c[2])]});return true},e=>{console.warn('Portada fija:',e.message);mal=true;cv.hidden=true;document.body.classList.add('inifija');return false})}
+    ['n','t'].forEach((n,i)=>{naves[n]=[suave(l[4+i*2],1024,1024),tex(g.RGB,0,1,cuad(l[5+i*2],256,512))]});setTimeout(()=>{pideT('n');pideT('t')},900);return true},e=>{console.warn('Portada fija:',e.message);mal=true;cv.hidden=true;document.body.classList.add('inifija');return false})}
 const mide=()=>{const w=innerWidth,h=innerHeight,q=Math.min(devicePixelRatio||1,lento>1?1:1.75,Math.sqrt((lento?1.1e6:2.6e6)/(w*h)));W=w;H=h;const a=Math.round(w*q),b=Math.round(h*q);dp=a/w;if(cv.width!==a||cv.height!==b){cv.width=a;cv.height=b}};
-/* composición de la portada: en vertical el planeta asoma grande por abajo a la derecha; en horizontal, a la derecha */
-const comp=()=>W>H*1.05?{x:W*.70,y:H*.60,r:Math.min(H*.66,W*.36),n:[[W*.53,H*.34,H*.26,.62],[W*.84,H*.68,H*.22,.62]]}:{x:W*.60,y:H*.60,r:Math.max(W*.66,H*.30),n:[[W*.31,H*.385,Math.min(W*.40,H*.22),.62],[W*.75,H*.60,Math.min(W*.33,H*.18),.62]]};
+/* composición de la portada: en vertical el planeta asoma grande por abajo a la derecha; en horizontal, a la derecha. n: [x, y, eslora, rumbo] */
+const comp=()=>W>H*1.05?{x:W*.70,y:H*.60,r:Math.min(H*.66,W*.36),n:[[W*.545,H*.40,H*.50,.50],[W*.855,H*.66,H*.36,.50]]}:{x:W*.60,y:H*.60,r:Math.max(W*.66,H*.30),n:[[W*.34,H*.345,Math.min(W*.70,H*.34),.46],[W*.77,H*.565,Math.min(W*.50,H*.25),.46]]};
 const usa=(t,n,u)=>{g.activeTexture(g.TEXTURE0+n);g.bindTexture(g.TEXTURE_2D,t);g.uniform1i(u,n)};
-function planeta(s){g.useProgram(PP.p);g.uniform2f(U.uS,cv.width,cv.height);g.uniform2f(U.uC,s.x*dp,s.y*dp);g.uniform2f(U.uF,(s.fx??W/2)*dp,(s.fy??H/2)*dp);g.uniform1f(U.uR,s.r*dp);g.uniform1f(U.uT,s.t%3600);g.uniform1f(U.uLo,s.lo);g.uniform1f(U.uLa,s.la);g.uniform1f(U.uN,s.nub||0);g.uniform1f(U.uZ,s.nz||0);g.uniform1f(U.uA,s.a);g.uniform1f(U.uH,s.hue??-1);g.uniform3f(U.uL,-.60,-.52,.62);usa(T.C,0,U.tC);usa(T.D,1,U.tD);usa(T.N,2,U.tN);usa(T.R,3,U.tR);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
+function planeta(s){g.useProgram(PP.p);g.uniform2f(U.uS,cv.width,cv.height);g.uniform2f(U.uC,s.x*dp,s.y*dp);g.uniform2f(U.uF,(s.fx??W/2)*dp,(s.fy??H/2)*dp);g.uniform1f(U.uR,s.r*dp);g.uniform1f(U.uT,s.t%3600);g.uniform1f(U.uLo,s.lo);g.uniform1f(U.uLa,s.la);g.uniform1f(U.uN,s.nub||0);g.uniform1f(U.uZ,s.nz||0);g.uniform1f(U.uA,s.a);g.uniform1f(U.uH,s.hue??-1);g.uniform1f(U.uB,s.esp||0);g.uniform3f(U.uL,-.60,-.52,.62);usa(T.C,0,U.tC);usa(T.D,1,U.tD);usa(T.N,2,U.tN);usa(T.R,3,U.tR);g.drawArrays(g.TRIANGLE_STRIP,0,4)}
 const quad=(m,x,y,w,h,a,k,q=0,c)=>{g.uniform1f(Q.uM,m);g.uniform2f(Q.uP,x*dp,y*dp);g.uniform2f(Q.uD,w*dp,h*dp);g.uniform1f(Q.uG,a);g.uniform1f(Q.uK,k);g.uniform1f(Q.uQ,q);if(c)g.uniform3f(Q.uX,...c);g.drawArrays(g.TRIANGLE_STRIP,0,4)};
-const LLA={n:[.30,.85,.78],t:[1,.55,.20]},TOB={n_colonia:[[.16,.95]],n_corbeta:[[.085,.90]],t_colonia:[[.26,1.0]],t_corbeta:[[.1,.94]]};
+const LLA={n:[.36,.95,.80],t:[1,.55,.20]};
+/* medidas del modelo, en casillas: ancho y alto de la imagen y dónde queda en ella el punto del suelo. CEN: de ahí al centro del casco. ESL: eslora */
+const AN=4.6,AL=6.8,SX=2.3,SY=4.7,CEN=1.95,ESL=5.3,TOB={n:[[0,-.45,.62]],t:[[-1.3,-.42,.50],[1.3,-.42,.50],[0,-.45,.55]]};
 const conQ=t=>{g.useProgram(PQ.p);g.uniform2f(Q.uS,cv.width,cv.height);g.uniform1f(Q.uT,t%3600);usa(T.R,3,Q.tR)};
-/* x, y: centro. e: eslora en píxeles. a: rumbo, 0 hacia arriba. o: k opacidad, f fuerza del motor, so sombra [dx, dy, difuminado, fuerza], q roce */
-function nave(n,x,y,e,a,o={}){const N=naves[n];if(!N)return;const k=o.k??1,s=e*1.25,c=Math.cos(a),z=Math.sin(a),R=e/2;usa(N[0],0,Q.tC);if(o.so)quad(1,x+o.so[0],y+o.so[1],s*(1+o.so[2]*2),s*(1+o.so[2]*2),a,o.so[3]*k,.006+o.so[2]*.06);
-  const f=(o.f??1)*(.88+.12*Math.sin(o.t*37+x));if(f>.02)for(const[ex,ey]of TOB[n])for(const q of[1,-1]){const L=e*.44*f,w=e*.17,X=ex*q*R,Y=ey*R+L/2-e*.02;quad(2,x+X*c-Y*z,y+X*z+Y*c,w,L,a,k,0,LLA[n[0]]);const Y2=ey*R;quad(4,x+X*c-Y2*z,y+X*z+Y2*c,e*.34,e*.34,0,k*.55*f,0,LLA[n[0]])}
-  usa(N[1],1,Q.tN);usa(N[2],2,Q.tE);quad(0,x,y,s,s,a,k,o.q||0)}
+/* x, y: centro del casco. z: píxeles por casilla. a: rumbo, 0 hacia arriba. o: k opacidad, f fuerza del motor, q roce, v tren de 0 a 1, l luces */
+function nave(n,x,y,z,a,o={}){const N=naves[n];if(!N)return;const k=o.k??1,c=Math.cos(a),s=Math.sin(a),en=(X,Y)=>[x+(X*c-Y*s)*z,y+(X*s+Y*c)*z],f=(o.f??1)*(.90+.10*Math.sin(o.t*37+x));
+  if(f>.02)for(const[X,Y,w]of TOB[n]){const L=(1.2+1.9*f)*w*2.0,q=en(X,Y+CEN+L/2-.30),e=en(X,Y+CEN+.05);quad(2,q[0],q[1],w*z*1.5,L*z,a,k*Math.min(1,f*1.6),0,LLA[n]);quad(4,e[0],e[1],w*z*4.2,w*z*4.2,0,k*.50*Math.min(1,f),0,LLA[n])}
+  const d=en(AN/2-SX,AL/2-SY+CEN),v=lim(o.v||0,0,1)*8,i=Math.min(7,Math.floor(v)),hay=v>0&&typeof tren[n]==='object';
+  if(hay&&!N[2])N[2]=suave(tren[n],2048,2048);const m=j=>[(j%4)/4,(j>>2)/2,.25,.5];
+  if(hay&&i>0){usa(N[2],0,Q.tC);usa(N[2],1,Q.tN);g.uniform4f(Q.uV,...m(i-1))}else{usa(N[0],0,Q.tC);usa(hay?N[2]:N[0],1,Q.tN);g.uniform4f(Q.uV,0,0,1,1)}g.uniform4f(Q.uW,...(hay?m(i):[0,0,1,1]));g.uniform1f(Q.uF,hay?v-i:0);
+  quad(0,d[0],d[1],AN*z,AL*z,a,k,o.q||0);const l=(o.l??1)*(.42+.16*Math.sin(o.t*1.7+(n==='n'?0:2)))*(n==='t'?.42:1);if(l>.01){usa(N[1],0,Q.tC);quad(6,d[0],d[1],AN*z,AL*z,a,k*l)}}
 const flotar=(t,i)=>[Math.sin(t*.42+i*2.1)*.012+Math.sin(t*.23+i)*.008,Math.sin(t*.35+i*1.3+1)*.013];
-function escolta(p,x,y,e,a,t,k){const c=Math.cos(a),s=Math.sin(a);for(const[i,u,v]of[[0,-.60,.42],[1,.62,.50]]){const b=flotar(t*1.3,i+5),X=(u+b[0]*2)*e,Y=(v+b[1]*2)*e;nave(p+'_corbeta',x+X*c-Y*s,y+X*s+Y*c,e*.36,a+b[0]*2,{t,k,f:.8})}}
 const LO0=.985,LA0=-.30;let est=null;
 function portada(t){const c=comp();est={x:c.x,y:c.y,r:c.r,t,lo:LO0+t*.0042,la:LA0,a:1};planeta(est);conQ(t);
-  [['t',c.n[1],3],['n',c.n[0],0]].forEach(([p,q,i])=>{const b=quieto?[0,0]:flotar(t,i),m=Math.min(W,H),x=q[0]+b[0]*m,y=q[1]+b[1]*m,a=q[3]+b[0]*1.5;escolta(p,x,y,q[2],a,t,1);nave(p+'_colonia',x,y,q[2],a,{t})})}
+  [['t',c.n[1],3],['n',c.n[0],0]].forEach(([p,q,i])=>{const b=quieto?[0,0]:flotar(t,i),m=Math.min(W,H);nave(p,q[0]+b[0]*m,q[1]+b[1]*m,q[2]/ESL,q[3]+b[0]*1.5,{t})})}
 /* ---------- la bajada ----------
    E.p pueblo ('' sin nave), E.ok el mapa está listo, E.des() da en cada fotograma el sitio del suelo {x, y, e} y E.suelo() se llama al tocar */
-const AIR=2.5;
-function bajada(t,dt){E.t+=dt;const c=comp(),q=E.t,n=E.p,cx=W/2,cy=H*.46,m=Math.min(W,H);
-  if(E.f===0){/* hacia el planeta */const k=tr(q,0,AIR),R=c.r*Math.exp(Math.log(11)*k*k*(1.6-.6*k)),gx=mez(c.x,cx+c.r*.9*(R/c.r)*.22,tr(q,0,1.5)),gy=mez(c.y,cy+R*.10,tr(q,0,1.6)),nu=tr(q,.85,AIR-.10);
-    planeta({x:gx,y:gy,r:R,t,lo:E.lo+q*.0042,la:LA0,a:1,nub:nu,nz:E.nz+=dt*(.18+.5*nu),fx:cx,fy:cy});conQ(t);
-    if(n){const i=n==='n'?0:1,o=c.n[i],w=c.n[1-i],u=tr(q,0,1.7),s=mez(o[2],m*.62,u),sh=q>1.2&&q<AIR?Math.sin(q*47)*1.6*tr(q,1.2,1.9):0;const ido=tr(q,0,1.1);if(ido<1){const O=n==='n'?'t':'n',z=ido*ido*m*1.5;nave(O+'_colonia',w[0]+Math.sin(w[3]+.5)*z,w[1]-Math.cos(w[3]+.5)*z,w[2],w[3]+ido*.5,{t,k:1-tr(q,.6,1.1),f:1+ido})}
-      const X=mez(o[0],cx,u)+sh,Y=mez(o[1],cy,u)+sh*.6,a=mez(o[3],0,u);if(q<1.3)escolta(n,X,Y,s,a,t,1-tr(q,.7,1.3));nave(n+'_colonia',X,Y,s,a,{t,f:1+u*.5,q:tr(q,1.0,1.7)*(1-tr(q,2.1,AIR+.2))})}
-    if(q>=AIR&&E.ok){E.f=1;E.t=0;E.abre()}else if(q>=AIR&&!E.ok&&q>AIR+12){E.f=1;E.t=0;E.abre()}return}
+const AIR=3.1;
+/* nubes que pasan por delante de la nave: suben porque ella baja */
+function jirones(q,k,m){if(k<=0)return;for(let i=0;i<9;i++){const u=(q*(.55+.07*(i%4))+i*.273)%1,s=m*(.55+.12*(i%3)),a=Math.sin(u*Math.PI);quad(3,W/2+Math.sin(i*2.7)*W*.46,H*(1.15-u*1.3),s*1.5,s,i*.9,k*a*.42,0,[1.02,1.06,1.08])}}
+function bajada(t,dt){E.t+=dt;const c=comp(),q=E.t,n=E.p,cx=W/2,cy=H*.45,m=Math.min(W,H),Z0=Math.min(H*.40,W*.86)/ESL;
+  if(E.f===0){/* hacia el planeta. Las nubes de la cámara no salen hasta que el planeta tapa todo el cielo: antes solo se espesan las suyas */
+    const k=tr(q,0,AIR),R=c.r*Math.exp(Math.log(15)*k*k*(1.6-.6*k)),gx=mez(c.x,cx,tr(q,0,1.5)),gy=mez(c.y,cy+R*.10,tr(q,0,1.6)),le=Math.hypot(Math.max(gx,W-gx),Math.max(gy,H-gy))/R;
+    if(le<.96&&!E.nu)E.nu=q;const nu=E.nu?tr(q,E.nu,AIR-.05):0,esp=sua((1.02-le)/.72);
+    planeta({x:gx,y:gy,r:R,t,lo:E.lo+q*.0042,la:LA0,a:1,nub:nu,esp,nz:E.nz+=dt*(.18+.5*nu),fx:cx,fy:cy});conQ(t);
+    if(n){const i=n==='n'?0:1,o=c.n[i],w=c.n[1-i],u=tr(q,0,1.9),z=mez(o[2]/ESL,Z0,u),sh=q>1.6&&q<AIR?Math.sin(q*47)*1.5*tr(q,1.6,2.2):0,ido=tr(q,0,1.2);if(ido<1){const O=n==='n'?'t':'n',d=ido*ido*m*1.7;nave(O,w[0]+Math.sin(w[3]+.4)*d,w[1]-Math.cos(w[3]+.4)*d,w[2]/ESL,w[3]+ido*.4,{t,k:1-tr(q,.7,1.2),f:1+ido*.6})}
+      nave(n,mez(o[0],cx,u)+sh,mez(o[1],cy,u)+sh*.6,z,mez(o[3],0,u),{t,f:1+u*.35,q:tr(q,1.5,2.2)*(1-tr(q,2.7,AIR+.3))})}
+    if(n)jirones(q,E.nu?tr(q,E.nu+.25,AIR-.3):0,m);
+    const ya=E.ok&&(!n||typeof tren[n]==='object'||tren[n]===''||q>AIR+5);if(n)pideT(n);
+    if(q>=AIR&&(ya||q>AIR+12)){E.f=1;E.t=0;E.abre()}return}
   /* se abren las nubes sobre el mapa */
-  const d=E.des(),h=mez(-.35,1.35,tr(q,.05,1.55)),nu=1-tr(q,.7,1.9)*.9;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(q<1.9)planeta({x:0,y:0,r:1,t,lo:0,la:0,a:0,nub:nu,nz:E.nz+=dt*.5,hue:h,fx:d.x,fy:d.y});conQ(t);
+  const d=E.des(),h=mez(-.35,1.35,tr(q,.05,1.55)),nu=1-tr(q,.7,1.9)*.9;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);if(q<1.9)planeta({x:0,y:0,r:1,t,lo:0,la:0,a:0,nub:nu,nz:E.nz+=dt*.5,hue:h,fx:d.x,fy:d.y-(n?d.e*CEN:0)});conQ(t);
   if(!n){if(q>1.9)fin();return}
-  const TS=3.1,k=lim(q/TS,0,1),b=sua(k)*.72+(1-Math.pow(1-k,2.2))*.28,s=mez(m*.62,d.e,b),X=mez(cx,d.x,tr(q,0,2.2)),Y=mez(cy,d.y,tr(q,0,2.7)),al=1-b,v=tr(q,TS-1,TS);
-  /* polvo que levanta el motor y, al posarse, el anillo grande */
-  const N=26,pol=(i,r,z,K,col)=>quad(3,d.x+Math.cos(i*2.4)*r,d.y+d.e*.10+Math.sin(i*2.4)*r*.72,z,z,i*1.7,K,0,col),A=E.col||[.93,.85,.68];
-  if(v>0&&q<TS)for(let i=0;i<N;i++){const u=(q*1.7+i*.137)%1;pol(i,d.e*(.28+u*.75),d.e*(.22+u*.5),v*(1-u)*Math.min(1,u*6)*.62,A)}
-  if(q<TS+.35){const sw=1-tr(q,TS+.02,TS+.32);nave(n+'_colonia',X,Y,s*(1+(1-sw)*-.12),Math.sin(q*2.2)*.05*al,{t,k:sw,f:mez(1.1,.45,b)*(q<TS?1:0),so:[s*(.05+al*.55),s*(.07+al*.75),.015+al*.13,(.62-al*.30)*tr(q,.75,1.5)]})}
-  if(q>=TS){const nv=[];if(!E.toco){E.toco=1;E.suelo()}const u=(q-TS)/1.25;if(u<1&&n){const P=n==='n'?[[1,.62,.74],[.96,.86,.90],[.72,.86,.44]]:[[.94,.70,.36],[.56,.92,1],[.70,.72,.82]];for(let i=0;i<22;i++){const j=(i*53%23)/23,r=d.e*(.25+(1-Math.pow(1-u,2.2))*(.55+j*.75)),z=d.e*(.035+.03*j)*(1-u*.5);nv.push([d.x+Math.cos(i*1.7+u*.5)*r,d.y+Math.sin(i*1.7+u*.5)*r*.7-Math.sin(Math.min(1,u*1.5)*3.14)*d.e*(.25+j*.35),z*(n==='n'?1.9:1.2),z,i+u*7,Math.min(1,(1-u)*2.4),P[i%3]])}}if(u<1)for(let i=0;i<N+12;i++){const j=(i*37%19)/19,r=d.e*(.20+(1-Math.pow(1-u,2.4))*(.75+j*.75));pol(i,r,d.e*(.50+u*.75)*(.7+j*.5),Math.min(1,u*14)*Math.pow(1-u,1.5)*.95,i%3?A:[A[0]*.93,A[1]*.92,A[2]*.92])}else{fin();return}for(const v of nv)quad(5,v[0],v[1],v[2],v[3],v[4],v[5],0,v[6])}}
+  /* TC: toca suelo. TS: el mapa enseña su pieza, debajo de este mismo fotograma. Los naiu se posan; los torek caen a plomo y frenan al final */
+  const T_=n==='t',TC=T_?3.2:3.5,TS=TC+.34,k=lim(q/TC,0,1),b=1-Math.pow(1-k,T_?1.9:2.5),z=mez(Z0,d.e,sua(lim(q/(TC-.45),0,1))),G_=d.y-CEN*z,hh=Math.max(0,1-b),alt=hh*(T_?7.5:6.2),en=tr(q,0,1.5);
+  const bot=q>TC?-.075*Math.sin(lim((q-TC)/.34,0,1)*Math.PI)*(T_?1.4:1):0,X=mez(cx,d.x,tr(q,0,2.0)),Y=mez(cy,G_-alt*.8*z,en)-bot*z,v=tr(q,TC-1.25,TC);
+  const N=26,e=d.e*4,pol=(i,r,s,K,col)=>quad(3,d.x+Math.cos(i*2.4)*r,d.y+Math.sin(i*2.4)*r*.72,s,s,i*1.7,K,0,col),A=E.col||[.93,.85,.68];
+  /* la sombra espera en el suelo y se junta con la nave al llegar */
+  if(q<TS+.3){const f=tr(q,.8,1.7)*(1-tr(q,TS,TS+.3)),w=1+alt*.10,x=d.x+(.62*alt+.55)*z*en,y=d.y-(.52*alt+.45)*z*en;quad(1,x,y,3.9*z*w,2.5*z*w,-.62,f*(.50-hh*.22),.55-hh*.5);quad(1,d.x+.62*alt*z,d.y-.52*alt*z,3.3*z*w,2.7*z*w,0,f*(.42-hh*.2),.6-hh*.5)}
+  if(v>0&&q<TC)for(let i=0;i<N;i++){const u=(q*1.7+i*.137)%1;pol(i,e*(.24+u*.70),e*(.20+u*.46),v*(1-u)*Math.min(1,u*6)*.55,A)}
+  if(q>=TS&&!E.toco){E.toco=1;E.suelo()}
+  const sw=1-tr(q,TS+.05,TS+.45);if(sw>0)nave(n,X,Y,z,Math.sin(q*2.1)*.035*hh,{t,k:sw,f:q<TC?mez(1.25,.75,b):.75*(1-tr(q,TC,TC+.2)),v:tr(q,TC-2.1,TC-.65),l:sw*(1-tr(q,TC,TS))});
+  if(q<1.3)jirones(q+AIR,1-tr(q,.5,1.3),m);
+  if(q>=TC){const u=(q-TC)/1.6;if(u>=1){fin();return}
+    for(let i=0;i<N+14;i++){const j=(i*37%19)/19,r=e*(.20+(1-Math.pow(1-u,2.4))*(.70+j*.75));pol(i,r,e*(.42+u*.70)*(.7+j*.5),Math.min(1,u*9)*Math.pow(1-u,1.5)*.95,i%3?A:[A[0]*.93,A[1]*.92,A[2]*.92])}
+    if(n==='n'&&u<.95)for(let i=0;i<16;i++){const j=(i*53%17)/17,U=u/.95,r=e*(.32+(1-Math.pow(1-U,2.2))*(.45+j*.7)),s=e*(.030+.026*j)*(1-U*.5);quad(5,d.x+Math.cos(i*1.7+U*.6)*r,d.y+Math.sin(i*1.7+U*.6)*r*.7-Math.sin(Math.min(1,U*1.4)*3.14)*e*(.18+j*.3),s*1.9,s,i+U*7,Math.min(1,(1-U)*2.4),0,i%3?[1,.62,.74]:[.96,.86,.90])}}}
 function fin(){if(!E)return;const e=E;E=null;if(!e.toco)e.suelo();apaga();e.fin()}
 function ciclo(ts){if(!vivo)return;raf=requestAnimationFrame(ciclo);if(document.hidden)return;const dt=Math.min(.05,(ts-ult)/1000||0);if(ult&&!E){const r=ts-ult;ciclo.m=(ciclo.m||16)*.94+Math.min(200,r)*.06;ciclo.n=(ciclo.n||0)+1;if(ciclo.n>50&&ciclo.m>34&&lento<2){lento++;ciclo.n=0;ciclo.m=16}}ult=ts;t0+=dt;mide();g.viewport(0,0,cv.width,cv.height);
   try{E?bajada(t0,dt):portada(t0)}catch(e){console.error(e);if(E)fin();else apaga();return}
@@ -114,7 +136,7 @@ return{
   /* tapa: todavía no se ve nada del mapa */
   get tapa(){return!!E&&E.f===0},
   /* o: p pueblo o '', des, suelo, fin, abre, col. Devuelve una función para avisar de que el mapa ya está */
-  baja(o){if(mal||!g||g.isContextLost()||quieto||!naves.n_colonia)return null;E={t:0,f:0,nz:0,ok:0,toco:0,abre(){},...o,lo:est?est.lo:LO0};alfa=1;cv.style.opacity=1;if(!vivo)enciende();cv.hidden=false;return()=>{if(E)E.ok=1}},
-  salta(){if(!E)return;if(E.f===0){if(E.ok){E.f=1;E.t=E.p?1.7:1.2;E.abre()}else E.t=Math.max(E.t,AIR)}else fin()},
+  baja(o){if(mal||!g||g.isContextLost()||quieto||!naves.n)return null;E={t:0,f:0,nz:0,ok:0,toco:0,abre(){},...o,lo:est?est.lo:LO0};alfa=1;cv.style.opacity=1;if(!vivo)enciende();cv.hidden=false;return()=>{if(E)E.ok=1}},
+  salta(){if(!E)return;if(E.f===0){if(E.ok){E.f=1;E.t=E.p?1.9:1.2;E.abre()}else E.t=Math.max(E.t,AIR)}else fin()},
   foto(t=8){t0=t;mide();g.viewport(0,0,cv.width,cv.height);portada(t)}
 }})();

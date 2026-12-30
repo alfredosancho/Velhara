@@ -2199,14 +2199,14 @@ function llegada(p,go){if(LL)return;const e=$('pue'),q=[$('title'),e];LL={t:0,n:
   setTimeout(()=>{try{go()}catch(x){LL=null;document.body.classList.remove('lleg');quita();portadaFuera();throw x}
     LL.z=cam.z;const nv=()=>G.bs.find(b=>b.t==='nave');
     LL.ya=VIN&&VIN.baja({p,col:PL().col&&PL().col.sand?PL().col.sand.map(v=>v/255):undefined,abre(){if(LL)LL.op=1;document.body.classList.remove('por')},
-      des(){const b=nv(),c=ctr(b),o=toScr(c.x,c.y-9)||[W/2,Hh/2];return{x:o[0]+LX,y:o[1],e:80*cam.z*1.02}},
-      suelo(){if(!LL||!LL.hid)return;LL.hid=0;const b=nv(),[x,y,w,h]=boxT('nave',b.i);BN.set(b.id,performance.now());FX.push({k:'u',x,y,w,h,t:0,d:1.1,big:1});snd(68,1.3);setTimeout(()=>snd(rz_==='t'?330:520,.7),260)},
+      des(){const b=nv(),c=ctr(b),o=toScr(c.x,c.y)||[W/2,Hh/2],l=toScr(c.x-40,c.y),r=toScr(c.x+40,c.y);/* e: píxeles por casilla */return{x:o[0]+LX,y:o[1],e:l&&r?(r[0]-l[0])/4:20*cam.z}},
+      suelo(){if(!LL||!LL.hid)return;LL.hid=0;snd(68,1.3);setTimeout(()=>snd(rz_==='t'?330:520,.7),260)},
       fin(){llegaFin()}});
     if(!LL.ya){/* sin escena: un fundido */LL.hid=0;document.body.classList.add('fun');portadaFuera();requestAnimationFrame(()=>{llegaFin();setTimeout(()=>document.body.classList.remove('fun'),700)})}
     setTimeout(quita,480)},p?70:40)}
 function llegaFin(){if(!LL)return;if(LL.z)cam.z=LL.z;LL=null;lim();document.body.classList.remove('lleg','por','eli');last=performance.now();uiAll();uiSheet();save()}
 /* devuelve si hay que pintar el mapa en este fotograma */
-function llegaF(dt){if(!LL.ya)return!LL.op;if(!LL.op){if(!VIN.nublado)return false;if(++LL.n>7&&lamOK())LL.ya();cam.z=Math.max(zm(),LL.z*.46);return true}LL.t+=dt;const k=clamp((LL.t-.25)/3.1,0,1);cam.z=Math.max(zm(),LL.z*(.46+.54*(ease(k)*.7+(1-(1-k)*(1-k))*.3)));return true}
+function llegaF(dt){if(!LL.ya)return!LL.op;if(!LL.op){if(!VIN.nublado)return false;if(++LL.n>7&&lamOK())LL.ya();cam.z=Math.max(zm(),LL.z*.46);return true}LL.t+=dt;const k=clamp((LL.t-.25)/2.7,0,1);cam.z=Math.max(zm(),LL.z*(.46+.54*(ease(k)*.7+(1-(1-k)*(1-k))*.3)));return true}
 addEventListener('pointerdown',e=>{if(LL&&VIN&&VIN.bajando){e.preventDefault();e.stopPropagation();VIN.salta()}},true);
 /* ---------- Elegir pueblo ---------- */
 const pros=P=>`<ul class="pros">${P.si.map(t=>`<li class="y">${t}</li>`).join('')}${P.no.map(t=>`<li>${t}</li>`).join('')}</ul>`;
