@@ -123,10 +123,10 @@ colon:{e:5,n:'Colonización',c:360,d:'Naves colonia y de suministros para otros 
 comer:{e:5,n:'Comercio interplanetario',c:320,d:'Cada colonia autónoma envía a las demás lo que mejor se le da.',q:['colon']},
 teles:{e:5,n:'Radioastronomía',c:240,d:'Radiotelescopio, para descubrir otras estrellas.',q:['satel']},
 sonda:{e:5,n:'Sondas interestelares',c:280,d:'Desde el cosmódromo, para visitar las estrellas descubiertas.',q:['teles']},
-astro:{e:6,n:'Minería de asteroides',c:320,d:'Plataformas que envían recursos desde otros sistemas.',q:['sonda','modul']},
+astro:{e:6,n:'Minería de asteroides',c:320,d:'Plataformas, que se encargan en el cosmódromo y envían recursos desde otros sistemas.',q:['sonda','modul']},
 xeno:{e:6,n:'Xenología',c:340,d:'Entender a otras civilizaciones y pactar con ellas.',q:['sonda']},
-plieg:{e:6,n:'Pliegue del espacio',c:400,d:'Anillo de pliegue: doble de alcance y naves tres veces más rápidas.',q:['sonda','modul']},
-arca:{e:6,n:'Naves arca',c:440,d:'Colonias en planetas de otras estrellas.',q:['plieg','colon']},
+plieg:{e:6,n:'Pliegue del espacio',c:400,d:'Anillo de pliegue, que se encarga en el cosmódromo: doble de alcance y naves tres veces más rápidas.',q:['sonda','modul']},
+arca:{e:6,n:'Naves arca',c:440,d:'Desde el cosmódromo, colonias en planetas de otras estrellas.',q:['plieg','colon']},
 vacio:{e:6,n:'Cartografía del vacío',c:560,d:'Toda la galaxia queda al alcance de vuestras naves.',q:['plieg','xeno']}
 };
 const ERA=[,{n:'Campamento'},{n:'Aldea',t:3,p:16},{n:'Villa',t:7,p:38},{n:'Ciudad',t:11,p:75},{n:'Metrópoli',t:20,p:110},{n:'Civilización estelar',t:34,p:140}];
@@ -1617,6 +1617,8 @@ function uiSheet(keep){
   if(!tab){s.hidden=true;uiGoal();return}s.hidden=false;let h='';
   if(tab==='build'){
     h=hd('Construir')+`<div class="tabs">${CATO.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${CATS[i]}</button>`).join('')}</div>`+(l=>[...new Set(l.map(k=>B[k].sub||''))].sort((a,b)=>!!a-!!b).map(u=>(u?`<h3 class="sub">${u}</h3>`:'')+l.filter(k=>(B[k].sub||'')===u).map(k=>{const d=B[k],ok=!d.tech||tec(d.tech);return`<button class="card ${ok?'':'off'}" ${ok?`data-b="${k}"`:'disabled'}><canvas data-s="${k}" width="198" height="186"></canvas><span><h3>${d.n}</h3><p>${ok?d.d:`Se desbloquea con ${nT(d.tech)}`}${ok&&!d.road?` Ocupa ${d.s[0]}×${d.s[1]}.`:''}${ok&&d.w?` ${d.w} ${d.w>1?'trabajadores':'trabajador'}.`:''}</p>${ok?(d.road?csR(k):cs(costOf(k))):''}</span></button>`}).join('')).join(''))(Object.keys(B).filter(k=>B[k].cat===cat));if(cat===4)h=h.replace('Defensa</button></div>','Defensa</button></div>'+warHtml())+beasts();
+    /* lo que no se construye: se encarga en el cosmódromo */
+    if(cat===5){const l=Object.keys(JOBS).filter(k=>tec(JOBS[k].tech)),c=G.bs.find(b=>b.t==='cosmo'&&!b.bt);if(l.length)h+=`<h3 class="sub">Se encargan en el cosmódromo</h3>${c?`<button class="btn" style="width:100%" data-a="tocos">Ir al cosmódromo</button>`:'<p class="note">Construye antes un cosmódromo.</p>'}${l.map(k=>`<div class="job"><h3>${JOBS[k].n}</h3><p>${JOBS[k].d}${k==='ani'&&GA.an?' Ya lo tenéis.':''}</p>${cs(needK(k))}</div>`).join('')}`}
   }else if(tab==='tech'){
     h=hd('Saber')+sabHead()+(G.era<ERA.length-1?(e=>{const E=ERA[e],n=G.tech.length,p=allN();return`<div class="sec"><h3>Próxima etapa: ${E.n}</h3><div class="pb"><i style="width:${Math.min(100,n/E.t*100)}%"></i><span>${n} de ${E.t} tecnologías</span></div><div class="pb" style="margin-top:6px"><i style="width:${Math.min(100,p/E.p*100)}%"></i><span>${p} de ${E.p} habitantes</span></div><p class="note" style="margin:8px 0 0">Al llegar se podrán aprender: ${Object.keys(T).filter(k=>T[k].e===e).map(k=>T[k].n).join(', ')}.</p></div>`})(G.era+1):'')+[1,2,3,4,5,6].map(e=>{const E=ERA[e],op=e<=G.era;return`<div class="sec"><h3>${E.n}${op?'':`: necesita ${E.t} tecnologías (tienes ${G.tech.length}) y ${E.p} habitantes (sois ${allN()})`}</h3>${(l=>l.length?`<p style="color:var(--ok);font-weight:600;font-size:15px;margin-bottom:8px">Aprendido: ${l.join(', ')}</p>`:'')(G.tech.filter(k=>T[k].e===e).map(k=>T[k].n))}${op||e===G.era+1?Object.keys(T).filter(k=>T[k].e===e&&!tec(k)).map(k=>{const q=T[k],d=tec(k),m=(q.q||[]).filter(x=>!tec(x));const bk=Object.keys(B).find(b=>B[b].tech===k&&!B[b].road),en=G.sab>=q.c,ok=techOk(k);return`<div class="tech"><canvas ${bk?`data-s="${bk}"`:`data-i="${k}"`} width="198" height="186"></canvas><div><h3>${q.n}</h3><p>${q.d}${m.length?` Antes: ${m.map(nT).join('; ')}.`:''}</p>${ok?en?`<button class="btn" data-t="${k}">Aprender por ${q.c} ${icoW}</button>`:`<div class="pb"><i style="width:${Math.min(100,G.sab/q.c*100)}%"></i><span>${nf(G.sab)} de ${q.c} puntos, ${mins((q.c-G.sab)/sabR())}</span></div>`:`<p><b>Cuesta ${q.c} puntos</b></p>${op?'':`<p class="warn">Se abre con la etapa ${E.n}: ${eraGap(e)}.</p>`}`}</div></div>`}).join(''):''}</div>`}).join('');
   }else if(tab==='folk'){
@@ -1698,12 +1700,13 @@ $('sheet').onclick=e=>{
   if(D.cat){cat=+D.cat;uiSheet();return}
   if(D.b){rp=null;pl=D.b;tab='';sel=-1;ghost=B[pl].road?-1:suggest(pl);uiSheet();uiPlace();return}
   if(D.job){setJob(D.job,G.pid);uiAll();return}
-  if(D.t){if(techOk(D.t)&&G.sab>=T[D.t].c){G.sab-=T[D.t].c;G.tech.push(D.t);log(`Aprendido: ${T[D.t].n}.`);toast(`Aprendido: ${T[D.t].n}`);snd(700,.25)}uiAll();return}
+  if(D.t){if(techOk(D.t)&&G.sab>=T[D.t].c){G.sab-=T[D.t].c;G.tech.push(D.t);log(`Aprendido: ${T[D.t].n}.`);toast(Object.values(JOBS).some(j=>j.tech===D.t)?`Aprendido: ${T[D.t].n}. Se encarga en el cosmódromo`:`Aprendido: ${T[D.t].n}`);snd(700,.25)}uiAll();return}
   switch(D.a){
     case'close':tab='';sel=-1;break;
     case'exp':{const c=expCost();if(pay(c)){G.ex.push({i:sel,f:0,d:10+dist(H[sel],H[G.home])*.22});toast('Expedición en camino');tab='';sel=-1}break}
     case'link':{if(layPath(linkPath(s)))snd(300,.1);break}
-    case'party':party();break;case'sys':openSys();return;case'gal':openGal();return;case'launch':launch(s);if(!s.job){tab='';sel=-1;const c=ctr(s);cam.x=c.x;cam.y=c.y-(W<Hh?60:20)/cam.z;lim()}break;
+    case'party':party();break;case'tocos':{const l=G.bs.filter(b=>b.t==='cosmo'&&!b.bt),b=l.find(b=>!b.job)||l[0];if(b){sel=b.i;tab='sel';const c=ctr(b);cam.x=c.x;cam.y=c.y+(!LS.matches&&W<700?60/cam.z:0);lim();uiAll();uiSheet()}return}
+    case'sys':openSys();return;case'gal':openGal();return;case'launch':launch(s);if(!s.job){tab='';sel=-1;const c=ctr(s);cam.x=c.x;cam.y=c.y-(W<Hh?60:20)/cam.z;lim()}break;
     case'nojob':{for(const g in s.in)if(s.in[g]>=1){give(g,Math.floor(s.in[g]));s.in[g]=0}s.job=null;s.pr=0;break}
     case'fix':if(pay({pie:4,fib:3})){fixB(s);snd(450,.1)}else toast('Faltan piedra o fibra',1);break;
     case'fixall':for(const o of G.bs)if(o.brk&&pay({pie:4,fib:3}))fixB(o);if(G.bs.some(o=>o.brk))toast('No alcanza para reparar todo',1);break;
