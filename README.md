@@ -18,9 +18,10 @@ Y después, abrir <http://localhost:8000>.
 
 ## Qué tiene
 
+- **Dos pueblos para elegir:** los naiu cultivan sus edificios, comen del coral vivo y se llevan bien con el planeta; los torek los tallan en piedra, no sienten el frío ni las estaciones y hay que esculpir a cada nuevo habitante. Cada uno tiene su árbol de tecnologías, sus edificios propios y su aspecto.
 - **Logística:** todo viaja en carretas por las calles que trazas, o en barcaza entre puertos.
 - **Producción:** trece recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
-- **Civilización:** 56 tecnologías, seis etapas y una decisión de gobierno en cada salto.
+- **Civilización:** unas 60 tecnologías por pueblo, seis etapas y una decisión de gobierno en cada salto.
 - **Energía:** turbinas, placas solares, geotermia y reactores que hay que refrigerar con agua. La que sobra acelera la industria.
 - **Expediciones:** la nave abre la niebla por donde pasa.
 - **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
@@ -40,6 +41,8 @@ Y después, abrir <http://localhost:8000>.
 | `index.html` | Página y textos fijos |
 | `css/velhara.css` | Estilos de la interfaz |
 | `js/velhara.js` | El juego: datos, mundo, reglas, dibujo e interfaz, por secciones |
+| `js/pueblos.js` | Los dos pueblos: qué cambia en edificios, tecnologías, recursos y textos |
+| `js/piezas-n.js`, `js/piezas-t.js` | Posición de las piezas de cada pueblo (generado) |
 | `js/red.js` | Conexión entre aparatos (WebRTC sin servidores) y códigos QR |
 | `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
 | `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
@@ -56,6 +59,7 @@ En `js/velhara.js`, los datos están al principio:
 - `B`: edificios, con su coste, producción y descripción. `SZ` es su tamaño en casillas.
 - `T`: tecnologías. `ERA` y `CIV`: etapas y decisiones.
 - `GOALS`: objetivos. `EV`: sucesos. `RUIN`: la historia de las ruinas.
+- `js/pueblos.js`: los pueblos, como cambios sobre `B`, `T` y los recursos. `pueblo(r)` los aplica en el sitio y `vz()` cambia las palabras de los textos. `PB` y `PT` guardan la lista completa de cada uno. Las partidas anteriores a los pueblos siguen con los colonos (`rz` vacío).
 - `ENM`: criaturas de la Costra. `WAV`: tipos de oleada. `creatures()` mueve a las criaturas, `defend()` hace actuar a las defensas y `pickRift()` elige dónde se abren las grietas.
 - `PLN`: planetas, con su rendimiento por edificio, su paleta y los ajustes de su mapa. `SY` guarda las demás colonias y `goTo()` cambia de una a otra.
 - `INC`: imprevistos de una colonia autónoma. `selfOK()`: qué hace falta para serlo. `JOBS`: encargos del cosmódromo.
@@ -70,7 +74,7 @@ El mundo mide 184×184 casillas de paisaje. Las partidas de versiones anteriores
 
 Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
 
-Al publicar cambios, sube el número `?v=` de los tres archivos en `index.html` para que ningún navegador mezcle versiones.
+Al publicar cambios, sube el número `?v=` de todos los archivos en `index.html` para que ningún navegador mezcle versiones.
 
 ## Regenerar las piezas
 
@@ -83,7 +87,14 @@ pip install playwright pillow && playwright install chromium
 npm run piezas
 ```
 
-Esto actualiza `assets/piezas.webp` y `js/piezas.js`.
+Esto actualiza `assets/piezas.webp` y `js/piezas.js`. Para los edificios de un pueblo:
+
+```bash
+python3 bake.py --pueblo n && python3 pack.py n   # naiu; con t, torek
+python3 vinetas.py                                # las imágenes de la pantalla de elección
+```
+
+Los modelos comunes toman la forma y los colores de cada pueblo en `style()`; los que son solo suyos están en `pueblos.js`.
 
 ## Probar
 

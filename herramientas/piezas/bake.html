@@ -1,5 +1,6 @@
 <!DOCTYPE html><body><script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script><script type="module">
-import {barreno,escupidor,pinzas,madrepora,abrojo,costronD,velo,barco,title,MODELS,cart,GOODS,THREE,seed} from './modelos.js';
+import {barreno,escupidor,pinzas,madrepora,abrojo,costronD,velo,barco,title,MODELS,cart,GOODS,THREE,seed,style} from './modelos.js';
+import {lista,modelo} from './pueblos.js';
 const PX=96,SS=2,K=.8; // px por casilla, supersampling, proyección vertical
 const R=new THREE.WebGLRenderer({antialias:false,alpha:true});R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFShadowMap;R.outputColorSpace=THREE.LinearSRGBColorSpace;R.setClearColor(0,0);
 const cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
@@ -43,5 +44,5 @@ window.titleImg=()=>{const S=1500,sc=new THREE.Scene(),g=title();sc.add(g);const
   x.fillStyle='#0c4552';x.fillRect(0,0,S,S);const gr=x.createRadialGradient(S/2,S*.62,S*.2,S/2,S*.62,S*.62);gr.addColorStop(0,'#2f98a0');gr.addColorStop(.55,'#155f6c');gr.addColorStop(1,'#0c4552');x.fillStyle=gr;x.fillRect(0,0,S,S);let r=9;const rn=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<220;i++){x.fillStyle='rgba(255,255,255,'+(.25+rn()*.7)+')';x.beginPath();x.arc(rn()*S,rn()*S*.75,.7+rn()*1.8,0,7);x.fill()}
   for(const[X,Y,Q,c1,c2]of[[1010,330,62,'#ffd98a','#c9803a'],[430,470,24,'#f3b0c8','#a04a78']]){const m=x.createRadialGradient(X-Q*.4,Y+Q*.1,Q*.1,X,Y,Q*1.1);m.addColorStop(0,c1);m.addColorStop(1,c2);x.fillStyle=m;x.beginPath();x.arc(X,Y,Q,0,7);x.fill()}
   x.shadowColor='#7fe0dc';x.shadowBlur=70;x.drawImage(t,0,0);x.shadowBlur=0;x.drawImage(t,0,0);return cv.toDataURL('image/jpeg',.88)};
-window.names=()=>Object.keys(MODELS);const EX={abrojo:[1,abrojo],costron:[1.5,costronD],velo:[1,velo],barco:[1.6,barco],barreno:[1.5,barreno],escupidor:[1.5,escupidor],pinzas:[1.5,pinzas],madrepora:[2.8,madrepora]};window.one=n=>{const q=n.match(/^(abrojo|costron|velo|barco|barreno|escupidor|pinzas|madrepora)_(\d)$/);if(q)return bake(n,EX[q[1]][0],EX[q[1]][0],EX[q[1]][1](+q[2]));if(n.startsWith('car_')){const[,g,d]=n.split('_');return bake(n,1,1,cart(g,+d))}const[w,h,f]=MODELS[n];return bake(n,w,h,f)};window.goods=GOODS;window.PX=PX;window.ready=1;
+window.names=p=>p?lista(p):Object.keys(MODELS);window.pueblo=p=>{window.PU=p||'';style(window.PU)};const EX={abrojo:[1,abrojo],costron:[1.5,costronD],velo:[1,velo],barco:[1.6,barco],barreno:[1.5,barreno],escupidor:[1.5,escupidor],pinzas:[1.5,pinzas],madrepora:[2.8,madrepora]};window.one=n=>{const q=n.match(/^(abrojo|costron|velo|barco|barreno|escupidor|pinzas|madrepora)_(\d)$/);if(q)return bake(n,EX[q[1]][0],EX[q[1]][0],EX[q[1]][1](+q[2]));if(n.startsWith('car_')){const[,g,d]=n.split('_');return bake(n,1,1,cart(g,+d))}const[w,h,f]=window.PU?modelo(window.PU,n):MODELS[n];return bake(n,w,h,f)};window.goods=GOODS;window.PX=PX;window.ready=1;
 </script></body>
