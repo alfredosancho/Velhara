@@ -29,6 +29,7 @@ Y después, abrir <http://localhost:8000>.
 - **Inteligencia artificial:** un núcleo que coordina la colonia, drones que reparan, defensas sin gente y un gestor que decide lo corriente. Con todo ello la colonia puede bastarse sola.
 - **Sistema planetario:** al alejar el mapa del todo aparecen otros cinco planetas, cada uno con su terreno, su vegetación y sus reglas. Desde el cosmódromo se lanzan satélites, suministros y naves colonia. Las colonias autónomas siguen vivas sin que nadie las mire y solo llaman por accidentes o ataques inesperados.
 - **Galaxia:** al alejar otra vez aparece una espiral con 31 estrellas más. El radiotelescopio las pone en el mapa, las sondas las visitan y las naves arca fundan colonias en sus 52 planetas. Hay yacimientos, otras civilizaciones y cinco ecos que llevan al centro.
+- **Varios jugadores:** hasta cuatro en la misma wifi, cada uno con su colonia. Se conectan leyendo un código QR, sin servidores. Los planetas de los demás aparecen en el sistema: se pueden visitar en directo, enviar recursos o drones de refuerzo y compartir el mapa de estrellas.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
 - **Pantalla completa** en los navegadores que la permiten.
 
@@ -39,6 +40,8 @@ Y después, abrir <http://localhost:8000>.
 | `index.html` | Página y textos fijos |
 | `css/velhara.css` | Estilos de la interfaz |
 | `js/velhara.js` | El juego: datos, mundo, reglas, dibujo e interfaz, por secciones |
+| `js/red.js` | Conexión entre aparatos (WebRTC sin servidores) y códigos QR |
+| `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
 | `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
 | `assets/` | Piezas, portada e iconos |
 | `herramientas/piezas/` | Modelos 3D y su conversión a imágenes |
