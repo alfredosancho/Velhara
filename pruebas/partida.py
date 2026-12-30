@@ -58,6 +58,10 @@ with sync_playwright() as p:
     pag.evaluate('__v.openSys()')
     pag.wait_for_function('__v.sys && __v.sys.t >= 1', timeout=30000)
     planetas = pag.locator('#sysl button').count()
+    # y la de la galaxia
+    pag.locator('#sysp [data-y=gal]').click()
+    pag.wait_for_function('__v.sys.g >= 1', timeout=30000)
+    estrellas = pag.locator('#sysl button').count()
     pag.locator('#sysp [data-y=back]').click()
     pag.wait_for_function('!__v.sys', timeout=30000)
     if len(sys.argv) > 1:
@@ -69,6 +73,8 @@ if len(hechos) < 4:
     fallos.append(f'solo se construyó {hechos}')
 if antes[:3] != despues[:3] or abs(antes[3] - despues[3]) > 1:  # al cargar avanza una décima
     fallos.append(f'la partida cargada no coincide: {antes} -> {despues}')
+if estrellas != 32:
+    fallos.append(f'la galaxia enseña {estrellas} estrellas')
 if planetas != 6:
     fallos.append(f'el sistema enseña {planetas} planetas')
 print('Construido:', ', '.join(hechos))

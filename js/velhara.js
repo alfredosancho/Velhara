@@ -62,12 +62,13 @@ nucleo:{n:'Núcleo de IA',d:'Coordina la colonia: toda la producción sube un 10
 hangar:{n:'Hangar de drones',d:'Tres drones que reparan averías solos, también durante un ataque. Usa 4 de energía y necesita un núcleo de IA.',cat:5,sub:'Inteligencia artificial',cost:{met:20,her:8,cir:10},en:-4,dr:1,tech:'drones',bt:14},
 refin:{n:'Refinería',d:'3 agua dan 1 combustible. Usa 4 de energía.',cat:5,sub:'Industria del espacio',cost:{pie:16,met:24,vid:8,her:8},w:2,in:{agu:3},out:{cbl:1},rate:4,en:-4,pol:2,tech:'cohet',bt:16},
 montaje:{n:'Nave de montaje',d:'3 metal, 1 circuito y 1 tela dan 1 módulo de nave. Usa 4 de energía.',cat:5,sub:'Industria del espacio',cost:{pie:20,met:30,her:10,cir:8},w:3,in:{met:3,cir:1,tel:1},out:{mod:1},rate:2,en:-4,pol:1,tech:'modul',bt:18},
-cosmo:{n:'Cosmódromo',d:'Aquí se preparan y despegan satélites, naves de suministros y naves colonia. Usa 6 de energía.',cat:5,sub:'Industria del espacio',cost:{pie:80,met:50,vid:20,her:12,cir:12},w:4,en:-6,ship:1,tech:'cohet',bt:26},
+radio:{n:'Radiotelescopio',d:'Escucha el cielo y va poniendo estrellas en el mapa de la galaxia. Usa 6 de energía.',cat:5,sub:'Exploración de la galaxia',cost:{met:40,vid:16,cir:12},w:2,en:-6,ra:1,tech:'teles',bt:18},
+cosmo:{n:'Cosmódromo',d:'Aquí se preparan y despegan satélites, sondas y naves. Usa 6 de energía.',cat:5,sub:'Industria del espacio',cost:{pie:80,met:50,vid:20,her:12,cir:12},w:4,en:-6,ship:1,tech:'cohet',bt:26},
 espira:{n:'Gran Espira',d:'La obra final. Las carretas deben llevar cada pieza.',cat:3,cost:{pie:40,met:20},w:4,big:{met:60,vid:60,tel:50,her:40},en:-8,tech:'reso',bt:20}
 };
 const AT=window.VELHARA_PIEZAS;/* js/piezas.js, generado por herramientas/piezas/pack.py */
 /* tamaño en casillas: ancho x alto */
-const SZ={nave:[8,8],hogar:[4,4],huerto:[6,6],pozo:[4,4],tala:[4,4],cantera:[6,6],almacen:[6,6],mina:[6,6],fundicion:[6,6],telar:[5,5],taller:[5,5],vidrieria:[5,5],invernadero:[6,6],estufa:[2,2],plaza:[6,6],jardin:[4,4],escuela:[6,6],turbina:[4,4],solar:[4,4],reactor:[6,6],geo:[6,6],labo:[6,6],espira:[8,8],puerto:[6,6],resinera:[4,4],vigia:[4,4],chorro:[4,4],arpon:[4,4],bobina:[4,4],mantas:[5,5],canto:[4,4],escudo:[4,4],circuitos:[5,5],teatro:[6,6],banos:[5,5],noria:[6,6],estadio:[8,8],museo:[6,6],suenos:[6,6],clinica:[4,4],hospital:[6,6],nucleo:[6,6],hangar:[5,5],refin:[6,6],montaje:[6,6],cosmo:[10,10]};
+const SZ={nave:[8,8],hogar:[4,4],huerto:[6,6],pozo:[4,4],tala:[4,4],cantera:[6,6],almacen:[6,6],mina:[6,6],fundicion:[6,6],telar:[5,5],taller:[5,5],vidrieria:[5,5],invernadero:[6,6],estufa:[2,2],plaza:[6,6],jardin:[4,4],escuela:[6,6],turbina:[4,4],solar:[4,4],reactor:[6,6],geo:[6,6],labo:[6,6],espira:[8,8],puerto:[6,6],resinera:[4,4],vigia:[4,4],chorro:[4,4],arpon:[4,4],bobina:[4,4],mantas:[5,5],canto:[4,4],escudo:[4,4],circuitos:[5,5],teatro:[6,6],banos:[5,5],noria:[6,6],estadio:[8,8],museo:[6,6],suenos:[6,6],clinica:[4,4],hospital:[6,6],nucleo:[6,6],hangar:[5,5],refin:[6,6],montaje:[6,6],cosmo:[10,10],radio:[6,6]};
 for(const k in B)B[k].s=SZ[k]||[1,1];
 const CATS=['Básico','Industria','Vida','Saber y energía','Defensa','IA y espacio'],CATO=[0,1,2,3,5,4];/* CATO: orden de las pestañas */
 const T={
@@ -119,14 +120,22 @@ cohet:{e:5,n:'Cohetería',c:240,d:'Refinería y cosmódromo.',q:['circ','geo']},
 satel:{e:5,n:'Satélites',c:220,d:'Desde el cosmódromo: abren la niebla, dan saber y avisan antes de los ataques.',q:['cohet']},
 modul:{e:5,n:'Módulos orbitales',c:270,d:'Nave de montaje.',q:['cohet']},
 colon:{e:5,n:'Colonización',c:360,d:'Naves colonia y de suministros para otros planetas.',q:['modul']},
-comer:{e:5,n:'Comercio interplanetario',c:320,d:'Cada colonia autónoma envía a las demás lo que mejor se le da.',q:['colon']}
+comer:{e:5,n:'Comercio interplanetario',c:320,d:'Cada colonia autónoma envía a las demás lo que mejor se le da.',q:['colon']},
+teles:{e:5,n:'Radioastronomía',c:240,d:'Radiotelescopio, para descubrir otras estrellas.',q:['satel']},
+sonda:{e:5,n:'Sondas interestelares',c:280,d:'Desde el cosmódromo, para visitar las estrellas descubiertas.',q:['teles']},
+astro:{e:6,n:'Minería de asteroides',c:320,d:'Plataformas que envían recursos desde otros sistemas.',q:['sonda','modul']},
+xeno:{e:6,n:'Xenología',c:340,d:'Entender a otras civilizaciones y pactar con ellas.',q:['sonda']},
+plieg:{e:6,n:'Pliegue del espacio',c:400,d:'Anillo de pliegue: doble de alcance y naves tres veces más rápidas.',q:['sonda','modul']},
+arca:{e:6,n:'Naves arca',c:440,d:'Colonias en planetas de otras estrellas.',q:['plieg','colon']},
+vacio:{e:6,n:'Cartografía del vacío',c:560,d:'Toda la galaxia queda al alcance de vuestras naves.',q:['plieg','xeno']}
 };
-const ERA=[,{n:'Campamento'},{n:'Aldea',t:3,p:16},{n:'Villa',t:7,p:38},{n:'Ciudad',t:11,p:75},{n:'Metrópoli',t:20,p:110}];
+const ERA=[,{n:'Campamento'},{n:'Aldea',t:3,p:16},{n:'Villa',t:7,p:38},{n:'Ciudad',t:11,p:75},{n:'Metrópoli',t:20,p:110},{n:'Civilización estelar',t:34,p:140}];
 const CIV={
 2:{q:'¿Cómo se decide aquí?',x:'Ya no sois una tripulación. Alguien propone votar cómo tomar las decisiones.',o:[['asam','Asamblea','Todos hablan. Ánimo +10.'],['sabi','Consejo de sabios','Deciden quienes más estudian. Saber +25 %.'],['grem','Gremios','Decide cada oficio. Producción +12 %.']]},
 3:{q:'¿Qué le debemos al planeta?',x:'La villa se nota desde el aire: humo, caminos, claros en el coral.',o:[['cust','Custodios','Contaminación −40 %.'],['inge','Constructores','Construir cuesta un 25 % menos.'],['viaj','Caminantes','La población crece un 50 % más rápido y las expediciones son gratis.']]},
 4:{q:'¿Para qué estamos aquí?',x:'Hay niños que nunca han visto otro cielo. Preguntan para qué se hizo todo esto.',o:[['memo','Para recordar','Saber +30 %.'],['abun','Para vivir bien','Se consume un 20 % menos.'],['llam','Para llamar a otros','La Gran Espira pide un 25 % menos.']]},
-5:{q:'¿Qué hacemos con las máquinas que piensan?',x:'Ya resuelven en un segundo lo que a la asamblea le llevaba una semana. Hay quien duerme mejor y quien no duerme.',o:[['acon','Que aconsejen','La última palabra es de la gente. Ánimo +6.'],['deci','Que decidan','Producción +10 %.'],['ciel','Que nos lleven lejos','Las naves piden un 25 % menos.']]}
+5:{q:'¿Qué hacemos con las máquinas que piensan?',x:'Ya resuelven en un segundo lo que a la asamblea le llevaba una semana. Hay quien duerme mejor y quien no duerme.',o:[['acon','Que aconsejen','La última palabra es de la gente. Ánimo +6.'],['deci','Que decidan','Producción +10 %.'],['ciel','Que nos lleven lejos','Las naves piden un 25 % menos.']]},
+6:{q:'¿Qué buscáis ahí fuera?',x:'Ya se puede salir. Falta decidir para qué, y en eso la asamblea lleva tres noches sin dormir.',o:[['voces','Otras voces','Las sondas traen el doble de saber.'],['raiz','Otras raíces','Las naves colonia y las naves arca piden un 25 % menos.'],['resp','Respuestas','Las naves viajan un 30 % más rápido entre estrellas.']]}
 };
 const RUIN=[
 ['La primera piedra','Una torre hueca, retorcida como una caracola. Dentro hay miles de marcas de manos pequeñas, todas a la misma altura. Alguien contó algo aquí durante mucho tiempo.'],
@@ -175,7 +184,14 @@ const GOALS=[
 ['Conviértete en Metrópoli','20 tecnologías y 110 habitantes.',()=>G.era>4,{met:20,vid:20}],
 ['Lanza un satélite','Refinería y cosmódromo. Toca el cosmódromo para encargarlo.',()=>G.sat>0,{cir:10,cbl:10}],
 ['Que la colonia se baste sola','En Pueblo verás lo que falta para que sea autónoma.',()=>G.auto>0,{mod:4}],
-['Funda en otro mundo','Aleja el mapa del todo para ver el sistema y elige un planeta.',()=>Object.keys(SY).length>0,{}]
+['Funda en otro mundo','Aleja el mapa del todo para ver el sistema y elige un planeta.',()=>Object.keys(SY).length>0,{}],
+['Escucha el cielo','Aprende Radioastronomía y levanta un radiotelescopio.',()=>has('radio')>0,{cir:10,vid:10}],
+['Manda una sonda','Encárgala en el cosmódromo. Desde la vista del sistema, aleja otra vez para ver la galaxia.',()=>Object.values(GA.st).some(v=>v>1),{cbl:20}],
+['Sed una civilización estelar','34 tecnologías y 140 habitantes.',()=>G.era>5,{met:30,cir:10}],
+['Doblad el espacio','Aprende Pliegue del espacio y lanza el anillo.',()=>GA.an>0,{cbl:30}],
+['Una luz en otra estrella','Una plataforma minera o una colonia fuera de vuestro sistema.',()=>ownS().length>1,{mod:6}],
+['Seguid los ecos','Cinco estrellas guardan un eco de los velha.',()=>ecoN()>=ECO,{cbl:40}],
+['Llegad al Corazón','Los ecos señalan el centro de la galaxia. Mandad una sonda.',()=>GA.ch[SCO]!==undefined,{}]
 ];
 /* en los demás planetas la guía es más corta: ya se sabe jugar */
 const GOALS2=[
@@ -187,6 +203,7 @@ const GOALS2=[
 ];
 const FUN=['plaza','teatro','banos','noria','estadio','museo','suenos'],goals=()=>G.pid?GOALS2:GOALS;
 /* ---------- Planetas del sistema ----------
+   Los de otras estrellas se generan más abajo y llevan número sistema*10+k.
    mul: rendimiento de cada edificio frente a Velhara. cold: estaciones de frío. dark: penumbra permanente (0 a 1). st: cada cuánto hay tormentas.
    g: cómo se genera el mapa. e más o menos tierra, r roca, f bosque, fe suelo fértil, iy/im hielo, k tipo de cada continente (x: con Costra).
    col: colores del suelo que cambian. at: atmósfera. fl: dibujos que sustituyen a los corales. ex: lo que exporta con Comercio */
@@ -211,7 +228,7 @@ const PLL=[null,
 ['Vuestro claro','Alto Violeta','Los Respiraderos','Selva de Luz','Las Chispas','Prado Azul','Sierra Muda','La Costra','Bahía Ámbar','Las Sueltas']];
 let SY={},GP={};/* SY: las demás colonias, por planeta. GP: ajustes del mapa que se está generando */
 const PL=()=>PLN[G&&G.pid||0],pm=t=>PL().mul[t]??1;
-const TNP=[null,['Lago',,'Cactus','Roca roja','Meseta'],[,'Nieve','Bosque de cristal'],[,,'Bosque de algas'],['Mar mineral','Ceniza','Columnas de basalto','Basalto','Volcán apagado'],[,'Llano','Bosque de setas']],tn=t=>TNP[G.pid||0]?.[t]||TN[t];
+const TNP=[null,['Lago',,'Cactus','Roca roja','Meseta'],[,'Nieve','Bosque de cristal'],[,,'Bosque de algas'],['Mar mineral','Ceniza','Columnas de basalto','Basalto','Volcán apagado'],[,'Llano','Bosque de setas']],TNF={coral:'Bosque de coral',cactus:'Cactus',cristal:'Bosque de cristal',alga:'Bosque de algas',basalto:'Columnas de basalto',seta:'Bosque de setas'},tn=t=>t===2?TNF[PL().bn]:TNP[bOf(G.pid||0)]?.[t]||TN[t];
 /* ---------- Estado y mapa ---------- */
 let G,H=[],NB=[],ver=0,seed=1,cnt=[],cntT=[],run=false;
 const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
@@ -338,9 +355,95 @@ const ringOf=(t,i,d)=>{const[w,h]=B[t].s,a=H[i],o=[];for(let y=-d;y<h+d;y++)for(
 /* copia el paisaje a las casillas de construcción */
 let PR=[];
 /* pone el planeta: colores, nombres y ajustes del mapa */
+/* ---------- Galaxia ----------
+   SIS: sistemas, ordenados por distancia a vuestra estrella (el 0) y con el centro al final. Siempre es la misma galaxia.
+   st: tipo de estrella. pl: planetas. c: lo que se encuentra al visitarlo:
+     mina  yacimiento: con una plataforma envía ex cada minuto
+     suc   hallazgo con decisión. o: [título, explicación, {fx: efectos, ex: envíos por minuto, pk: ventajas permanentes, map: estrellas que revela}]
+     civ   otra civilización: igual, pero hace falta Xenología para hablar
+     eco   uno de los cinco ecos que llevan al centro
+   pk.cal: calma a la Costra (ataques 20 % menores por punto). pk.sal: salud. pk.vel: naves un 30 % más rápidas por punto. */
+const STR={am:['Estrella amarilla','#ffe29a','255,196,96'],na:['Estrella naranja','#ffc27a','255,150,70'],ro:['Enana roja','#ff9a7a','255,96,70'],az:['Gigante azul','#cfe4ff','110,160,255'],bl:['Enana blanca','#ffffff','200,225,255'],pu:['Púlsar','#e6fbff','90,230,255'],ne:['Nebulosa','#ffc9ec','230,110,210'],an:['Agujero negro','#1a1030','255,170,90']};
+const SDAT=[
+['Lumbre','am',0],
+['Tessel','na',2,{k:'suc',t:'Una baliza que parpadea',x:'Gira sola desde hace siglos y repite una lista de números. La sonda tarda poco en entenderla: son estrellas.',o:[['Copiar la lista','Descubre cinco estrellas en el mapa',{map:5}],['Traer la baliza a casa','+12 circuitos y +20 metal',{fx:{cir:12,met:20}}]]}],
+['Orbo','ro',2,{k:'mina',t:'Cinturón de hierro',x:'Millones de rocas con más metal que piedra, girando despacio y sin nadie que las reclame.',ex:{met:14,men:12}}],
+['Nuara','az',1,{k:'eco',t:'Primer eco: la espira apagada',x:'En una órbita muerta flota una torre igual que la vuestra, pero apagada. En la base hay marcas de manos pequeñas, todas a la misma altura. Los velha no nacieron en Velhara. Llegaron, como vosotros.'}],
+['Vadel','bl',0,{k:'mina',t:'Cometas cautivos',x:'La estrella murió, pero sus cometas siguen dando vueltas alrededor. Son hielo limpio, listo para fundir.',ex:{agu:30,cbl:10}}],
+['Kesh','na',4],
+['Iru','am',2,{k:'civ',t:'Los oru',x:'Viven en veleros de tela del tamaño de una ciudad y nunca han pisado un planeta. Os rodean, curiosos, y encienden faroles de colores.',o:[['Cambiar telas','8 de tela y 3 de ámbar por minuto',{ex:{tel:8,amb:3}}],['Pedirles sus cartas de viaje','Descubre seis estrellas y vuestras naves irán un 30 % más rápido',{map:6,pk:{vel:1}}],['Invitarlos a casa','Ánimo +12 y 10 de saber por minuto',{fx:{mood:12},ex:{sab:10}}]]}],
+['Dal','an',0,{k:'suc',t:'Tiempo lento',x:'Cerca del agujero negro los relojes se frenan. Una nave vacía da vueltas en el borde: para ella, acaban de abandonarla.',o:[['Escuchar lo que dice','+180 saber',{fx:{sab:180}}],['Dejar allí un observatorio','14 de saber por minuto',{ex:{sab:14}}]]}],
+['Marn','ro',3,{k:'mina',t:'Lluvia de vidrio',x:'En este planeta el viento funde la arena y llueve cristal de lado. Bastante peligroso y muy útil.',ex:{vid:16,pie:10}}],
+['Quell','na',2,{k:'eco',t:'Segundo eco: el bosque sin suelo',x:'Un bosque de coral crece en el vacío, sin planeta debajo. Todas las ramas apuntan al mismo sitio: el centro de la galaxia.'}],
+['Asta','pu',0,{k:'suc',t:'El faro',x:'El púlsar gira treinta veces por segundo. Su latido llega con pequeños retrasos, y los retrasos forman palabras.',o:[['Usarlo como reloj','Vuestras naves irán un 30 % más rápido',{pk:{vel:1}}],['Traducir las palabras','+220 saber',{fx:{sab:220}}]]}],
+['Bruma','ne',0,{k:'mina',t:'Mar de gas',x:'Una nube donde todavía nacen estrellas. Se puede navegar y llenar los depósitos sin bajarse.',ex:{cbl:22}}],
+['Lorn','am',5],
+['Tesa','az',1,{k:'suc',t:'La flota dormida',x:'Cuarenta naves en formación perfecta, con las luces apagadas. No hay nadie dentro ni señales de pelea. Solo mesas puestas para cenar.',o:[['Llevarse lo que sirva','+30 metal, +12 módulos y +15 circuitos',{fx:{met:30,mod:12,cir:15}}],['Dejarla como está','Ánimo +10. Aquí alguien pensaba volver',{fx:{mood:10}}]]}],
+['Onfal','bl',2,{k:'eco',t:'Tercer eco: el calendario',x:'Una luna entera tallada en losas de cuatro colores. La cuenta no mide años, mide distancias. Los velha contaban cuánto les faltaba para llegar.'}],
+['Rasgo','ro',1,{k:'suc',t:'Donde nació la Costra',x:'El planeta entero está cubierto y late despacio. No os ataca. Se aparta de la sonda, como quien no está acostumbrado a las visitas.',o:[['Cantarle la nota de la espira','La Costra se calma: ataques un 40 % menores en todas las colonias',{pk:{cal:2}}],['Quemar la raíz','−60 combustible y equilibrio −12, pero los ataques bajan un 40 %',{fx:{cbl:-60,eq:-12},pk:{cal:2}}],['Observarla sin tocar nada','18 de saber por minuto',{ex:{sab:18}}]]}],
+['Ilde','am',3,{k:'civ',t:'Los tisk',x:'Son un enjambre de cristales, y todos piensan lo mismo a la vez. Os saludan con una pregunta: por qué hay tantos de vosotros y ninguno está de acuerdo.',o:[['Intercambiar ideas','26 de saber por minuto',{ex:{sab:26}}],['Intercambiar piezas','6 circuitos por minuto',{ex:{cir:6}}],['Pedirles que hablen con la Costra','Ataques un 20 % menores',{pk:{cal:1}}]]}],
+['Pardo','na',1,{k:'mina',t:'Resina de estrella',x:'Gotas de ámbar grandes como casas, con burbujas de luz dentro.',ex:{amb:10,tel:6}}],
+['Cendra','ro',3],
+['Uve','az',0,{k:'suc',t:'Estrella a punto',x:'Le quedan pocos siglos para estallar. Alguien ha dejado instrumentos alrededor para verlo de cerca.',o:[['Aprovechar los instrumentos','16 de saber por minuto',{ex:{sab:16}}],['Desmontarlos','+20 circuitos y +20 vidrio',{fx:{cir:20,vid:20}}]]}],
+['Ondina','bl',2,{k:'eco',t:'Cuarto eco: la cuna',x:'Un almacén con miles de semillas de coral. Entre ellas crece la Costra. Son la misma semilla: una brotó acompañada y la otra sola.'}],
+['Vela','pu',0,{k:'suc',t:'El correo',x:'Una estación diminuta recoge mensajes que nadie ha venido a buscar. El último es de hace seis mil años y pregunta si hay alguien.',o:[['Contestar','Ánimo +14: hay alguien',{fx:{mood:14}}],['Leerlos todos','+260 saber y seis estrellas en el mapa',{fx:{sab:260},map:6}]]}],
+['Cardumen','ne',0,{k:'mina',t:'Praderas flotantes',x:'Algas que viven de la luz y no necesitan ni agua ni suelo. Se cosechan con red.',ex:{com:35,fib:20}}],
+['Torda','am',4],
+['Hondo','an',0,{k:'suc',t:'El borde',x:'Aquí el espacio está tan doblado que se ve la nuca de la sonda por delante. Es buen sitio para aprender a plegarlo mejor.',o:[['Estudiar el pliegue','Vuestras naves irán un 60 % más rápido',{pk:{vel:2}}],['Sacarle energía','30 de combustible por minuto',{ex:{cbl:30}}]]}],
+['Elar','na',3,{k:'civ',t:'Los aen',x:'Gente de agua, sin forma fija. Cada uno recuerda todo lo que recordó quien bebió antes que él.',o:[['Pedirles que curen a los vuestros','Salud +12 en todas las colonias',{pk:{sal:12}}],['Pedirles que recuerden','+400 saber',{fx:{sab:400}}],['Comerciar','25 de comida y 30 de agua por minuto',{ex:{com:25,agu:30}}]]}],
+['Miral','ro',2,{k:'eco',t:'Quinto eco: la espira que canta',x:'Esta sigue encendida. Su nota es la de la vuestra, y las dos juntas forman un acorde. Los cinco ecos dibujan un mapa, y el mapa señala el centro.'}],
+['Gris','bl',1,{k:'suc',t:'El mundo máquina',x:'Un planeta cubierto de fábricas que siguen trabajando para nadie. Construyen, desmontan y vuelven a empezar.',o:[['Pedirles un encargo','8 circuitos y 3 módulos por minuto',{ex:{cir:8,mod:3}}],['Decirles que ya pueden parar','Ánimo +12 y 12 de saber por minuto. Os dan las gracias',{fx:{mood:12},ex:{sab:12}}]]}],
+['Calma','am',5],
+['Yunque','az',1,{k:'mina',t:'Forja natural',x:'La marea de la estrella aplasta y calienta este planeta sin descanso. El metal sale ya fundido.',ex:{her:8,met:20}}],
+['Último Puerto','ro',2,{k:'suc',t:'El muelle',x:'Miles de naves de miles de pueblos, amarradas y vacías. Todas llegaron hasta aquí y siguieron a pie, hacia el centro.',o:[['Dejar la vuestra también','Ánimo +10 y salud +6',{fx:{mood:10},pk:{sal:6}}],['Leer los cuadernos de a bordo','+500 saber',{fx:{sab:500}}]]}],
+['El Corazón','an',0,{k:'suc',fin:1,t:'El Corazón',x:'En el centro no hay silencio. Un bosque de coral más grande que mil mundos rodea la oscuridad y canta la nota de la espira. Los velha plantaron una hoja en cada planeta, y lleváis toda la vida viviendo en una. El bosque os pregunta, sin palabras, qué queréis hacer.',o:[['Sumar vuestra voz','La Costra deja de estar sola: ya no habrá más ataques en ninguna colonia',{pk:{cal:9},fx:{mood:20}}],['Aprender la canción entera','60 de saber por minuto y naves el doble de rápidas',{ex:{sab:60},pk:{vel:3}}],['Contarle quiénes sois','Salud +20 y ánimo +20. El bosque os recordará',{fx:{mood:20},pk:{sal:20}}]]}]];
+const ECO=5,TWS=2.15,ARM=.6;/* espiral: ángulo = ARM + TWS * ln(r / 0.1) */
+const SIS=(()=>{let r=77123;const R=()=>(r=(r*16807)%2147483647)/2147483647,ar=(q,k)=>ARM+k*Math.PI+TWS*Math.log(q/.1),hm=[Math.cos(ar(.57,0))*.57,Math.sin(ar(.57,0))*.57],l=[];
+  for(let n=0;l.length<SDAT.length-2&&n<9000;n++){const q=.2+.72*R()**.85,a=ar(q,n%2)+(R()+R()-1)*(n%4<1?1.5:.42),x=Math.cos(a)*q,y=Math.sin(a)*q;if(Math.hypot(x-hm[0],y-hm[1])<.12||l.some(o=>Math.hypot(o[0]-x,o[1]-y)<.125))continue;l.push([x,y])}
+  l.sort((a,b)=>Math.hypot(a[0]-hm[0],a[1]-hm[1])-Math.hypot(b[0]-hm[0],b[1]-hm[1]));l.unshift(hm);l.push([0,0]);
+  return SDAT.map((d,i)=>({n:d[0],st:d[1],c:d[3]||null,x:l[i][0],y:l[i][1],pl:i?Array.from({length:d[2]},(_,k)=>i*10+k):[4,1,0,3,2,5]}))})();
+const SCO=SIS.length-1,sidOf=p=>p<10?0:Math.floor(p/10),bOf=p=>PLN[p].b??p,okP=p=>Number.isInteger(p)&&!!PLN[p];
+/* planetas de las demás estrellas: parten de uno de los seis tipos, con otro color, otra vegetación, otros nombres y una ventaja más */
+[25,24,19,22,17,21].forEach((r,i)=>{PLN[i].r=r});PLN[5].rg=1;
+function genPL(){let r=4242;const R=()=>(r=(r*16807)%2147483647)/2147483647,pk=l=>l[Math.floor(R()*l.length)],used=new Set(SDAT.map(d=>d[0]));
+  const nm=()=>{for(;;){const n=pk(['Or','Bel','Tan','Mir','Sel','Kar','Ud','Nov','Lis','Ter','Gal','Is','Ven','Rak','Ol','Dun','Per','Zar','Hel','Hin','Am','Bre'])+pk(['a','o','i','u','e'])+pk(['na','ra','lis','dor','va','run','sa','gos','la','bar','mir','nde','']);if(n.length>3&&!used.has(n)){used.add(n);return n}}};
+  const YQ=(c,a)=>{const[u,v,w]=c,Y=.299*u+.587*v+.114*w,I=.596*u-.274*v-.322*w,Q=.211*u-.523*v+.312*w,s=Math.sin(a),k=Math.cos(a),i=I*k-Q*s,q=I*s+Q*k;return[Y+.956*i+.621*q,Y-.272*i-.647*q,Y-1.106*i+1.703*q].map(z=>Math.round(clamp(z,0,255)))};
+  const hx=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),xh=c=>'#'+c.map(z=>z.toString(16).padStart(2,'0')).join(''),wet=c=>{const o=c.slice();if(o[2]<o[0]+26)o[2]=Math.min(255,o[0]+26);return o};
+  const MN={solar:'Placas solares',mina:'Minas',cantera:'Canteras',huerto:'Huertos',fundicion:'Fundiciones',pozo:'Captadores de agua',turbina:'Turbinas',geo:'Centrales geotérmicas',escuela:'Escuelas',labo:'Observatorios',tala:'Podadoras'};
+  const DS=[['Un mundo templado, con mares y bosques. Casi parece casa.','Lluvia suave, valles largos y nadie que los haya pisado.'],['Un desierto con lagos escondidos entre mesetas.','Arena, piedra y una luz que no perdona. De noche, eso sí, es precioso.'],['Hielo hasta donde alcanza la vista, y metal debajo.','Silencio blanco. El suelo cruje como si avisara.'],['Un océano salpicado de islas, con viento a todas horas.','Más agua que tierra. Las mareas mandan y todo lo demás se adapta.'],['Un planeta joven que todavía echa humo.','El suelo está templado y a veces se mueve. Buen sitio para un horno.'],['Un mundo a oscuras que brilla por su cuenta.','Siempre anochece y nunca termina de hacerse de noche.']],FN={cact:'cactus',cris:'cristal',alga:'alga',basa:'basalto',seta:'seta'};
+  const LN={h:'Hielos de',r:'Sierra de',c:'Calderas de',s:'Bosque de',m:'Islas de',l:'Llano de',a:'Bahía de'};
+  for(let s=1;s<SIS.length;s++)SIS[s].pl.forEach((p,k)=>{const b=Math.floor(R()*6),P0=PLN[b],n=nm(),ga=(b===2?.25:1)*(R()<.5?-1:1)*(.35+R()*1.1),sa=(R()-.5)*.9,fl=R()<.5?P0.fl:pk([undefined,'cact','cris','alga','basa','seta']),mul={...P0.mul},ex=pk([['huerto',1.35],['mina',1.3],['tala',1.4],['turbina',1.4],['escuela',1.4],['geo',1.5],['pozo',1.4],['cantera',1.4],['labo',1.4],['fundicion',1.3]]);mul[ex[0]]=+((mul[ex[0]]??1)*ex[1]).toFixed(2);
+    const col={},src={...COL0,...P0.col};for(const c in src)col[c]=/^s\d$/.test(c)?wet(YQ(src[c],sa)):['fu','me','ru','co','co2','am','ic'].includes(c)?src[c]:YQ(src[c],ga);
+    const cos=R()<.4,ks=(P0.g.k||'hcsmlrxa').split('');ks[6]=cos?'x':ks[6]==='x'?'r':ks[6];const st=R()<.2?.5:P0.st,cold=P0.cold,tr=Object.entries(mul).filter(([,m])=>m!==1).sort((a,b)=>b[1]-a[1]).map(([t,m])=>m===0?`${MN[t]}: no llega sol suficiente`:`${MN[t]} ${m>1?'+':'−'}${Math.round(Math.abs(m-1)*100)} %`);
+    tr.push(cold.length>1?'Frío la mitad del año':cold.length?'Penumbra fría':'Nunca hace frío');if(st)tr.push('Tormentas frecuentes');tr.push(cos?'Hay Costra':'Sin Costra: nadie ataca');
+    PLN[p]={n,b,d:pk(DS[b]),tr,mul,cold,dark:P0.dark,st,g:{...P0.g,k:ks.join('')},col,at:YQ(P0.at.map(z=>z*255),ga*.6).map(z=>Math.max(.3,z/255)),ex:pk([{com:20},{met:10},{agu:20,fib:10},{vid:10},{sab:16},{cbl:12},{tel:6,fib:10},{her:5,met:6}]),bn:fl?FN[fl]:'coral',fl,sea:P0.sea+(R()-.5)*.06,ball:P0.ball.map((c,i)=>xh(YQ(hx(c),i<2?sa:ga))),lava:P0.lava,cap:P0.cap,ti:P0.ti,r:15+Math.floor(R()*13),rg:R()<.22?1:0};
+    PLL[p]=[`Vuestro ${n}`,...ks.map((c,i)=>c==='x'?'La Costra':`${LN[c]} ${nm()}`),'Las Sueltas']})}
+/* ---------- Exploración ----------
+   GA es común a todas las colonias. st: 1 cartografiada, 2 visitada. ch: decisión tomada. mi: plataformas. sh: naves en vuelo. an: anillo de pliegue. ct: segundos de escucha */
+const nGA=()=>({st:{},ch:{},mi:[],sh:[],an:0,ct:0});let GA=nGA();
+const gst=s=>s===0?2:GA.st[s]||0,gd=(a,b)=>Math.hypot(SIS[a].x-SIS[b].x,SIS[a].y-SIS[b].y),ownS=()=>[...new Set([0,sidOf(G.pid),...Object.keys(SY).map(p=>sidOf(+p)),...GA.mi])];
+const nearO=s=>{let m=9,k=0;for(const o of ownS()){const d=gd(o,s);if(d<m){m=d;k=o}}return[m,k]};
+const optG=s=>{const c=SIS[s].c,j=GA.ch[s];return c&&c.o&&j!==undefined?c.o[j][2]:null},perk=k=>{let n=0;for(const s in GA.ch){const o=optG(s);if(o&&o.pk&&o.pk[k])n+=o.pk[k]}return n};
+const ecoN=()=>SIS.reduce((n,s,i)=>n+(s.c&&s.c.k==='eco'&&gst(i)>1?1:0),0);
+const rngS=()=>tec('vacio')?9:GA.an?.5:.26,rngR=()=>tec('vacio')?9:GA.an?.85:.42;/* alcance de las naves y del radiotelescopio */
+const vSh=()=>(1+.3*perk('vel'))*(GA.an?3:1)*(civ('resp')?1.3:1),tSh=s=>Math.max(15,(45+nearO(s)[0]*420)/vSh());
+/* lo que llega cada minuto de plataformas y pactos */
+function galEx(){const o={},a=e=>{for(const g in e)o[g]=(o[g]||0)+e[g]};for(const s of GA.mi)a(SIS[s].c.ex);for(const s in GA.ch){const q=optG(s);if(q&&q.ex)a(q.ex)}return o}
+const galPe=()=>{for(let s=1;s<SIS.length;s++){const c=SIS[s].c;if(GA.st[s]>1&&c&&c.o&&GA.ch[s]===undefined&&(c.k!=='civ'||tec('xeno')))return s}return null};
+function chart(n,r=9){let k=0;const l=SIS.map((s,i)=>[nearO(i)[0],i]).filter(q=>q[1]&&!gst(q[1])&&q[0]<=r).sort((a,b)=>a[0]-b[0]).slice(0,n);for(const[,i]of l){GA.st[i]=1;k=i}return k}
+function galTick(dt){
+  const nr=G.bs.reduce((n,b)=>n+(b.t==='radio'&&b.ef>0?b.ef:0),0);if(nr){GA.ct+=dt*nr;if(GA.ct>=45){GA.ct=0;const i=chart(1,rngR());if(i){G.sab+=12;log(`Estrella cartografiada: ${SIS[i].n}.`);toast(`El radiotelescopio ha encontrado ${SIS[i].n}`)}}}
+  for(let i=GA.sh.length-1;i>=0;i--){const f=GA.sh[i];f.t+=dt;if(f.t<f.d)continue;GA.sh.splice(i,1);
+    if(f.k==='son'){const S=SIS[f.to];GA.st[f.to]=2;const q=civ('voces')?2:1;G.sab+=40*q;log(`La sonda llega a ${S.n}${S.c?`: ${S.c.t.toLowerCase()}`:''}.`);toast(`La sonda ha llegado a ${S.n}`);snd(640,.6);if(S.c&&S.c.k==='eco'){G.sab+=80*q;const n=ecoN();toast(n>=ECO?'Los cinco ecos señalan el centro de la galaxia':`Eco encontrado: ${n} de ${ECO}`)}}
+    else if(f.k==='min'){if(!GA.mi.includes(f.to))GA.mi.push(f.to);log(`Plataforma en ${SIS[f.to].n}.`);toast(`La plataforma de ${SIS[f.to].n} empieza a trabajar`)}
+    else if(f.k==='arc'&&!SY[f.to]&&f.to!==G.pid){SY[f.to]={nw:1,sd:newSeed()};log(`La nave arca llega a ${PLN[f.to].n}.`);toast(`La nave arca espera en órbita de ${PLN[f.to].n}`);snd(640,.6)}
+    if(SYv)sysUi(1)}}
+function choose(s,j){const S=SIS[s],c=S.c;if(!c||!c.o||!c.o[j]||GA.ch[s]!==undefined||gst(s)<2)return;const o=c.o[j],q=o[2];if(q.fx){for(const g in q.fx)if(GD[g]&&q.fx[g]<0&&tot(g)<-q.fx[g]){toast(`Falta ${GD[g][0].toLowerCase()}`,1);return}fxHere(q.fx)}GA.ch[s]=j;if(q.map)chart(q.map);log(`${S.n}: ${o[0].toLowerCase()}.`);snd(700,.7);
+  if(c.fin){log(`Habéis llegado al Corazón en el año ${Math.floor(G.t/SL/4)+1}.`);ask('Ya no estáis solos',`${o[0]}. Lo oís todos a la vez, en ${Object.keys(SY).length+1>1?`las ${Object.keys(SY).length+1} colonias`:'toda la colonia'}: la nota de la espira, contestada desde el centro de la galaxia. Ocho personas salieron de una nave que no iba a volver a despegar.`,[['Seguir explorando','La partida continúa sin límite',()=>{}]])}
+  save()}
 function setPl(p){GP=PLN[p].g;LANDS=PLL[p];COL={...COL0,...PLN[p].col}}
 const FLN={cact:3,cris:3,alga:3,basa:3,seta:3};
-function genMap(sd,old){setPl(G.pid||0);const fl=PL().fl,pd=G.pid||0;const hi=old?WLD.paste(WLDo=WLDo||mkWLD(152,mkGEN(76,1),1),sd):WLD.run(sd),M=WLD.N;RS.clear();WS.clear();for(const h of H){const o=WLD.H[(h.gy>>1)*M+(h.gx>>1)];h.t=o.t;h.fert=o.fert;h.mena=o.mena;h.ruin=o.ruin;h.v=o.v;h.amb=o.amb;h.cos=o.cos;h.nido=o.nido||0;h.co=o.co;h.fog=1;h._r=0;h._w=0;h.b=0}
+function genMap(sd,old){setPl(G.pid||0);const fl=PL().fl,pd=bOf(G.pid||0);const hi=old?WLD.paste(WLDo=WLDo||mkWLD(152,mkGEN(76,1),1),sd):WLD.run(sd),M=WLD.N;RS.clear();WS.clear();for(const h of H){const o=WLD.H[(h.gy>>1)*M+(h.gx>>1)];h.t=o.t;h.fert=o.fert;h.mena=o.mena;h.ruin=o.ruin;h.v=o.v;h.amb=o.amb;h.cos=o.cos;h.nido=o.nido||0;h.co=o.co;h.fog=1;h._r=0;h._w=0;h.b=0}
   PR=new Array(H.length).fill(null);WLD.PROPS.forEach((p,i)=>{if(!p)return;const o=WLD.H[i],big=!!p.k||/^pico[23]/.test(p.n),c=clamp(Math.floor(p.y/TS+N/2),0,N-1)*N+clamp(Math.floor(p.x/TS+N/2),0,N-1);let n=p.n,f=/^coral/.test(n)?1:0,z=p.s;if(f&&fl){n=fl+(+n.slice(5)%3);z*=1.05}else if(pd&&/^mata/.test(n)){if(pd===2)n='hielo1',z*=.5;else if(pd===4)n='roca2',z*=.8;else if(pd===5)n='seta'+(o.i%3),z*=.38,f=2}PR[big?(2*o.gy+1)*N+2*o.gx:c]={...p,n,s:z,f,big,c}});
   return WLD.H[hi].gy*2*N+WLD.H[hi].gx*2}
 const NHP=800;/* resistencia de un nido */
@@ -350,7 +453,7 @@ const DF=()=>({pid:0,sal:60,epT:160,auto:0,auT:0,inT:320,sat:0,fiT:0,exT:60,sk:[
 /* x: colonia en otro planeta. Trae lo aprendido y lo decidido, y una nave mejor cargada */
 function newGame(sd,x){
   G={...DF(),v:5,wv:0,wT:-1,wd:null,wok:0,en:[],sq:[],gr:[],sn:[],wk:'',ne:[NHP,NHP,NHP],co:[],peace:0,sd,t:0,nid:1,bs:[],ca:[],tech:[],civ:[],era:1,sab:8,eq:82,mt:0,mv:0,mood:62,clear:0,exp:0,ex:[],ruins:[],made:{},goal:0,log:[],evT:100,evs:[],st:0,stT:260,won:false,ene:[0,0],flow:{},fl0:{},ft:0,snd:true,terr:[]};
-  if(x)Object.assign(G,{pid:x.pid,tech:x.tech.slice(),civ:x.civ.slice(),sab:x.sab,era:5,snd:x.snd});
+  if(x)Object.assign(G,{pid:x.pid,tech:x.tech.slice(),civ:x.civ.slice(),sab:x.sab,era:Math.max(5,x.era||5),snd:x.snd});
   G.home=genMap(sd);if(x&&!WLD.nests.length)G.ne=[0,0,0];/* planetas sin Costra */
   const n=mkB('nave',G.home);n.pop=8;n.out={com:70,agu:60,fib:70,pie:55,met:4};if(x){n.lv=1;n.pop=12;n.out={com:84,agu:67,fib:71,pie:63,met:38,tel:25,her:21,vid:29,cir:21}}G.bs.push(n);for(const o of foot('nave',G.home))o.b=n.id;
   const c=ctr(n);for(let y=8;y<14;y++){const o=H[G.home+y*N+3];if(o.t===1||o.t===3)o.road=1;else break}
@@ -366,7 +469,7 @@ const reveal=(h,d,q)=>{let c=0,nw=0;const l=[];for(const o of near(h,d))if(o.fog
 const rle=s=>s.replace(/(\d)\1*/g,m=>m[0]+m.length.toString(36)+'.'),unr=s=>s.replace(/(\d)([0-9a-z]+)\./g,(m,a,n)=>a.repeat(parseInt(n,36)));
 const rleOf=k=>{let o='',v=H[0][k],n=0;for(let i=0;i<H.length;i++){const q=H[i][k];if(q===v)n++;else{o+=v+n.toString(36)+'.';v=q;n=1}}return o+v+n.toString(36)+'.'};
 let fgS='',fgV=-1,rdS='',rdV=-1;
-const saveObj=()=>({...G,...(Object.keys(SY).length?{sy:SY}:{}),wl:[...WS].map(i=>[i,Math.ceil(H[i].wall)]),fog:fgV===fv&&fgS?fgS:(fgV=fv,fgS=rleOf('fog')),road:rdV===ver&&rdS?rdS:(rdV=ver,rdS=rleOf('road')),cam:[cam.x,cam.y,cam.z]});
+const saveObj=()=>({...G,...(Object.keys(SY).length?{sy:SY}:{}),ga:GA,wl:[...WS].map(i=>[i,Math.ceil(H[i].wall)]),fog:fgV===fv&&fgS?fgS:(fgV=fv,fgS=rleOf('fog')),road:rdV===ver&&rdS?rdS:(rdV=ver,rdS=rleOf('road')),cam:[cam.x,cam.y,cam.z]});
 function loadObj(o){
   const v=o.v;G={...DF(),wv:0,wT:-1,wd:null,wok:0,en:[],ne:[NHP,NHP,NHP],co:[],peace:0,...o};rc=null;fgS=rdS='';fv++;if(v<5)G.viejo=1;const hm=genMap(G.sd,G.viejo);G.home=hm;
   if(v===2)upgrade(o,hm);else{const f=unr(o.fog),d=unr(o.road);
@@ -375,7 +478,7 @@ function loadObj(o){
       G.terr=o.terr.map(q);G.bs=o.bs.map(b=>({...b,i:q(b.i)}));G.ca=o.ca.map(c=>({...c,p:c.p.map(q)}));G.ex=o.ex.map(e=>({...e,i:q(e.i)}));if(o.wl)o={...o,wl:o.wl.map(w=>[q(w[0]),w[1]])};if(v===3&&G.goal>14)G.goal=14}
     else for(let i=0;i<H.length;i++){const h=H[i];h.fog=+f[i];if(d[i]!=='0')h.road=+d[i]}
     for(const i of G.terr)H[i].t=1;for(const b of G.bs)for(const q of foot(b.t,b.i))q.b=b.id;for(const[i,w]of o.wl||[])if(!H[i].b&&!H[i].road)H[i].wall=w}
-  G.v=5;delete G.fog;delete G.road;delete G.cam;delete G.wl;delete G.sy;
+  G.v=5;delete G.fog;delete G.road;delete G.cam;delete G.wl;delete G.sy;delete G.ga;
   if(o.cam)[cam.x,cam.y,cam.z]=o.cam;relink();resetG();
 }
 /* pasa una partida de casillas grandes a la cuadrícula fina: mismo mapa, calles la mitad de anchas */
@@ -396,20 +499,24 @@ const KEY='velhara-2';
 /* ---------- Archivos de partida ---------- */
 const anio=o=>Math.floor(o.t/SL/4)+1,habs=o=>o.bs.reduce((a,b)=>a+Math.floor(b.pop||0),0);
 /* Un archivo puede venir de cualquiera: se copia solo lo que el juego conoce, con su tipo y sus límites */
+function cleanGA(q){const o=nGA();if(!q||typeof q!=='object')return o;const nS=v=>Number.isInteger(v)&&v>0&&v<SIS.length,ob=v=>v&&typeof v==='object'?v:{};
+  for(let s=1;s<SIS.length;s++){const v=ob(q.st)[s];if(v===1||v===2)o.st[s]=v;const j=ob(q.ch)[s],c=SIS[s].c;if(v===2&&c&&c.o&&Number.isInteger(j)&&c.o[j])o.ch[s]=j}
+  o.mi=[...new Set((Array.isArray(q.mi)?q.mi:[]).filter(s=>nS(s)&&o.st[s]===2&&SIS[s].c?.k==='mina'))];o.an=q.an?1:0;o.ct=Number.isFinite(q.ct)?clamp(q.ct,0,45):0;
+  for(const f of(Array.isArray(q.sh)?q.sh:[]).slice(0,20)){if(!f||!['son','min','arc'].includes(f.k)||!(f.k==='arc'?okP(f.to):nS(f.to)))continue;const d=Number.isFinite(f.d)?clamp(f.d,5,2000):60;o.sh.push({k:f.k,fr:Number.isInteger(f.fr)&&SIS[f.fr]?f.fr:0,to:f.to,d,t:Number.isFinite(f.t)?clamp(f.t,0,d):0})}return o}
 function clean(q,nst){
   const o=q&&q.partida||q;if(!o||typeof o!=='object'||!Array.isArray(o.bs)||typeof o.fog!=='string'||typeof o.road!=='string')throw new Error('formato');
   if(!(o.v>=2&&o.v<=5&&o.v%1===0))throw new Error(o.v>5?'nueva':'version');
   const num=(v,d=0,a=-1e9,b=1e9)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):d,int=(v,d,a,b)=>Math.round(num(v,d,a,b)),arr=v=>Array.isArray(v)?v:[],txt=v=>String(v??'').replace(/[<>&"]/g,'').slice(0,160),goods=(v,a=0)=>{const n={};for(const g in GD)if(v&&typeof v[g]==='number'&&isFinite(v[g]))n[g]=clamp(v[g],a,1e6);return n},uniq=v=>[...new Set(v)];
   const M=o.v===2?76*76:o.v===3?152*152:o.v===4?304*304:N*N,ok=i=>Number.isInteger(i)&&i>=0&&i<M,map=(v,mx)=>{if(v.length>6*M||!/^(\d[0-9a-z]+\.)+$/.test(v))throw new Error('mapa');let n=0;for(const m of v.matchAll(/(\d)([0-9a-z]+)\./g)){n+=parseInt(m[2],36);if(+m[1]>mx||n>M)throw new Error('mapa')}if(n!==M)throw new Error('mapa');return v};
   const ids=new Set(),bs=[];for(const b of arr(o.bs).slice(0,3000)){if(!b||!Object.hasOwn(SZ,b.t)||!ok(b.i)||!Number.isInteger(b.id)||b.id<1||ids.has(b.id))continue;ids.add(b.id);const d=B[b.t];
-    bs.push({id:b.id,t:b.t,i:b.i,lv:b.t==='hogar'?int(b.lv,0,0,2):b.t==='nave'?int(b.lv,0,0,1):0,...(b.ill>0&&b.t==='hogar'?{ill:num(b.ill,0,0,100)}:{}),...(b.t==='cosmo'&&b.job&&Object.hasOwn(JOBS,b.job.k)?{job:{k:b.job.k,to:int(b.job.to,0,0,5)}}:{}),bt:num(b.bt,0,0,60),in:goods(b.in),out:goods(b.out),inc:goods(b.inc),pr:num(b.pr,0,0,2),w:0,ef:0,pop:d.home?num(b.pop,0,0,40):0,out2:int(b.out2,0,0,60),...(b.off?{off:1}:{}),...(b.brk?{brk:1}:{}),...(b.hi?{hi:1}:{}),...(b.t==='reactor'?{ht:num(b.ht,0,0,99),stp:b.stp?1:0,mx:b.mx?1:0}:{}),...(typeof b.hp==='number'?{hp:num(b.hp,1,0,999)}:{})})}
+    bs.push({id:b.id,t:b.t,i:b.i,lv:b.t==='hogar'?int(b.lv,0,0,2):b.t==='nave'?int(b.lv,0,0,1):0,...(b.ill>0&&b.t==='hogar'?{ill:num(b.ill,0,0,100)}:{}),...(b.t==='cosmo'&&b.job&&Object.hasOwn(JOBS,b.job.k)?{job:{k:b.job.k,to:PK.includes(b.job.k)?okP(b.job.to)?b.job.to:0:int(b.job.to,0,0,SCO)}}:{}),bt:num(b.bt,0,0,60),in:goods(b.in),out:goods(b.out),inc:goods(b.inc),pr:num(b.pr,0,0,2),w:0,ef:0,pop:d.home?num(b.pop,0,0,40):0,out2:int(b.out2,0,0,60),...(b.off?{off:1}:{}),...(b.brk?{brk:1}:{}),...(b.hi?{hi:1}:{}),...(b.t==='reactor'?{ht:num(b.ht,0,0,99),stp:b.stp?1:0,mx:b.mx?1:0}:{}),...(typeof b.hp==='number'?{hp:num(b.hp,1,0,999)}:{})})}
   if(!bs.some(b=>b.t==='nave'))throw new Error('nave');
-  const by=v=>ids.has(v),era=int(o.era,1,1,5),pid=o.v===5&&!o.viejo?int(o.pid,0,0,5):0,civs=Object.values(CIV).flatMap(c=>c.o.map(x=>x[0]));
+  const by=v=>ids.has(v),era=int(o.era,1,1,6),pid=o.v===5&&!o.viejo&&okP(o.pid)?o.pid:0,civs=Object.values(CIV).flatMap(c=>c.o.map(x=>x[0]));
   const ne=arr(o.ne).slice(0,3).map(n=>num(n,NHP,0,NHP));while(ne.length<3)ne.push(NHP);
   /* las otras colonias son partidas enteras: pasan por el mismo filtro */
-  const sy={};if(!nst&&o.sy&&typeof o.sy==='object')for(let k=0;k<6;k++){const c=o.sy[k];if(k===pid||!c||typeof c!=='object')continue;if(c.nw){sy[k]={nw:1,sd:int(c.sd,1,1,2e9)};continue}
+  const sy={};if(!nst&&o.sy&&typeof o.sy==='object')for(const k of Object.keys(o.sy).map(Number).filter(okP).slice(0,12)){const c=o.sy[k];if(k===pid||!c||typeof c!=='object')continue;if(c.nw){sy[k]={nw:1,sd:int(c.sd,1,1,2e9)};continue}
     try{const s=clean(c.s,1);s.pid=k;sy[k]={s,au:c.au?1:0,nx:num(c.nx,300,0,1e4),aw:num(c.aw,0,0,1e8),al:c.al&&Object.hasOwn(INC,c.al.k)?{k:c.al.k,t:num(c.al.t,60,0,600)}:null,pop:habs(s)}}catch(e){}}
-  return{pid,sal:num(o.sal,60,0,100),epT:num(o.epT,160,0,1e4),auto:o.auto?1:0,auT:num(o.auT,0,0,60),inT:num(o.inT,320,0,1e4),sat:int(o.sat,0,0,4),fiT:num(o.fiT,0,0,1e4),exT:num(o.exT,60,0,1e3),sk:uniq(arr(o.sk).filter(k=>Number.isInteger(k)&&k>=0&&k<GOALS.length)),...(Number.isInteger(o.gm)?{gm:int(o.gm,0,0,GOALS.length)}:{}),...(Object.keys(sy).length?{sy}:{}),
+  return{pid,sal:num(o.sal,60,0,100),epT:num(o.epT,160,0,1e4),auto:o.auto?1:0,auT:num(o.auT,0,0,60),inT:num(o.inT,320,0,1e4),sat:int(o.sat,0,0,4),fiT:num(o.fiT,0,0,1e4),exT:num(o.exT,60,0,1e3),sk:uniq(arr(o.sk).filter(k=>Number.isInteger(k)&&k>=0&&k<GOALS.length)),...(Number.isInteger(o.gm)?{gm:int(o.gm,0,0,GOALS.length)}:{}),...(Object.keys(sy).length?{sy}:{}),...(!nst?{ga:cleanGA(o.ga)}:{}),
     wv:int(o.wv,0,0,9999),wT:num(o.wT,-1,-1,1e4),wd:Array.isArray(o.wd)&&o.wd.length>1?[num(o.wd[0]),num(o.wd[1])]:null,wok:int(o.wok,0,0,9999),ne,co:uniq(arr(o.co).filter(k=>Number.isInteger(k)&&k>0&&k<10)),peace:o.peace?1:0,...(o.viejo?{viejo:1}:{}),
     en:arr(o.en).filter(e=>e&&Object.hasOwn(ENM,e.k)).slice(0,150).map(e=>({k:e.k,x:num(e.x,0,-3e3,3e3),y:num(e.y,0,-3e3,3e3),hp:num(e.hp,1,0,2e3),l:num(e.l,60,0,400),cd:0,sl:0,vx:0,vy:0,tg:0,br:int(e.br,0,0,4),...(e.ug?{ug:1}:{}),...(e.k==='pi'&&Array.isArray(e.lo)&&Object.hasOwn(GD,e.lo[0])?{lo:[e.lo[0],num(e.lo[1],1,0,20)]}:{})})),
     sq:arr(o.sq).filter(q=>Array.isArray(q)&&Object.hasOwn(ENM,q[0])&&ok(q[1])).slice(0,110).map(q=>[q[0],q[1]]),at:o.at?1:0,sn:Array.isArray(o.sn)?uniq(o.sn.filter(k=>typeof k==='string'&&Object.hasOwn(ENM,k))):undefined,wk:typeof o.wk==='string'&&Object.hasOwn(WAV,o.wk)?o.wk:'',wl_:typeof o.wl_==='string'&&Object.hasOwn(WAV,o.wl_)?o.wl_:'',wg:Array.isArray(o.wg)&&o.wg.length&&o.wg.every(ok)?o.wg.slice(0,2):null,mad:int(o.mad,0,0,999),
@@ -551,7 +658,7 @@ function send(from,to,g,n){
 }
 const isJ=b=>B[b.t].big||B[b.t].ship&&b.job;
 const inCap=(b,g)=>{const d=B[b.t];if(isJ(b))return Math.max(0,bigNeed(b)[g]-(b.in[g]||0));if(d.home)return 4+b.lv*3;if(d.rg)return 8;return(d.in[g]||0)*4};
-const bigNeed=b=>{const o={};if(B[b.t].ship){const n=JOBS[b.job.k].need;for(const g in n)o[g]=Math.ceil(n[g]*(civ('ciel')?.75:1));return o}for(const g in B.espira.big)o[g]=Math.ceil(B.espira.big[g]*(civ('llam')?.75:1));return o};
+const bigNeed=b=>{const o={};if(B[b.t].ship)return needK(b.job.k);for(const g in B.espira.big)o[g]=Math.ceil(B.espira.big[g]*(civ('llam')?.75:1));return o};
 const wants=b=>{const d=B[b.t];if(b.bt||b.off||b.brk&&!d.home)return[];if(b.t==='puerto')return PG;if(d.big)return Object.keys(d.big);if(d.ship)return b.job?Object.keys(bigNeed(b)):[];if(d.need){const l=['com','agu'];if(b.lv>0)l.push('tel');return l}if(b.t==='estufa'&&!cold(20))return[];return d.in?Object.keys(d.in):[]};
 const season=()=>Math.floor(G.t/SL)%4;
 const cold=(pre=0)=>PL().cold.includes(Math.floor((G.t+pre)/SL)%4);
@@ -645,7 +752,7 @@ function aim(c,R,sc){let t=null,bs=1e9;for(const e of G.en){if(e.hp<=0||e.ug)con
 const mkE=(k,x,y)=>({k,x,y,hp:ENM[k].hp*hpX(),l:k==='ma'?200:120,cd:1,sl:0,vx:0,vy:0,tg:0,...(k==='to'?{ug:1}:{})});
 /* prepara la oleada: las criaturas van saliendo poco a poco de las grietas (G.sq) */
 function spawn(){
-  const pop=popN();let m=Math.min(85,(3+G.wv*1.7+pop*.02)*(G.eq<45?1.3:1)*(.55+.15*alive().length));const W=WAV[G.wk]||WAV.mix;G.sq=G.sq||[];const ks=Object.keys(W.m),nw=[];
+  const pop=popN();let cal=perk('cal'),m=Math.min(85,(3+G.wv*1.7+pop*.02)*(1-.2*Math.min(4,cal))*(G.eq<45?1.3:1)*(.55+.15*alive().length));const W=WAV[G.wk]||WAV.mix;G.sq=G.sq||[];const ks=Object.keys(W.m),nw=[];
   const add=k=>{G.sq.push([k,G.wg[G.sq.length%G.wg.length]]);if(!G.sn.includes(k)){G.sn.push(k);nw.push(k)}};
   if(G.wk==='mad'){add('ma');m*=.45}
   while(m>0&&G.sq.length<110){let u=Math.random(),k='ab';for(const q of ks){u-=W.m[q];if(u<=0){k=q;break}}if(ENM[k].c>m+1.5)k=ks.includes('pi')&&m>2?'pi':'ab';m-=ENM[k].c;add(k)}
@@ -717,9 +824,10 @@ function fallen(){
   G.en=G.en.filter(e=>e.hp>0&&e.l>0&&!e.gone);if(foe&&!G.en.includes(foe))foe=null;
   if(!G.en.length&&!(G.sq&&G.sq.length)&&G.at){G.at=0;G.wok++;const br=G.bs.filter(b=>b.brk).length,r=[];if(br)r.push(`${br} ${br>1?'edificios averiados':'edificio averiado'}`);if(G.rob)r.push('se llevaron parte de la carga');toast(r.length?`Ataque rechazado: ${r.join(' y ')}`:'Ataque rechazado sin daños');log(`Ataque ${G.wv} de la Costra rechazado${G.wl_&&WAV[G.wl_]?` (${WAV[G.wl_].n.toLowerCase()})`:''}.`);snd(660,.4)}
 }
+const noAt=()=>G.peace||perk('cal')>8;/* sin ataques: por ajuste o porque la Costra ya no está sola */
 function threats(dt,pop){
   if(!G.sn)G.sn=G.wv>0?['ab',...(G.wv>3?['ve','co']:[])]:[];
-  if(!G.peace&&alive().length){
+  if(!noAt()&&alive().length){
     if(G.wT<0){if(G.era>=3&&pop>=38&&!cur){G.wT=260;log('Llega una nube de polvo gris desde la Costra.');ask('Algo se mueve en la tierra gris','Desde la costa habéis visto polvo gris levantarse muy lejos, al oeste. Los velha tenían un nombre para eso: la Costra, coral que enfermó y olvidó cómo cantar. Se mueve hacia el calor. Tardará unos minutos en llegar.',[['Prepararse','Mira las grietas de la costa: solo pueden salir por ahí. En Construir > Defensa verás qué viene',()=>{}],['No quiero ataques','Se pueden volver a activar en Menú',()=>{G.peace=1}]])}}
     else{G.gT=(G.gT||0)-dt;if(G.gT<=0){G.gT=4;rifts()}const a=G.wT;G.wT-=dt;const wn=60+30*G.sat;/* los satélites ven venir los ataques */if(a>wn&&G.wT<=wn){G.wd=pickWave();G.wk=planWave();toast(`${WAV[G.wk].n} en ${G.sat?wn+' segundos':'un minuto'} por ${G.wg&&G.wg.length>1?'dos grietas':'la grieta del '+dirOf({i:(G.wg||[G.home])[0]})}. ${WAV[G.wk].x}`,1);snd(130,.6)}
       if(G.wT<=0){const p=G.wd&&G.wg?G.wd:pickWave();if(!G.wk)G.wk=planWave();G.wv++;G.wT=230+Math.random()*70;G.wd=null;if(p)spawn();G.wl_=G.wk;G.wk=''}}}
@@ -787,7 +895,7 @@ let crT=0;function care(dt){crT-=dt;if(crT>0)return;crT=1;
 function sicken(n){const l=G.bs.filter(b=>b.t==='hogar'&&!b.bt&&!b.brk&&b.pop>=2&&!(b.ill>0)&&!(b.im>0)).map(b=>[Math.random()+(b.cv||0)*.45,b]).sort((a,b)=>a[0]-b[0]).slice(0,n);for(const[,b]of l)b.ill=100;return l.length}
 /* salud de 0 a 100. Con poca salud los brotes llegan antes y se contagian más */
 function health(dt,pop,cov,ok,frio,pol){
-  const bn=G.bs.some(b=>b.t==='banos'&&b.ef>0)?6:0;G.salt=clamp(60+30*cov+bn+(tec('gen')?10:0)+(G.eq-60)*.1-20*(1-ok)-14*frio-Math.min(16,pol*.16)-Math.min(16,pop*.07),0,100);G.sal+=(G.salt-G.sal)*Math.min(1,dt*.02);
+  const bn=G.bs.some(b=>b.t==='banos'&&b.ef>0)?6:0;G.salt=clamp(60+30*cov+bn+(tec('gen')?10:0)+perk('sal')+(G.eq-60)*.1-20*(1-ok)-14*frio-Math.min(16,pol*.16)-Math.min(16,pop*.07),0,100);G.sal+=(G.salt-G.sal)*Math.min(1,dt*.02);
   if(pop<30||G.era<2)return;G.epT-=dt;if(G.epT>0)return;G.epT=150+G.sal*3.2+Math.random()*90;const n=sicken(G.sal<45?2:1);
   if(n){log('Brote de fiebre gris.');toast(has('clinica')+has('hospital')?'Brote de fiebre gris: las clínicas ya atienden':tec('higiene')?'Brote de fiebre gris: hace falta una clínica cerca':'Brote de fiebre gris. Con Higiene podréis abrir clínicas',1);snd(180,.4)}}
 /* fiesta: comida y tela a cambio de buen ánimo */
@@ -800,7 +908,7 @@ let swT=0;function steward(dt){swT-=dt;if(swT>0||!stew())return;swT=6;
 /* ---------- Colonia autónoma ----------
    Si todo esto se cumple durante un minuto, la colonia se basta sola: se puede fundar en otro planeta y seguirá viva sin vosotros. */
 const dfN=()=>G.bs.filter(b=>B[b.t].rg&&b.ef>0).length;
-function selfOK(){const n=dfN(),q=G.peace||!alive().length;return[
+function selfOK(){const n=dfN(),q=noAt()||!alive().length;return[
   ['Comida y agua para todos',(G.okS||0)>.97&&tot('com')>=60&&tot('agu')>=40,'Guarda al menos 60 de comida y 40 de agua'],
   ['Energía de sobra',G.ene[1]>0&&G.ene[0]>=G.ene[1],`Produces ${nf(G.ene[0])} y se necesitan ${Math.ceil(G.ene[1])}`],
   ['Gente sana y contenta',G.mood>=60&&G.sal>=55,`Ánimo ${nf(G.mood)} de 60, salud ${nf(G.sal)} de 55`],
@@ -825,12 +933,17 @@ ata:{t:'Ataque inesperado',x:'Las criaturas han salido sin aviso, y son más que
 const JOBS={
 sat:{n:'Satélite',d:'Abre niebla, da 4 de saber por minuto y avisa 30 segundos antes de cada ataque. Hasta cuatro.',need:{met:14,cir:8,cbl:14},tech:'satel'},
 col:{n:'Nave colonia',d:'Lleva a 12 personas a fundar en otro planeta.',need:{mod:12,cbl:36,com:60,tel:12},tech:'colon'},
-sup:{n:'Nave de suministros',d:'Comida, fibra, piedra y metal para otra colonia.',need:{cbl:18,com:50,fib:40,pie:40,met:24},tech:'colon'}};
-const pickInc=S=>{const l=['fue','met','bro','cer','esc'];if(!S.peace&&S.ne.some(n=>n>0)&&S.gr&&S.gr.length)l.push('ata','ata','ata');return l[Math.floor(Math.random()*l.length)]};
+sup:{n:'Nave de suministros',d:'Comida, fibra, piedra y metal para otra colonia.',need:{cbl:18,com:50,fib:40,pie:40,met:24},tech:'colon'},
+son:{n:'Sonda interestelar',d:'Visita una estrella cartografiada y cuenta qué hay.',need:{met:10,cir:8,cbl:20},tech:'sonda'},
+min:{n:'Plataforma minera',d:'Trabaja sola en un yacimiento de otra estrella y envía recursos cada minuto.',need:{met:36,mod:4,cir:8,cbl:28},tech:'astro'},
+ani:{n:'Anillo de pliegue',d:'Se queda junto a vuestra estrella. Doble de alcance y naves tres veces más rápidas. Solo hace falta uno.',need:{met:44,mod:12,cir:18,vid:18},tech:'plieg'},
+arc:{n:'Nave arca',d:'Lleva a 12 personas a un planeta de otra estrella.',need:{mod:16,cbl:48,com:80,tel:16,cir:8},tech:'arca'}};
+const needK=k=>{const n=JOBS[k].need,o={},f=(civ('ciel')?.75:1)*(civ('raiz')&&(k==='col'||k==='arc')?.75:1);for(const g in n)o[g]=Math.ceil(n[g]*f);return o},PK=['col','sup','arc'],tgt=j=>PK.includes(j.k)?PLN[j.to].n:j.k==='son'||j.k==='min'?SIS[j.to].n:'';
+const pickInc=S=>{const l=['fue','met','bro','cer','esc'];if(!S.peace&&perk('cal')<9&&S.ne.some(n=>n>0)&&S.gr&&S.gr.length)l.push('ata','ata','ata');return l[Math.floor(Math.random()*l.length)]};
 function fxHere(e){for(const k in e){const v=e[k];if(k==='brk'){const l=G.bs.filter(b=>b.t!=='nave'&&b.t!=='espira'&&!b.bt&&!b.brk);for(let i=0;i<v&&l.length;i++)l.splice(Math.floor(Math.random()*l.length),1)[0].brk=1;ver++}else if(k==='ill')sicken(v);else if(k==='mood')mood(v);else if(k==='sab')G.sab=Math.max(0,G.sab+v);else if(k==='eq')G.eq=clamp(G.eq+v,0,100);else give(k,v)}}
 /* en la colonia que se está viendo */
 function trouble(k){const q=INC[k];if(k==='ata'){if(!surprise())trouble('fue');return}snd(150,.6);log(`${q.t}.`);ask(q.t,q.x,q.o.map(o=>[o[0],o[1],()=>{fxHere(o[2]);log(`${q.t}: ${o[0].toLowerCase()}.`)}]))}
-function surprise(){if(G.peace||!(G.wT>=0)||!alive().length||G.en.length||G.sq&&G.sq.length)return false;rifts();if(!openG().length||!pickWave())return false;G.wv++;G.wk=planWave();G.wd=null;spawn();G.wl_=G.wk;G.wk='';G.wT=Math.max(G.wT,150);toast('Ataque inesperado: han salido sin aviso',1);log('Ataque inesperado de la Costra.');return true}
+function surprise(){if(noAt()||!(G.wT>=0)||!alive().length||G.en.length||G.sq&&G.sq.length)return false;rifts();if(!openG().length||!pickWave())return false;G.wv++;G.wk=planWave();G.wd=null;spawn();G.wl_=G.wk;G.wk='';G.wT=Math.max(G.wT,150);toast('Ataque inesperado: han salido sin aviso',1);log('Ataque inesperado de la Costra.');return true}
 /* ---------- Las demás colonias ----------
    SY[planeta]={s: partida, au: autónoma, aw: segundos desde que os fuisteis, nx: hasta el próximo imprevisto, al: aviso pendiente}.
    Las que no son autónomas se quedan en pausa hasta que volváis. */
@@ -840,27 +953,33 @@ function fxFar(S,e){for(const k in e){const v=e[k];if(k==='brk'){const l=S.bs.fi
 /* la colonia se defiende sin vosotros: cuantas más defensas, menos daños */
 function selfDef(S){const n=S.bs.filter(b=>B[b.t].rg&&!b.brk&&!b.bt).length,v=clamp(Math.round((6+Math.min(30,S.wv||0)*.9-n*1.3)/2+Math.random()*2),0,8);S.wv=(S.wv||0)+1;S.wok=(S.wok||0)+1;fxFar(S,{brk:v});return v}
 function settle(p,j){const c=SY[p],q=c&&c.al&&INC[c.al.k];if(!q)return;const nmP=PLN[p].n;if(c.al.k==='ata'){const v=selfDef(c.s);toast(`${nmP} rechaza el ataque${v?` con ${v} ${v>1?'edificios averiados':'edificio averiado'}`:' sin daños'}`,v>3);log(`${nmP} se defendió sola.`)}else{const o=q.o[j];fxFar(c.s,o[2]);log(`${nmP}. ${q.t}: ${o[0].toLowerCase()}.`);toast(`${nmP}: ${o[0].toLowerCase()}`)}c.al=null}
-function far_(dt){
+function far_(dt){galTick(dt);
   for(const p in SY){const c=SY[p];if(!c.s||!c.au)continue;c.aw+=dt;
     if(c.al){c.al.t-=dt;if(c.al.t<=0)settle(p,1)}
     else{c.nx-=dt;if(c.nx<=0){c.nx=280+Math.random()*260;c.al={k:pickInc(c.s),t:120};toast(`${PLN[p].n}: ${INC[c.al.k].t.toLowerCase()}`,1);snd(150,.6);sysUi(1)}}}
-  if(tec('comer')&&G.bs.some(b=>b.t==='cosmo'&&!b.bt&&!b.brk)){G.exT-=dt;if(G.exT<=0){G.exT=60;let n=0;for(const p in SY)if(SY[p].au){const e=PLN[p].ex;for(const g in e)if(g==='sab')G.sab+=e[g];else{give(g,e[g]);addFl(g,e[g])}n=1}if(n)LZ.push({k:'dn',t:0})}}}
+  /* cada minuto llegan los envíos de otras colonias, plataformas y pactos: hace falta un cosmódromo */
+  if(G.bs.some(b=>b.t==='cosmo'&&!b.bt&&!b.brk)){G.exT-=dt;if(G.exT<=0){G.exT=60;let n=0;const put_=e=>{for(const g in e){n=1;if(g==='sab')G.sab+=e[g];else{give(g,e[g]);addFl(g,e[g])}}};if(tec('comer'))for(const p in SY)if(SY[p].au)put_(PLN[p].ex);put_(galEx());if(n)LZ.push({k:'dn',t:0})}}}
 /* lo que ha pasado en una colonia autónoma mientras no mirabais */
 function advance(c){const S=c.s;if(!c.au||!(c.aw>0))return S;const m=c.aw/60;S.t+=c.aw;if(S.fl0)for(const g in GD){const q=S.bs.filter(b=>B[b.t].store).reduce((a,b)=>a+quota(b,g),0),n=rTot(S,g),x=clamp(n+(S.fl0[g]||0)*m,Math.min(n,q*.3),Math.max(n,q*.9));rGive(S,g,x-n)}
   for(const g of['com','agu']){const n=rTot(S,g),q=g==='com'?90:70;if(n<q)rGive(S,g,q-n)}
   for(const b of S.bs){if(b.bt)b.bt=Math.max(.1,b.bt-c.aw);if(b.brk&&c.aw>60){b.brk=0;delete b.hp}if(b.ill&&c.aw>60)b.ill=0;if(b.t==='hogar'&&!b.bt&&c.aw>120)b.pop=Math.max(b.pop,B.hogar.home[b.lv]*.95)}
   if(S.wT>0)S.wT=Math.max(70,S.wT-c.aw%200);S.en=[];S.sq=[];S.wg=null;S.wd=null;S.wk='';S.at=0;S.st=0;S.inT=Math.max(200,S.inT||0);return S}
 /* cambia de colonia. inc: imprevisto que os lleva allí */
-function goTo(p,inc){const c=SY[p];if(!c)return;const from=G.pid,x={pid:p,tech:G.tech,civ:G.civ,sab:G.sab,snd:G.snd,fr:from},o=saveObj();delete o.sy;SY[from]={s:JSON.parse(JSON.stringify(o)),au:G.auto?1:0,nx:260+Math.random()*200,aw:0,al:null,pop:popN()};delete SY[p];
-  if(c.nw)start(c.sd,null,x);else{const S=advance(c);S.tech=[...new Set([...S.tech,...x.tech])];S.civ=[...new Set([...S.civ,...x.civ])];S.sab=x.sab;S.era=Math.max(S.era,5);S.snd=x.snd;S.pid=p;start(0,S,1)}
+function goTo(p,inc){const c=SY[p];if(!c)return;const from=G.pid,x={pid:p,tech:G.tech,civ:G.civ,sab:G.sab,snd:G.snd,fr:from,era:G.era},o=saveObj();delete o.sy;delete o.ga;SY[from]={s:JSON.parse(JSON.stringify(o)),au:G.auto?1:0,nx:260+Math.random()*200,aw:0,al:null,pop:popN()};delete SY[p];
+  if(c.nw)start(c.sd,null,x);else{const S=advance(c);S.tech=[...new Set([...S.tech,...x.tech])];S.civ=[...new Set([...S.civ,...x.civ])];S.sab=x.sab;S.era=Math.max(S.era,x.era,5);S.snd=x.snd;S.pid=p;start(0,S,1)}
   if(inc==='ata'){if(!surprise())toast('Falsa alarma')}else if(inc)trouble(inc)}
 /* ---------- Cosmódromo ---------- */
 const LZ=[];/* despegues y aterrizajes en curso: solo se ven, el efecto ya está aplicado */
-const jobOK=k=>tec(JOBS[k].tech)&&!(k==='sat'&&G.sat>=4);
-function ready(b){if(!b.job||b.brk||b.bt||b.off)return'Parado';const n=bigNeed(b);for(const g in n)if((b.in[g]||0)<n[g])return'Faltan piezas';if(!b.w)return'Sin trabajadores';if(!(b.ef>0))return'Falta energía';if(b.job.k==='col'){if(SY[b.job.to]||b.job.to===G.pid)return'Ese planeta ya está ocupado';if(!G.auto)return'La colonia tiene que ser autónoma';if(popN()<40)return'Hacen falta 40 habitantes'}if(b.job.k==='sup'&&!(SY[b.job.to]&&SY[b.job.to].s))return'No hay nadie allí';return''}
+const jobOK=k=>tec(JOBS[k].tech)&&!(k==='sat'&&G.sat>=4)&&!(k==='ani'&&GA.an);
+/* qué impide un viaje entre estrellas, antes de pensar en las piezas */
+function noGo(k,to){if(k==='son'){if(gst(to)>1)return'Ya la habéis visitado';if(!gst(to))return'Falta cartografiarla';if(to===SCO&&ecoN()<ECO)return'Faltan ecos para encontrar el camino'}if(k==='min'&&(gst(to)<2||GA.mi.includes(to)||SIS[to].c?.k!=='mina'))return'Ahí no hay nada que extraer';const q=k==='arc'?sidOf(to):to;if(GA.sh.some(f=>f.k===k&&f.to===to))return'Ya hay una nave en camino';if(nearO(q)[0]>rngS())return'Fuera del alcance de vuestras naves';return''}
+function ready(b){if(!b.job||b.brk||b.bt||b.off)return'Parado';const n=bigNeed(b);for(const g in n)if((b.in[g]||0)<n[g])return'Faltan piezas';if(!b.w)return'Sin trabajadores';if(!(b.ef>0))return'Falta energía';const jk=b.job.k;if(jk==='son'||jk==='min'||jk==='arc'){const q=noGo(jk,b.job.to);if(q)return q}if(jk==='ani'&&GA.an)return'Ya tenéis un anillo';if(jk==='col'||jk==='arc'){if(Object.keys(SY).length>10)return'Ya cuidáis de doce colonias';if(SY[b.job.to]||b.job.to===G.pid)return'Ese planeta ya está ocupado';if(!G.auto)return'La colonia tiene que ser autónoma';if(popN()<40)return'Hacen falta 40 habitantes'}if(b.job.k==='sup'&&!(SY[b.job.to]&&SY[b.job.to].s))return'No hay nadie allí';return''}
 function launch(b){if(ready(b))return;const j=b.job,n=bigNeed(b);for(const g in n)b.in[g]=Math.max(0,(b.in[g]||0)-n[g]);b.job=null;b.pr=0;let to=-1;
-  if(j.k==='sat'){G.sat++;log(`Satélite ${G.sat} en órbita.`);const l=H.filter(h=>h.fog&&(h.gx%8)===4&&(h.gy%8)===4);for(let i=0;i<4&&l.length;i++)reveal(l.splice(Math.floor(Math.random()*l.length),1)[0],30)}
-  else if(j.k==='col'){let k=12;for(const o of G.bs.filter(o=>o.t==='hogar').sort((p,q)=>q.pop-p.pop)){const m=Math.min(k,Math.floor(o.pop/2));o.pop-=m;k-=m;if(k<1)break}SY[j.to]={nw:1,sd:newSeed()};to=j.to;log(`Doce personas salen hacia ${PLN[to].n}.`)}
+  const crew=()=>{let k=12;for(const o of G.bs.filter(o=>o.t==='hogar').sort((p,q)=>q.pop-p.pop)){const m=Math.min(k,Math.floor(o.pop/2));o.pop-=m;k-=m;if(k<1)break}};
+  if(j.k==='son'||j.k==='min'||j.k==='arc'){to=j.to;const q=j.k==='arc'?sidOf(to):to;if(j.k==='arc')crew();GA.sh.push({k:j.k,fr:nearO(q)[1],to,t:0,d:tSh(q)});log(j.k==='arc'?`Doce personas salen hacia ${PLN[to].n}, junto a ${SIS[q].n}.`:`${JOBS[j.k].n} hacia ${SIS[q].n}.`)}
+  else if(j.k==='ani'){GA.an=1;log('El anillo de pliegue se abre.')}
+  else if(j.k==='sat'){G.sat++;log(`Satélite ${G.sat} en órbita.`);const l=H.filter(h=>h.fog&&(h.gx%8)===4&&(h.gy%8)===4);for(let i=0;i<4&&l.length;i++)reveal(l.splice(Math.floor(Math.random()*l.length),1)[0],30)}
+  else if(j.k==='col'){crew();SY[j.to]={nw:1,sd:newSeed()};to=j.to;log(`Doce personas salen hacia ${PLN[to].n}.`)}
   else{for(const g in JOBS.sup.need)if(g!=='cbl')rGive(SY[j.to].s,g,JOBS.sup.need[g]);to=j.to;log(`Suministros para ${PLN[to].n}.`)}
   LZ.push({k:'up',b:b.id,t:0,j:j.k,to});snd(70,2.4);save()}
 function step(dt){
@@ -882,7 +1001,7 @@ function step(dt){
   for(const b of G.bs){
     const d=B[b.t];if(b.bt){b.bt=Math.max(0,b.bt-dt);if(!b.bt){ver++;snd(520,.12);built(b);reveal(ctr(b),13)}continue}
     if(d.rg)continue;if(b.t==='reactor'){reactor(b,dt);pol+=3*(b.pw||0);continue}b.ef=0;if(b.brk||b.off||b.mu>0)continue;if(b.t==='solar'){b.ef=SOL[s]>.5?1:0;continue}
-    if(d.fun||d.cu||d.ia||d.dr||d.ship){serve(b,d,er,dt);if(b.ef>0){if(d.ia)ia++;if(d.dr&&G.ia>0)dr++}continue}
+    if(d.fun||d.cu||d.ia||d.dr||d.ship||d.ra){serve(b,d,er,dt);if(b.ef>0){if(d.ia)ia++;if(d.dr&&G.ia>0)dr++}continue}
     if(d.rate||d.sab||d.eq){
       let e=wrk(b)*mf*(d.out?iaM:1);if(d.en<0)e*=er;
       if(d.rate&&d.out||d.sab)e*=bonB(b).m;
@@ -1094,7 +1213,7 @@ function resetG(){for(const c of CH)if(c)c.width=0;CH=new Array(CN*CN).fill(null
       wk=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));wk.onerror=()=>{wk=false};wk.onmessage=e=>{const d=e.data;if(d.g!==wkG)return;wkN--;WQ.delete(d.k);const c=toCv(d.p,d.cp);c.cp=d.cp;c.u=CU;CH[d.k]=c}}catch(e){wk=false}}
   WQ.clear();if(wk)wk.postMessage({F,C:COL})}
 const WQ=new Set(),toCv=(p,cp)=>{const n=CT*cp,c=mk(n,n);c.getContext('2d').putImageData(new ImageData(p,n,n),0,0);return c};
-const COL0={fs1:[226,150,92],fs2:[126,70,44],sand:[240,217,163],lic:[222,182,96],lic2:[206,158,78],gr:[156,186,76],gr2:[122,160,62],gr3:[176,196,92],gr4:[196,212,112],fo:[196,132,70],fo2:[173,108,58],hi:[186,160,132],hi2:[158,134,114],mt:[140,133,168],ic:[232,243,247],fu:[112,92,106],me:[128,104,118],ru:[176,184,156],co:[128,120,130],co2:[98,90,102],am:[214,160,72],s0:[106,205,190],s1:[42,152,158],s2:[20,104,120],s3:[13,74,92],cl:[150,98,62],cl2:[104,66,50]};let COL=COL0;/* COL cambia con el planeta (setPl) */
+const COL0={fs1:[226,150,92],fs2:[126,70,44],sand:[240,217,163],lic:[222,182,96],lic2:[206,158,78],gr:[156,186,76],gr2:[122,160,62],gr3:[176,196,92],gr4:[196,212,112],fo:[196,132,70],fo2:[173,108,58],hi:[186,160,132],hi2:[158,134,114],mt:[140,133,168],ic:[232,243,247],fu:[112,92,106],me:[128,104,118],ru:[176,184,156],co:[128,120,130],co2:[98,90,102],am:[214,160,72],s0:[106,205,190],s1:[42,152,158],s2:[20,104,120],s3:[13,74,92],cl:[150,98,62],cl2:[104,66,50]};let COL=COL0;genPL();/* COL cambia con el planeta (setPl) */
 function chunkPx(cx0,cy0,CP){const NK=16/CP,SDF=F.SDF,HD=CP>20;
   const n=CT*CP,D=new Uint8ClampedArray(n*n*4),k1=M-1.001;
   const bil=(a,X,Y)=>{X=X<0?0:X>k1?k1:X;Y=Y<0?0:Y>k1?k1:Y;const i=X|0,j=Y|0,u=X-i,v=Y-j,o=j*M+i;return(a[o]*(1-u)+a[o+1]*u)*(1-v)+(a[o+M]*(1-u)+a[o+M+1]*u)*v};
@@ -1304,7 +1423,7 @@ function gondolas(c,a){const x=c.x,y=c.y-24.5,r=23.8;for(let i=0;i<12;i++){const
 function pad_(b,c){if(!b.job||b.brk)return;const X=c.x-7,Y=c.y+3,h=66*(b.pr||0);cx.globalAlpha=.15;put('cohete',X,Y);cx.globalAlpha=1;if(h>1){cx.save();cx.beginPath();cx.rect(X-40,Y+16-h-8,90,h+26);cx.clip();put('cohete',X,Y);cx.restore()}}
 function flame(x,y,s,t){for(let i=0;i<3;i++)el(cx,['rgba(255,120,40,.55)','rgba(255,190,80,.8)','rgba(255,250,220,.95)'][i],x,y+(9-i*2.5)*s,(5.5-i*1.5)*s,(13-i*3.5)*s*(1+Math.sin(t*40+i)*.12))}
 function flights(t,dt){for(let i=LZ.length-1;i>=0;i--){const f=LZ[i];let b=f.b?byId[f.b]:null;if(!b)b=G.bs.find(o=>o.t==='cosmo'&&!o.bt);if(!b){LZ.splice(i,1);continue}f.t+=dt*(cur?0:1);const c=ctr(b),X=c.x-7,Y=c.y+3;let y=0,on=1;
-    if(f.k==='up'){const q=Math.max(0,f.t-1.3);y=-(q*q*46);if(f.t>5.2){LZ.splice(i,1);if(f.to>=0)openSys(f.to,{from:G.pid,to:f.to,t:0,k:f.j});else toast('Satélite en órbita: se abre la niebla y habrá más tiempo para preparar cada ataque');continue}}
+    if(f.k==='up'){const q=Math.max(0,f.t-1.3);y=-(q*q*46);if(f.t>5.2){LZ.splice(i,1);if(f.j==='ani'){openSys();if(SYv)toast('El anillo de pliegue está abierto: el doble de alcance y naves tres veces más rápidas')}else if(f.j==='son'||f.j==='min')openGal(f.to);else if(f.to>=0&&sidOf(f.to)!==sidOf(G.pid))openGal(sidOf(f.to));else if(f.to>=0)openSys(f.to,{from:G.pid,to:f.to,t:0,k:f.j});else toast('Satélite en órbita: se abre la niebla y habrá más tiempo para preparar cada ataque');continue}}
     else{const T=f.t;if(T<3)y=-((3-T)**2)*60;else if(T<5)on=0;else y=-((T-5)**2)*60;if(T>8){LZ.splice(i,1);continue}}
     const j=on&&!still&&y>-40?(Math.random()-.5)*1.2:0;el(cx,`rgba(20,35,50,${clamp(.3+y/900,0,.3)})`,X-y*.35,Y+8-y*.1,13,8);if(on)flame(X+j,Y+6+y,1.15,t);put('cohete',X+j,Y+y);
     if(on&&!still&&y>-150)for(let k=0;k<2;k++)parts.push({x:X+(Math.random()-.5)*(y>-20?70:22),y:Y+12+(y>-60?(Math.random()-.5)*20:y+20),l:1.8,m:1.8,c:'#f4ece2',r:6})}}
@@ -1452,7 +1571,7 @@ function uiTop(){
   const gen=ch('pop',popN()+'/'+capN())+ch('sab',nf(G.sab),fr(sabR()))+ch('ani',nf(G.mood))+(G.ene[0]||G.ene[1]?ch('ene',nf(G.ene[0])+'/'+Math.ceil(G.ene[1]),'',G.ene[1]>G.ene[0]):''),h=`<div id="gen">${gen}</div><div id="gds">`+sh.map(g=>{const f=G.fl0[g]||0;const p=fillG(g),t=Math.abs(f)<.4?'':f<0?'▼':'▲';return`<button class="r c ${p>.97?'full':''}" data-g="${g}" aria-label="${GD[g][0]}: ${nf(tot(g))} de ${capG(g)}${p>.97?', lleno':''}">${ico(g)}<span>${nf(tot(g))}<em>/${capG(g)}</em></span><small class="${f<0?'m':''}">${t}</small><i><b style="width:${(p*100).toFixed(0)}%;background:${GD[g][1]}"></b></i></button>`}).join('')+'</div>';
   if(h!==$('res')._h){$('res').innerHTML=h;$('res')._h=h;if(!LS.matches)BY=barH()}
   const a=(G.t/SL%4)/4*Math.PI*2,p=(r,k)=>`${(Math.sin(k)*r).toFixed(1)} ${(-Math.cos(k)*r).toFixed(1)}`;
-  {const a=$('alarm'),nE=G.en.length+(G.sq?G.sq.length:0),v=nE?`Ataque: ${nE}`:G.wd?`${G.wk&&WAV[G.wk]?WAV[G.wk].n:'Ataque'} en ${Math.ceil(G.wT)} s`:hotR()?`Reactor caliente: ${nf(hotR().ht)} %`:farAl()!==null&&!LZ.length?SY[farAl()].al?`${PLN[farAl()].n}: ${INC[SY[farAl()].al.k].t.toLowerCase()}`:`Nave en órbita de ${PLN[farAl()].n}`:'';a.hidden=!v;a.classList.toggle('ok',/^Nave en/.test(v));document.body.classList.toggle('al',!!v);if(a.textContent!==v)a.textContent=v}
+  {const a=$('alarm'),nE=G.en.length+(G.sq?G.sq.length:0),v=nE?`Ataque: ${nE}`:G.wd?`${G.wk&&WAV[G.wk]?WAV[G.wk].n:'Ataque'} en ${Math.ceil(G.wT)} s`:hotR()?`Reactor caliente: ${nf(hotR().ht)} %`:farAl()!==null&&!LZ.length?SY[farAl()].al?`${PLN[farAl()].n}: ${INC[SY[farAl()].al.k].t.toLowerCase()}`:`Nave en órbita de ${PLN[farAl()].n}`:galPe()!==null&&!LZ.length?`Sonda en ${SIS[galPe()].n}`:'';a.hidden=!v;a.classList.toggle('ok',/^(Nave|Sonda) en/.test(v));document.body.classList.toggle('al',!!v);if(a.textContent!==v)a.textContent=v}
   $('dial').innerHTML=SEA.map((s,i)=>`<path d="M0 0L${p(20,i*Math.PI/2)}A20 20 0 0 1 ${p(20,(i+1)*Math.PI/2)}z" fill="${s.c}"/>`).join('')+`<circle r="11" fill="#0d3640"/><path d="M${p(12,a)}L${p(19,a)}" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/><text y="4" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">${Math.floor(G.t/SL/4)+1}</text>`;
   $('dial').setAttribute('aria-label',`Año ${Math.floor(G.t/SL/4)+1}, ${SEA[season()].n}`);
   $('bar').children[1].classList.toggle('hot',tab!=='tech'&&Object.keys(T).some(k=>techOk(k)&&G.sab>=T[k].c));
@@ -1483,7 +1602,7 @@ function fsUi(){const b=$('fsb'),on=!!fsOn();b.hidden=!fsOk();b.setAttribute('ar
 for(const x of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(x,fsUi);
 $('fsb').onclick=fsGo;
 const farAl=()=>{for(const p in SY)if(SY[p].al)return+p;for(const p in SY)if(SY[p].nw)return+p;return null};
-$('alarm').onclick=()=>{if(!alrt&&farAl()!==null){openSys(farAl());return}if(alrt){cam.x=alrt[0];cam.y=alrt[1];cam.z=Math.min(cam.z,1);lim()}};
+$('alarm').onclick=()=>{if(!alrt&&farAl()!==null){openSys(farAl());return}if(!alrt&&galPe()!==null){openGal(galPe());return}if(alrt){cam.x=alrt[0];cam.y=alrt[1];cam.z=Math.min(cam.z,1);lim()}};
 $('goal').onclick=e=>{if(e.target.closest('[data-skip]')){G.sk.push(G.goal);nextGoal();uiGoal();return}$('goal')._c=!$('goal')._c;uiGoal()};
 const icoW=`<svg class="i" viewBox="0 0 18 18" fill="#fff" aria-hidden="true">${SHP.sab}</svg>`;
 const techOk=k=>!tec(k)&&T[k].e<=G.era&&(T[k].q||[]).every(tec);
@@ -1494,7 +1613,7 @@ function uiSheet(keep){
   if(tab==='build'){
     h=hd('Construir')+`<div class="tabs">${CATO.map(i=>`<button data-cat="${i}" class="${i===cat?'on':''}">${CATS[i]}</button>`).join('')}</div>`+(l=>[...new Set(l.map(k=>B[k].sub||''))].sort((a,b)=>!!a-!!b).map(u=>(u?`<h3 class="sub">${u}</h3>`:'')+l.filter(k=>(B[k].sub||'')===u).map(k=>{const d=B[k],ok=!d.tech||tec(d.tech);return`<button class="card ${ok?'':'off'}" ${ok?`data-b="${k}"`:'disabled'}><canvas data-s="${k}" width="198" height="186"></canvas><span><h3>${d.n}</h3><p>${ok?d.d:`Se desbloquea con ${T[d.tech].n}`}${ok&&!d.road?` Ocupa ${d.s[0]}×${d.s[1]}.`:''}${ok&&d.w?` ${d.w} ${d.w>1?'trabajadores':'trabajador'}.`:''}</p>${ok?(d.road?csR(k):cs(costOf(k))):''}</span></button>`}).join('')).join(''))(Object.keys(B).filter(k=>B[k].cat===cat));if(cat===4)h=h.replace('Defensa</button></div>','Defensa</button></div>'+warHtml())+beasts();
   }else if(tab==='tech'){
-    h=hd('Saber')+sabHead()+[1,2,3,4,5].map(e=>{const E=ERA[e],op=e<=G.era;return`<div class="sec"><h3>${E.n}${op?'':`: necesita ${E.t} tecnologías (tienes ${G.tech.length}) y ${E.p} habitantes (sois ${popN()})`}</h3>${(l=>l.length?`<p style="color:var(--ok);font-weight:600;font-size:15px;margin-bottom:8px">Aprendido: ${l.join(', ')}</p>`:'')(G.tech.filter(k=>T[k].e===e).map(k=>T[k].n))}${op||e===G.era+1?Object.keys(T).filter(k=>T[k].e===e&&!tec(k)).map(k=>{const q=T[k],d=tec(k),m=(q.q||[]).filter(x=>!tec(x));const bk=Object.keys(B).find(b=>B[b].tech===k&&!B[b].road),en=G.sab>=q.c,ok=techOk(k);return`<div class="tech"><canvas ${bk?`data-s="${bk}"`:`data-i="${k}"`} width="198" height="186"></canvas><div><h3>${q.n}</h3><p>${q.d}${m.length?` Antes: ${m.map(x=>T[x].n).join(', ')}.`:''}</p>${ok?en?`<button class="btn" data-t="${k}">Aprender por ${q.c} ${icoW}</button>`:`<div class="pb"><i style="width:${Math.min(100,G.sab/q.c*100)}%"></i><span>${nf(G.sab)} de ${q.c} puntos, ${mins((q.c-G.sab)/sabR())}</span></div>`:`<p><b>Cuesta ${q.c} puntos</b></p>`}</div></div>`}).join(''):''}</div>`}).join('');
+    h=hd('Saber')+sabHead()+[1,2,3,4,5,6].map(e=>{const E=ERA[e],op=e<=G.era;return`<div class="sec"><h3>${E.n}${op?'':`: necesita ${E.t} tecnologías (tienes ${G.tech.length}) y ${E.p} habitantes (sois ${popN()})`}</h3>${(l=>l.length?`<p style="color:var(--ok);font-weight:600;font-size:15px;margin-bottom:8px">Aprendido: ${l.join(', ')}</p>`:'')(G.tech.filter(k=>T[k].e===e).map(k=>T[k].n))}${op||e===G.era+1?Object.keys(T).filter(k=>T[k].e===e&&!tec(k)).map(k=>{const q=T[k],d=tec(k),m=(q.q||[]).filter(x=>!tec(x));const bk=Object.keys(B).find(b=>B[b].tech===k&&!B[b].road),en=G.sab>=q.c,ok=techOk(k);return`<div class="tech"><canvas ${bk?`data-s="${bk}"`:`data-i="${k}"`} width="198" height="186"></canvas><div><h3>${q.n}</h3><p>${q.d}${m.length?` Antes: ${m.map(x=>T[x].n).join(', ')}.`:''}</p>${ok?en?`<button class="btn" data-t="${k}">Aprender por ${q.c} ${icoW}</button>`:`<div class="pb"><i style="width:${Math.min(100,G.sab/q.c*100)}%"></i><span>${nf(G.sab)} de ${q.c} puntos, ${mins((q.c-G.sab)/sabR())}</span></div>`:`<p><b>Cuesta ${q.c} puntos</b></p>`}</div></div>`}).join(''):''}</div>`}).join('');
   }else if(tab==='folk'){
     const kv=(n,v,x)=>`<span>${n}</span><i><b style="width:${clamp(v,0,100)}%"></b></i><b>${x}</b>`;
     h=hd(G.pid?PL().n:ERA[G.era].n)+`<div class="kv">${kv('Habitantes',popN()/capN()*100,`${popN()} de ${capN()}`)}${kv('Ánimo',G.mood,nf(G.mood))}${kv('Salud',G.sal,`${nf(G.sal)}${G.sick?`, ${G.sick} enfermos`:''}`)}${kv('Equilibrio',G.eq,`${nf(G.eq)}, va a ${nf(G.eqt??G.eq)}`)}</div>
@@ -1510,15 +1629,16 @@ function uiSheet(keep){
     if(keep)return;
     h=hd('Menú')+`<h3>Partida</h3><p class="note">Se guarda sola en este navegador. Con un archivo puedes tener varias o seguir en otro dispositivo.</p><div class="acts" style="margin-top:0"><button class="btn" data-a="fsave">Guardar en archivo</button><button class="btn alt" data-a="fload">Cargar archivo</button></div><p id="fmsg" class="note" role="status" style="margin:8px 0 0"></p><div class="acts"><button class="btn alt" data-a="new">Nueva colonia</button></div>
     <div class="sec"><h3>Ajustes</h3></div><div class="acts" style="margin-top:0">${fsOk()?`<button class="btn alt" data-a="fs">${fsOn()?'Salir de pantalla completa':'Pantalla completa'}</button>`:''}<button class="btn alt" data-a="snd">${G.snd?'Quitar sonido':'Poner sonido'}</button><button class="btn alt" data-a="tags">${G.tags===0?'Mostrar cargas':'Ocultar cargas'}</button><button class="btn alt" data-a="peace">${G.peace?'Activar ataques':'Quitar ataques'}</button>${globe.ok?`<button class="btn alt" data-a="globe">${globe.on?'Ver mapa plano':'Ver planeta curvo'}</button>`:''}</div><details class="sec"><summary>Pasar la partida como texto</summary><p class="note" style="margin-top:8px">Por si no puedes guardar archivos: copia este código y pégalo en el otro dispositivo.</p><textarea id="code" aria-label="Código de partida" placeholder="Pega aquí un código"></textarea><div class="acts"><button class="btn alt" data-a="copy">Copiar código</button><button class="btn alt" data-a="load">Cargar código</button></div></details>
-    <div class="sec"><h3>Cómo funciona</h3><div class="log"><div><b>Saber.</b> Son puntos: los dan la nave, las escuelas y los observatorios, y se gastan en tecnologías.</div><div><b>Caminos.</b> Todo viaja en carretas. Un edificio tiene que tocar un camino que llegue a la nave o a un almacén.</div><div><b>Vecinos.</b> Arrastra el edificio antes de ponerlo y verás cuánto rinde. Cuentan los vecinos a 7 casillas o menos, así que puedes dejar aire entre edificios.</div><div><b>Penumbra.</b> La cuarta estación. Los huertos casi paran y los hogares lejos del calor pierden gente.</div><div><b>Equilibrio.</b> La industria y la tala lo bajan. Con poco equilibrio las tormentas llegan antes y rompen más.</div><div><b>Cargas.</b> El globo sobre cada carreta dice qué lleva. Toca una calle para ver cuánto pasa por ella, o un edificio para ver sus rutas en curso.</div><div><b>Energía.</b> Turbinas y placas dependen del sitio y de la estación. El reactor da mucha más, pero gasta mena y necesita agua sin parar: sin ella se calienta, y a máxima potencia puede fundirse. La energía que sobra acelera la industria.</div><div><b>Defensa.</b> La Costra solo sale por las grietas de la costa, y cada grieta depende de un nido. Un minuto antes de cada ataque se sabe qué viene y por dónde. Cada criatura tiene su punto débil, y puedes tocar una para que todas las torres le disparen primero.</div><div><b>Expediciones.</b> Toca la niebla para enviar una. Abre el terreno por donde pasa, a la ida, y estudia las ruinas del destino.</div><div><b>Ocio.</b> Teatro, baños, noria, estadio… Cada hogar cuenta los tipos distintos que tiene cerca. Una ciudad grande pide más que una aldea.</div><div><b>Salud.</b> A partir de 30 habitantes hay brotes. Los enfermos no trabajan y contagian a los vecinos. Las clínicas y los hospitales los curan antes. La salud baja con la contaminación, el frío y la aglomeración.</div><div><b>Inteligencia artificial.</b> El núcleo coordina la colonia y hace falta para los drones, los centinelas y el gestor. Con todo ello puede llegar a bastarse sola: en Pueblo está la lista.</div><div><b>Otros planetas.</b> Aleja el mapa del todo y verás el sistema. Con una colonia autónoma y un cosmódromo se puede fundar en otro mundo. Las colonias autónomas siguen vivas sin vosotros; las demás se quedan en pausa.</div><div><b>Otros continentes.</b> Explora el mar, aprende Navegación y pon dos puertos: uno en casa y otro en la costa nueva. Las barcazas llevan comida, agua, fibra, piedra y tela.</div><div><b>La Costra.</b> A partir de Villa llegan criaturas desde la tierra gris. El aviso rojo dice cuándo y por dónde. Las torres de canto junto a los nidos acaban con los ataques.</div><div><b>Tráfico.</b> Si se juntan más de 2 carretas en una casilla, se frenan. Usa almacenes, rutas alternativas o calzadas. Deja huecos entre edificios para poder prolongar las calles.</div></div></div>`;
+    <div class="sec"><h3>Cómo funciona</h3><div class="log"><div><b>Saber.</b> Son puntos: los dan la nave, las escuelas y los observatorios, y se gastan en tecnologías.</div><div><b>Caminos.</b> Todo viaja en carretas. Un edificio tiene que tocar un camino que llegue a la nave o a un almacén.</div><div><b>Vecinos.</b> Arrastra el edificio antes de ponerlo y verás cuánto rinde. Cuentan los vecinos a 7 casillas o menos, así que puedes dejar aire entre edificios.</div><div><b>Penumbra.</b> La cuarta estación. Los huertos casi paran y los hogares lejos del calor pierden gente.</div><div><b>Equilibrio.</b> La industria y la tala lo bajan. Con poco equilibrio las tormentas llegan antes y rompen más.</div><div><b>Cargas.</b> El globo sobre cada carreta dice qué lleva. Toca una calle para ver cuánto pasa por ella, o un edificio para ver sus rutas en curso.</div><div><b>Energía.</b> Turbinas y placas dependen del sitio y de la estación. El reactor da mucha más, pero gasta mena y necesita agua sin parar: sin ella se calienta, y a máxima potencia puede fundirse. La energía que sobra acelera la industria.</div><div><b>Defensa.</b> La Costra solo sale por las grietas de la costa, y cada grieta depende de un nido. Un minuto antes de cada ataque se sabe qué viene y por dónde. Cada criatura tiene su punto débil, y puedes tocar una para que todas las torres le disparen primero.</div><div><b>Expediciones.</b> Toca la niebla para enviar una. Abre el terreno por donde pasa, a la ida, y estudia las ruinas del destino.</div><div><b>Ocio.</b> Teatro, baños, noria, estadio… Cada hogar cuenta los tipos distintos que tiene cerca. Una ciudad grande pide más que una aldea.</div><div><b>Salud.</b> A partir de 30 habitantes hay brotes. Los enfermos no trabajan y contagian a los vecinos. Las clínicas y los hospitales los curan antes. La salud baja con la contaminación, el frío y la aglomeración.</div><div><b>Inteligencia artificial.</b> El núcleo coordina la colonia y hace falta para los drones, los centinelas y el gestor. Con todo ello puede llegar a bastarse sola: en Pueblo está la lista.</div><div><b>Otros planetas.</b> Aleja el mapa del todo y verás el sistema. Con una colonia autónoma y un cosmódromo se puede fundar en otro mundo. Las colonias autónomas siguen vivas sin vosotros; las demás se quedan en pausa.</div><div><b>La galaxia.</b> Desde la vista del sistema, aleja otra vez. El radiotelescopio pone estrellas en el mapa y las sondas las visitan. Hay yacimientos, otras civilizaciones, planetas donde fundar y cinco ecos que llevan al centro.</div><div><b>Otros continentes.</b> Explora el mar, aprende Navegación y pon dos puertos: uno en casa y otro en la costa nueva. Las barcazas llevan comida, agua, fibra, piedra y tela.</div><div><b>La Costra.</b> A partir de Villa llegan criaturas desde la tierra gris. El aviso rojo dice cuándo y por dónde. Las torres de canto junto a los nidos acaban con los ataques.</div><div><b>Tráfico.</b> Si se juntan más de 2 carretas en una casilla, se frenan. Usa almacenes, rutas alternativas o calzadas. Deja huecos entre edificios para poder prolongar las calles.</div></div></div>`;
   }else if(tab==='sel')h=selHtml();else if(tab==='good')h=goodHtml();
   s.innerHTML=h;s.scrollTop=keep?y:0;{const t=s.querySelector('.tabs'),o=t&&t.querySelector('.on');if(o)t.scrollLeft=o.offsetLeft-t.offsetLeft-(t.clientWidth-o.offsetWidth)/2}
   s.querySelectorAll('canvas[data-s]').forEach(c=>thumb(c,c.dataset.s));
-  s.querySelectorAll('canvas[data-i]').forEach(c=>thumbI(c,{agro:'mata0',carto:'bote',calz:'',domo:'hogar2',auto:'car_met_0',gen:'hospital',centi:'bobina',gestor:'nucleo',satel:'cohete',colon:'cohete',comer:'cohete',...Object.fromEntries(Object.keys(ENM).map(k=>['foe_'+k,ENM[k].s]))}[c.dataset.i]));
+  s.querySelectorAll('canvas[data-i]').forEach(c=>thumbI(c,{agro:'mata0',carto:'bote',calz:'',domo:'hogar2',auto:'car_met_0',gen:'hospital',centi:'bobina',gestor:'nucleo',satel:'cohete',colon:'cohete',comer:'cohete',teles:'radio',sonda:'sonda',astro:'sonda',xeno:'sonda',plieg:'radio',arca:'cohete',vacio:'radio',...Object.fromEntries(Object.keys(ENM).map(k=>['foe_'+k,ENM[k].s]))}[c.dataset.i]));
   uiGoal();
 }
 /* qué viene, por dónde y qué criaturas se conocen */
 function warHtml(){
+  if(!G.peace&&noAt())return'<p class="note">La Costra ya no está sola. No habrá más ataques.</p>';
   if(G.peace)return'<p class="note">Los ataques están desactivados. Se activan en Menú.</p>';if(!alive().length)return'<p class="note">La Costra ya no ataca: todos los nidos han florecido.</p>';if(!(G.wT>=0)||!G.gr)return'<p class="note">Nadie os amenaza todavía.</p>';
   const w=G.wd&&WAV[G.wk],n=G.en.length+(G.sq?G.sq.length:0);
   return`<div class="war"><h3>${n?'Os están atacando':w?`${w.n} en ${Math.ceil(G.wT)} s`:`Próximo ataque en unos ${Math.max(2,Math.round(G.wT/60))} min`}</h3><p>${n?'Toca una criatura para que todas las torres le disparen primero.':w?w.x:'Un minuto antes sabréis qué viene y por qué grieta.'}</p><div class="acts">${openG().map(g=>`<button class="btn alt ${G.wg&&(w||n)&&G.wg.includes(g.i)?'red':''}" data-go="${g.i}">${H[g.i].co===H[G.home].co?`Grieta del ${dirOf(g)}`:LANDS[H[g.i].co]}</button>`).join('')}</div></div>`}
@@ -1542,13 +1662,16 @@ function selHtml(){
   if(b.t==='reactor'){const t=nf(b.ht||0);L.push(`<div>${ico('ene')} Energía<b>${nf(d.en*(b.pw||0))}</b></div>`,`<div>${ico('agu')} Agua por min<b>${nf(RW(b))}</b></div>`);const c=t<45?'#1d7d4f':t<75?'#e8930c':'#d63a30';hx=`<div class="heat sec"><span>Temperatura <b style="color:${c}">${t<45?'estable':t<75?'alta':'peligrosa'}</b></span><i><b style="width:${Math.max(3,t)}%;background:${c}"></b></i></div><p class="sec" style="font-size:14px;color:var(--soft)">${b.mx?'A máxima potencia: 60 de energía y casi el doble de agua. No se para solo: si se queda seco, se funde.':'En modo seguro: si se calienta demasiado, se para solo hasta que vuelva a tener agua.'}</p>`}
   if(d.store){for(const g in b.out)if(b.out[g]>=1)L.push(`<div>${ico(g)} ${GD[g][0]}<b>${nf(b.out[g])} / ${quota(b,g)}</b></div>`)}
   if(d.ship&&!b.bt)hx=shipHtml(b);
+  if(d.ra&&!b.bt){const n=SIS.filter((q,i)=>i&&gst(i)).length,fu=!SIS.some((q,i)=>i&&!gst(i)&&nearO(i)[0]<=rngR());hx=`<div class="sec"><h3>Estrellas en el mapa: ${n} de ${SCO}</h3>${fu?`<p>${n<SCO?'Ha escuchado todo lo que tiene al alcance. '+(GA.an?'Con Cartografía del vacío oirá toda la galaxia.':'Con el anillo de pliegue oirá más lejos.'):'La galaxia entera está en el mapa.'}</p>`:`<div class="pb"><i style="width:${nf(GA.ct/.45)}%"></i><span>Escuchando</span></div>`}<div class="acts"><button class="btn" data-a="gal">Ver la galaxia</button></div></div>`}
   let up='';if(b.t==='hogar'&&b.lv<2&&!b.bt){const k=b.lv?'domo':'tejido',c=upCost(b.lv);up=tec(k)?`<div class="sec"><h3>Ampliar a ${d.home[b.lv+1]} personas</h3><p style="font-size:14px;color:var(--soft)">Pedirá tela además de comida y agua.</p>${cs(c)}</div>`:''}
   const nl=b.t!=='nave'&&(d.in||d.out||d.need||d.big||d.store)&&!linked(b),lp=nl&&linkPath(b);
   return hd(d.n+(b.t==='hogar'&&b.lv?` ${b.lv+1}`:''))+`<p class="${s[0]==='!'||nl?'warn':''}">${nl&&b.bt?'En obras. Le falta un camino hasta la nave o un almacén.':s[1]}</p><div class="flow sec">${L.join('')}</div>${hx}${bo&&bo.w.length?`<p class="sec" style="font-size:14px;color:var(--soft)">${bo.w.join('. ')}.</p>`:''}${up}<div class="acts">${nl?`<button class="btn" data-a="link" ${lp&&tot('pie')>=pieR(lp.length)?'':'disabled'}>${lp?`Trazar camino (${pieR(lp.length)} piedra)`:'No hay paso por tierra'}</button>`:''}${b.brk?'<button class="btn" data-a="fix">Reparar (4 piedra, 3 fibra)</button>':''}${up?`<button class="btn" data-a="up" ${can$(upCost(b.lv))?'':'disabled'}>Ampliar</button>`:''}${needW(b)&&!b.bt?`<button class="btn alt" data-a="hi">${b.hi?'Quitar prioridad':'Dar prioridad'}</button><button class="btn alt" data-a="off">${b.off?'Reanudar':'Parar'}</button>`:''}${b.t==='reactor'&&!b.bt&&!b.brk?`<button class="btn alt" data-a="max">${b.mx?'Volver a modo seguro':'A máxima potencia'}</button>`:''}${b.t!=='nave'?'<button class="btn alt" data-a="del">Demoler</button>':''}</div>`;
 }
 /* encargos del cosmódromo */
-function shipHtml(b){if(b.job){const j=JOBS[b.job.k],r=ready(b);return`<div class="sec"><h3>${j.n}${b.job.k==='sat'?'':` a ${PLN[b.job.to].n}`}</h3><div class="pb"><i style="width:${nf((b.pr||0)*100)}%"></i><span>${nf((b.pr||0)*100)} % de las piezas</span></div>${r&&b.pr>=1?`<p class="warn" style="margin-top:6px">${r}</p>`:''}<div class="acts"><button class="btn" data-a="launch" ${r?'disabled':''}>Lanzar</button><button class="btn alt" data-a="nojob">Cancelar encargo</button></div></div>`}
-  return`<div class="sec"><h3>Encargar</h3>${Object.keys(JOBS).map(k=>{const j=JOBS[k],ok=jobOK(k),c={};for(const g in j.need)c[g]=Math.ceil(j.need[g]*(civ('ciel')?.75:1));return`<div class="job"><h3>${j.n}</h3><p>${j.d}</p>${cs(c)}<button class="btn ${ok?'':'alt'}" ${ok?k==='sat'?'data-job="sat"':'data-a="sys"':'disabled'}>${ok?k==='sat'?'Preparar satélite':'Elegir planeta':k==='sat'&&G.sat>3?'Ya hay cuatro':`Aprende ${T[j.tech].n}`}</button></div>`}).join('')}</div>`}
+function shipHtml(b){if(b.job){const j=JOBS[b.job.k],r=ready(b);return`<div class="sec"><h3>${j.n}${tgt(b.job)?` a ${tgt(b.job)}`:''}</h3><div class="pb"><i style="width:${nf((b.pr||0)*100)}%"></i><span>${nf((b.pr||0)*100)} % de las piezas</span></div>${r&&b.pr>=1?`<p class="warn" style="margin-top:6px">${r}</p>`:''}<div class="acts"><button class="btn" data-a="launch" ${r?'disabled':''}>Lanzar</button><button class="btn alt" data-a="nojob">Cancelar encargo</button></div></div>`}
+  const l=Object.keys(JOBS).filter(k=>!(k==='ani'&&GA.an)),no=l.filter(k=>!tec(JOBS[k].tech));
+  return`<div class="sec"><h3>Encargar</h3>${l.filter(k=>tec(JOBS[k].tech)).map(k=>{const j=JOBS[k],ok=jobOK(k),di=k==='sat'||k==='ani',st_=k==='son'||k==='min'||k==='arc';return`<div class="job"><h3>${j.n}</h3><p>${j.d}</p>${cs(needK(k))}<button class="btn ${ok?'':'alt'}" ${!ok?'disabled':di?`data-job="${k}"`:`data-a="${st_?'gal':'sys'}"`}>${!ok?'Ya hay cuatro':di?`Preparar ${j.n.toLowerCase()}`:st_?'Elegir estrella':'Elegir planeta'}</button></div>`}).join('')}${no.length?`<p class="note" style="margin:10px 0 0">Con más saber: ${no.map(k=>`${j_(k)} (${T[JOBS[k].tech].n})`).join(', ')}.</p>`:''}</div>`}
+const j_=k=>JOBS[k].n.toLowerCase();
 const freeC=()=>G.bs.find(b=>b.t==='cosmo'&&!b.bt&&!b.brk&&!b.job);
 function setJob(k,to){const s=byId[H[sel]?.b],b=s&&s.t==='cosmo'&&!s.job&&!s.bt?s:freeC();if(!b||!jobOK(k))return false;b.job={k,to};b.pr=0;toast(`Encargo: ${JOBS[k].n.toLowerCase()}. Las carretas llevarán las piezas`);snd(500,.2);return true}
 const expCost=()=>civ('viaj')?{}:tec('carto')?{com:6,agu:4}:{com:12,agu:8};
@@ -1575,7 +1698,7 @@ $('sheet').onclick=e=>{
     case'close':tab='';sel=-1;break;
     case'exp':{const c=expCost();if(pay(c)){G.ex.push({i:sel,f:0,d:10+dist(H[sel],H[G.home])*.22});toast('Expedición en camino');tab='';sel=-1}break}
     case'link':{if(layPath(linkPath(s)))snd(300,.1);break}
-    case'party':party();break;case'sys':openSys();return;case'launch':launch(s);if(!s.job){tab='';sel=-1;const c=ctr(s);cam.x=c.x;cam.y=c.y-(W<Hh?60:20)/cam.z;lim()}break;
+    case'party':party();break;case'sys':openSys();return;case'gal':openGal();return;case'launch':launch(s);if(!s.job){tab='';sel=-1;const c=ctr(s);cam.x=c.x;cam.y=c.y-(W<Hh?60:20)/cam.z;lim()}break;
     case'nojob':{for(const g in s.in)if(s.in[g]>=1){give(g,Math.floor(s.in[g]));s.in[g]=0}s.job=null;s.pr=0;break}
     case'fix':if(pay({pie:4,fib:3})){fixB(s);snd(450,.1)}else toast('Faltan piedra o fibra',1);break;
     case'fixall':for(const o of G.bs)if(o.brk&&pay({pie:4,fib:3}))fixB(o);if(G.bs.some(o=>o.brk))toast('No alcanza para reparar todo',1);break;
@@ -1637,22 +1760,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});ad
 /* ---------- Sistema planetario ----------
    Vista aparte que se abre al seguir alejando el zoom. SYv.dir: 1 al alejarse, -1 al volver. SYv.t: 0 (planeta) a 1 (sistema).
    La simulación sigue corriendo; el mapa no se dibuja mientras tanto. */
-const ORD=[4,1,0,3,2,5],SR_=[25,24,19,22,17,21];/* orden desde la estrella y radio de cada planeta, por número de planeta */
+/* SYv.sy: sistema a la vista. SYv.g: 0 (sistema) a 1 (galaxia) */
 let SYv=null,syB=null;const sysC=$('sys'),sysX=sysC.getContext('2d'),TX={},BL=[];
 /* textura de cada planeta: mapa de 512x256 con su paleta, casquetes, luces y nubes */
-function tex(p){if(TX[p])return TX[p];const w=512,h=256,o={c:new Uint8Array(w*h*3),k:new Uint8Array(w*h),n:new Uint8Array(w*h)},P=PLN[p],q=P.ball.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),s=p*61,st=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+function tex(p){if(TX[p])return TX[p];const bi=bOf(p);const w=512,h=256,o={c:new Uint8Array(w*h*3),k:new Uint8Array(w*h),n:new Uint8Array(w*h)},P=PLN[p],q=P.ball.map(c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16))),s=p*61,st=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,X=x+s,Y=y+s*3,e=nb(X,Y)*.72+ns(X*2,Y*2)*.28,m=ns(X+190,Y+77),f=ns(X*3+40,Y*3+9),la=Math.abs(y/h-.5)*2+(f-.5)*.14,v=e-P.sea;let c;const mix=(a,b,t)=>a.map((z,j)=>z+(b[j]-z)*t);
     if(v<0)c=mix(q[0],q[1],st(-v,.01,.16));else{c=mix(q[2],q[3],st(m,.42,.6));c=mix(c,q[4],st(v,.10,.2));c=mix(c,q[5],st(v,.2,.3));if(v<.018)c=mix(c,[255,250,230],.35)}
     if(la>P.cap)c=mix(c,[240,248,252],st(la,P.cap,P.cap+.07));const l=1+(ns(X*2-4,Y*2+4)-ns(X*2+4,Y*2-4))*(v<0?.12:.9)+(f-.5)*.12;for(let j=0;j<3;j++)o.c[i*3+j]=clamp(c[j]*l,0,255);
     /* k: 1 agua, 2 brasa o luz propia, 4 ciudad */
     let k=v<0?1:0;if(P.lava&&v>0&&Math.abs(ns(X*2+70,Y*2+30)-.5)<.022)k|=2;if(P.dark&&v>0&&f>.70)k|=2;if(v>.012&&v<.17&&ns(X*7+3,Y*7+5)>.63&&m>.4&&la<.8)k|=4;o.k[i]=k;
-    const n=nb((x*.5+s)*2,(y*.9+s)*2)*.65+ns(x*2+300,y*3+90)*.35;o.n[i]=st(n,p===1||p===4?.66:.56,.8)*(p===5?150:225)}
+    const n=nb((x*.5+s)*2,(y*.9+s)*2)*.65+ns(x*2+300,y*3+90)*.35;o.n[i]=st(n,bi===1||bi===4?.66:.56,.8)*(bi===5?150:225)}
   return TX[p]=o}
 /* esfera: para cada píxel, su normal y su longitud y latitud con el eje algo inclinado */
 const SR0=92;function ballGeo(){if(syB)return syB;const n=SR0*2,l=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const X=(x+.5-SR0)/SR0,Y=(y+.5-SR0)/SR0,r=Math.hypot(X,Y);if(r>1.012)continue;const z=Math.sqrt(Math.max(0,1-r*r)),a=.32,u=X*Math.cos(a)+Y*Math.sin(a),v=-X*Math.sin(a)+Y*Math.cos(a);l.push([y*n+x,X,Y,z,Math.atan2(u,z)/6.2832*512,clamp(Math.acos(clamp(-v,-1,1))/3.1416*256,0,255)|0,clamp((1-r)*SR0+.5,0,1)])}
   const o={n:l.length,i:new Int32Array(l.length),f:new Float32Array(l.length*5),v:new Uint8Array(l.length)};l.forEach((q,k)=>{o.i[k]=q[0]*4;o.f.set([q[1],q[2],q[3],q[4],q[6]*255],k*5);o.v[k]=q[5]});return syB=o}
 function ball(p,lx,ly,t){let b=BL[p];if(!b){const c=mk(SR0*2,SR0*2),x=c.getContext('2d');b=BL[p]={c,x,im:x.createImageData(SR0*2,SR0*2)}}
-  const g=ballGeo(),X=tex(p),D=b.im.data,A=PLN[p].at,ro=(t*(3.2+p*.35)+p*90)|0,rc_=(t*4.6)|0,L=Math.hypot(lx,ly,.62),l0=lx/L,l1=ly/L,l2=.62/L,town=p===G.pid?popN():SY[p]&&SY[p].s?SY[p].pop||20:0,C=X.c,Q=X.k,Nn=X.n,F=g.f;
+  const g=ballGeo(),X=tex(p),D=b.im.data,A=PLN[p].at,ro=(t*(3.2+p%10*.35)+p*90)|0,rc_=(t*4.6)|0,L=Math.hypot(lx,ly,.62),l0=lx/L,l1=ly/L,l2=.62/L,town=p===G.pid?popN():SY[p]&&SY[p].s?SY[p].pop||20:0,C=X.c,Q=X.k,Nn=X.n,F=g.f;
   for(let k=0,j=0;k<g.n;k++,j+=5){const z=F[j+2],lo=F[j+3],row=g.v[k]*512,o=row+((lo+ro+1024)&511),c3=o*3,d=F[j]*l0+F[j+1]*l1+z*l2;let dy=(d+.10)*1.75;dy=dy<0?0:dy>1?1:dy*dy*(3-2*dy);const cl=Nn[row+((lo+rc_+1024)&511)]/255,li=.045+dy*1.0,kk=Q[o];
     let r=C[c3]*li,v=C[c3+1]*li,w=C[c3+2]*li;if(kk&1){const h=d*2*z-l2;if(h>.86){const s=(h-.86)*620*dy;r+=s;v+=s;w+=s}}if(kk&2){const e=PLN[p].lava?[255,96,30]:[120,230,235],m=PLN[p].lava?.75:.85*(1-dy*.6);r+=e[0]*m;v+=e[1]*m;w+=e[2]*m}
     r+=(250*li-r)*cl*.82;v+=(250*li-v)*cl*.82;w+=(252*li-w)*cl*.82;if(town&&kk&4&&dy<.5){const m=(1-dy*2)*Math.min(1,.45+town/160);r+=255*m;v+=196*m;w+=96*m}
@@ -1663,70 +1786,159 @@ let syBg=null;function sysBg(w,h){const s=Math.min(1,900/Math.max(w,h)),a=Math.c
   for(let y=0;y<b;y++)for(let X=0;X<a;X++){const u=X*.55,v=y*.55,n=nb(u,v)*.7+nb(u*2.3+50,v*2.3+20)*.3,m=nb(u*.6+200,v*.6+90),k=clamp((n-.5)*2.6,0,1),q=clamp((m-.5)*3,0,1),i=(y*a+X)*4;D[i]=6+k*(18+q*44);D[i+1]=22+k*(44-q*22);D[i+2]=36+k*(48+q*28);D[i+3]=255}x.putImageData(im,0,0);
   let r=99;const R_=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<a*b/900;i++){const z=R_();x.globalAlpha=.25+R_()*.75;el(x,z>.9?'#ffe1b0':z>.8?'#b9dcff':'#fff',R_()*a,R_()*b,z>.96?1.3:.35+z*.5)}x.globalAlpha=1;return c}
 /* dónde va todo: en vertical la estrella queda arriba y los planetas bajan en zigzag; en horizontal, de izquierda a derecha */
-function sysLay(t){const w=innerWidth,h=innerHeight,pn=$('sysp'),P=pn.getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches,l=[];
-  if(port){const B_=h-P.height-14,T0=84,S=clamp((B_-T0)/520,.55,1.5)*Math.min(1.25,w/390);ORD.forEach((p,k)=>{l[p]=[w*(k%2?.70:.30)+Math.sin(t*.07+k*1.9)*w*.02,T0+(B_-T0)*(k+.42)/6,SR_[p]*S,k%2?-1:1]});return{l,s:[w*.5,-26,Math.min(96,w*.2)],port}}
-  const x0=P.right,S=clamp((w-x0)/760,.7,1.7)*clamp(h/420,.8,1.35);ORD.forEach((p,k)=>{l[p]=[x0+112*Math.min(1,S)+(w-x0-150*Math.min(1,S))*(k+.35)/6,h*(k%2?.68:.30)+Math.sin(t*.07+k*1.9)*h*.015,SR_[p]*S*1.12,0]});return{l,s:[x0-42,h*.5,Math.min(100,h*.24)],port}}
+function sysLay(t){const w=innerWidth,h=innerHeight,pn=$('sysp'),P=pn.getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches,l=[],O=SIS[SYv?SYv.sy:0].pl,m=Math.max(4,O.length),o0=(m-O.length)/2;
+  if(port){const B_=h-P.height-14,T0=84,S=clamp((B_-T0)/520,.55,1.5)*Math.min(1.25,w/390);O.forEach((p,k)=>{l[p]=[w*(k%2?.70:.30)+Math.sin(t*.07+k*1.9)*w*.02,T0+(B_-T0)*(k+o0+.42)/m,PLN[p].r*S,k%2?-1:1]});return{l,s:[w*.5,-26,Math.min(96,w*.2)],port}}
+  const x0=P.right,S=clamp((w-x0)/760,.7,1.7)*clamp(h/420,.8,1.35);O.forEach((p,k)=>{l[p]=[x0+112*Math.min(1,S)+(w-x0-150*Math.min(1,S))*(k+o0+.35)/m,h*(k%2?.68:.30)+Math.sin(t*.07+k*1.9)*h*.015,PLN[p].r*S*1.12,0]});return{l,s:[x0-42,h*.5,Math.min(100,h*.24)],port}}
 const ease=t=>t*t*(3-2*t);
 function openSys(p,fl){if(!run||SYv||still_())return;pl=null;ghost=-1;tab='';sel=-1;uiSheet();uiPlace();let cap=null;
   if(round_()){draw(last,0);const r=globe.R*dpr,n=Math.ceil(r*2);cap=mk(n,n);const x=cap.getContext('2d');x.beginPath();x.arc(r,r,r,0,7);x.clip();x.drawImage(globe.c,W/2*dpr-r,Hh/2*dpr-r,n,n,0,0,n,n)}
-  SYv={dir:1,t:0,sel:p??G.pid,f:G.pid,cap,fl:fl||null,h:''};document.body.classList.add('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=false;sysUi(1);snd(240,.35);try{if(!localStorage.getItem('velhara-sis')){localStorage.setItem('velhara-sis','1')}}catch(e){}}
+  const hs=sidOf(p??G.pid);SYv={dir:1,t:0,sy:hs,g:0,gd:0,gs:hs,cx:0,cy:0,z:3,sel:p??G.pid,f:hs===sidOf(G.pid)?G.pid:-1,cap,fl:fl||null,h:''};document.body.classList.add('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=false;sysUi(1);snd(240,.35);}
 const still_=()=>!!cur;
 /* go: planeta al que se viaja; inc: imprevisto que espera allí */
-function closeSys(go,inc){if(!SYv||SYv.dir<0)return;SYv.dir=-1;SYv.fl=null;if(go!==undefined&&go!==G.pid&&SY[go]){SYv.go=go;SYv.inc=inc;SYv.f=go;SYv.cap=null}else{SYv.f=G.pid;cam.z=zm()*1.02;lim()}}
-function sysEnd(){SYv=null;document.body.classList.remove('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=true;uiAll()}
+function closeSys(go,inc){if(!SYv||SYv.dir<0)return;const to=sidOf(go!==undefined&&SY[go]?go:G.pid);if(SYv.g>0){toSis(to);SYv.then=()=>closeSys(go,inc);return}SYv.sy=to;SYv.dir=-1;SYv.fl=null;if(go!==undefined&&go!==G.pid&&SY[go]){SYv.go=go;SYv.inc=inc;SYv.f=go;SYv.cap=null}else{SYv.f=G.pid;cam.z=zm()*1.02;lim()}}
+function sysEnd(){const f=SYv.end;SYv=null;document.body.classList.remove('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=true;uiAll();if(f)f()}
 function sysFrame(ts,dt){
   const v=SYv,w=innerWidth,h=innerHeight,q=Math.min(2,devicePixelRatio||1),x=sysX,t=still?20:ts/1000;if(sysC.width!==Math.round(w*q)||sysC.height!==Math.round(h*q)){sysC.width=Math.round(w*q);sysC.height=Math.round(h*q)}
   v.t=clamp(v.t+v.dir*dt/(still?.01:1),0,1);if(v.dir<0&&v.go!==undefined&&v.t<.42){const g=v.go;delete v.go;goTo(g,v.inc);cam.z=zm();zt=Math.min(W,Hh)<700?1.35:1.65;v.t=.42;last=0}if(v.dir<0&&v.t<=0){sysEnd();return}
-  const e=ease(v.t),La=sysLay(t),S=La.s,al=v.dir>0?clamp(v.t*4,0,1):clamp(v.t/.4,0,1),out=clamp((v.t-.45)/.5,0,1);
-  x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);x.globalAlpha=al;x.drawImage(sysBg(w,h),0,0,w,h);
-  x.globalAlpha=al*out;/* órbitas */x.lineWidth=1;for(const p of ORD){const o=La.l[p];x.strokeStyle='rgba(190,230,235,.17)';x.beginPath();x.arc(S[0],S[1],Math.hypot(o[0]-S[0],o[1]-S[1]),0,7);x.stroke()}
-  /* estrella */{const pu=1+(still?0:Math.sin(t*.9)*.02),R=S[2]*pu;x.globalCompositeOperation='lighter';for(const[m,a]of[[4.2,.20],[2.1,.34]]){const g=x.createRadialGradient(S[0],S[1],R*.5,S[0],S[1],R*m);g.addColorStop(0,`rgba(255,196,96,${a})`);g.addColorStop(1,'rgba(255,150,60,0)');x.fillStyle=g;x.fillRect(S[0]-R*m,S[1]-R*m,R*m*2,R*m*2)}x.globalCompositeOperation='source-over';const g=x.createRadialGradient(S[0],S[1],R*.1,S[0],S[1],R);g.addColorStop(0,'#fffbe8');g.addColorStop(.7,'#ffdf8a');g.addColorStop(1,'#ffb84a');el(x,g,S[0],S[1],R)}
-  /* rutas entre vuestras colonias */{const own=[G.pid,...Object.keys(SY).filter(k=>SY[k].s).map(Number)];x.setLineDash([2,6]);x.lineCap='round';for(let a=1;a<own.length;a++){const A=La.l[own[0]],B_=La.l[own[a]];x.strokeStyle=tec('comer')&&SY[own[a]].au?'rgba(255,200,58,.75)':'rgba(255,255,255,.28)';x.lineWidth=1.6;x.beginPath();x.moveTo(A[0],A[1]);const mx=(A[0]+B_[0])/2+(B_[1]-A[1])*.16,my=(A[1]+B_[1])/2-(B_[0]-A[0])*.16;x.quadraticCurveTo(mx,my,B_[0],B_[1]);x.stroke();if(tec('comer')&&SY[own[a]].au){const k=(t*.11+a*.37)%1,u=1-k;el(x,'#ffe9b0',u*u*B_[0]+2*u*k*mx+k*k*A[0],u*u*B_[1]+2*u*k*my+k*k*A[1],2.6)}}x.setLineDash([])}
+  if(v.t>=1&&v.wg!==undefined&&!v.g&&!v.fl){const g=v.wg;delete v.wg;toGal(g)}
+  if(v.gd){v.g=clamp(v.g+v.gd*dt/(still?.01:1.15),0,1);if(v.g<=0||v.g>=1){v.gd=0;sysUi(1);if(!v.g&&v.then){const f=v.then;delete v.then;f()}}}
+  const ge=ease(v.g),La=sysLay(t),e=ease(v.t),S=La.s,al=(v.dir>0?clamp(v.t*4,0,1):clamp(v.t/.4,0,1))*clamp(1-ge*1.7,0,1),OR=SIS[v.sy].pl,out=clamp((v.t-.45)/.5,0,1);
+  x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);if(v.g>0){x.globalAlpha=1;galDraw(x,w,h,t,dt)}else if(v.t>=1)galWarm();
+  if(v.g<1){x.globalAlpha=al;x.drawImage(sysBg(w,h),0,0,w,h);x.save();if(v.g>0){const T_=galPos(v.sy),k=1-.96*ge;x.translate(S[0]+(T_[0]-S[0])*ge,S[1]+(T_[1]-S[1])*ge);x.scale(k,k);x.translate(-S[0],-S[1])}
+  x.globalAlpha=al*out;/* órbitas */x.lineWidth=1;for(const p of OR){const o=La.l[p];x.strokeStyle='rgba(190,230,235,.17)';x.beginPath();x.arc(S[0],S[1],Math.hypot(o[0]-S[0],o[1]-S[1]),0,7);x.stroke()}
+  starBig(x,S,SIS[v.sy].st,t);if(v.sy===0&&GA.an)ringF(x,S[0]+S[2]*(La.port?1.5:1.25),S[1]+S[2]*(La.port?.95:-1.35),La.port?17:20,t);
+  /* rutas entre vuestras colonias */{const own=[G.pid,...Object.keys(SY).filter(k=>SY[k].s).map(Number)].filter(p=>La.l[p]);x.setLineDash([2,6]);x.lineCap='round';for(let a=1;a<own.length;a++){const A=La.l[own[0]],B_=La.l[own[a]];x.strokeStyle=tec('comer')&&SY[own[a]]&&SY[own[a]].au?'rgba(255,200,58,.75)':'rgba(255,255,255,.28)';x.lineWidth=1.6;x.beginPath();x.moveTo(A[0],A[1]);const mx=(A[0]+B_[0])/2+(B_[1]-A[1])*.16,my=(A[1]+B_[1])/2-(B_[0]-A[0])*.16;x.quadraticCurveTo(mx,my,B_[0],B_[1]);x.stroke();if(tec('comer')&&SY[own[a]]&&SY[own[a]].au){const k=(t*.11+a*.37)%1,u=1-k;el(x,'#ffe9b0',u*u*B_[0]+2*u*k*mx+k*k*A[0],u*u*B_[1]+2*u*k*my+k*k*A[1],2.6)}}x.setLineDash([])}
   /* dos esferas por fotograma: basta para que giren suaves */
   v.n=(v.n||0)+1;const gR=round_()?globe.R:Math.max(W,Hh)*.6,gx=W/2+LX,gy=Hh/2;
-  ORD.forEach((p,k)=>{const o=La.l[p],foc=p===v.f;let X=o[0],Y=o[1],r=o[2],a=al*out;if(foc){X=gx+(o[0]-gx)*e;Y=gy+(o[1]-gy)*e;r=gR+(o[2]-gR)*e;a=al}
+  OR.forEach((p,k)=>{const o=La.l[p],foc=p===v.f;let X=o[0],Y=o[1],r=o[2],a=al*out;if(foc){X=gx+(o[0]-gx)*e;Y=gy+(o[1]-gy)*e;r=gR+(o[2]-gR)*e;a=al}
     if(!BL[p]||(v.n+k)%3===0||foc&&v.t<1){if(BL[p]||foc||v.n>2+k)ball(p,(S[0]-X)/300,(S[1]-Y)/300,t)}if(!BL[p])return;
     x.globalAlpha=a;const A=PLN[p].at,g=x.createRadialGradient(X,Y,r*.94,X,Y,r*1.28);g.addColorStop(0,`rgba(${A.map(c=>c*255|0)},.42)`);g.addColorStop(1,`rgba(${A.map(c=>c*255|0)},0)`);x.fillStyle=g;x.fillRect(X-r*1.3,Y-r*1.3,r*2.6,r*2.6);
-    if(p===5)ringP(x,X,Y,r,-1);x.drawImage(BL[p].c,X-r,Y-r,r*2,r*2);if(p===5)ringP(x,X,Y,r,1);
+    if(PLN[p].rg)ringP(x,X,Y,r,-1,p);x.drawImage(BL[p].c,X-r,Y-r,r*2,r*2);if(PLN[p].rg)ringP(x,X,Y,r,1,p);
     if(foc&&v.cap&&v.t<.8){x.globalAlpha=a*clamp(1-v.t/.75,0,1);x.drawImage(v.cap,X-r,Y-r,r*2,r*2)}
     if(p===G.pid&&G.sat)for(let i=0;i<G.sat;i++){const z=t*.7+i*6.283/G.sat,zx=Math.cos(z)*r*1.45,zy=Math.sin(z)*r*.5;if(Math.sin(z)<0&&Math.hypot(zx,zy)<r)continue;x.globalAlpha=al*out;el(x,'#fff',X+zx,Y+zy,1.8)}
     if(p===v.sel&&out>0){x.globalAlpha=al*out;x.strokeStyle='#ffc83a';x.lineWidth=2;x.beginPath();x.arc(X,Y,r+7+(still?0:Math.sin(t*3)*1.2),0,7);x.stroke()}
     if(SY[p]&&(SY[p].al||SY[p].nw)&&out>0){const u=still?.5:(t*1.1)%1;x.globalAlpha=al*out*(1-u);x.strokeStyle=SY[p].nw?'#ffc83a':'#ff6a55';x.lineWidth=3;x.beginPath();x.arc(X,Y,r+6+u*18,0,7);x.stroke()}
-    const b=$('sysl').children[p];if(b){const m=La.port;b.style.opacity=out;b.style.transform=m?o[3]>0?`translate(${X+r+12}px,${Y-22}px)`:`translate(${X-r-12}px,${Y-22}px) translateX(-100%)`:`translate(${X}px,${Y+r+8}px) translateX(-50%)`;b.dataset.s=m?o[3]>0?'l':'r':'c'}});
+    const b=v.g<.5&&$('sysl').children[k];if(b){const m=La.port;b.style.opacity=out*(1-ge*2);b.style.transform=m?o[3]>0?`translate(${X+r+12}px,${Y-22}px)`:`translate(${X-r-12}px,${Y-22}px) translateX(-100%)`:`translate(${X}px,${Y+r+8}px) translateX(-50%)`;b.dataset.s=m?o[3]>0?'l':'r':'c'}});
   /* nave en camino */
-  if(v.fl&&v.t>=1){const f=v.fl;f.t+=dt/(still?.2:5.5);const A=La.l[f.from],B_=La.l[f.to],k=ease(Math.min(1,f.t)),u=1-k,mx=(A[0]+B_[0])/2+(B_[1]-A[1])*.3,my=(A[1]+B_[1])/2-(B_[0]-A[0])*.3,X=u*u*A[0]+2*u*k*mx+k*k*B_[0],Y=u*u*A[1]+2*u*k*my+k*k*B_[1],dx=2*u*(mx-A[0])+2*k*(B_[0]-mx),dy=2*u*(my-A[1])+2*k*(B_[1]-my);
+  if(v.fl&&v.t>=1&&La.l[v.fl.from]&&La.l[v.fl.to]){const f=v.fl;f.t+=dt/(still?.2:5.5);const A=La.l[f.from],B_=La.l[f.to],k=ease(Math.min(1,f.t)),u=1-k,mx=(A[0]+B_[0])/2+(B_[1]-A[1])*.3,my=(A[1]+B_[1])/2-(B_[0]-A[0])*.3,X=u*u*A[0]+2*u*k*mx+k*k*B_[0],Y=u*u*A[1]+2*u*k*my+k*k*B_[1],dx=2*u*(mx-A[0])+2*k*(B_[0]-mx),dy=2*u*(my-A[1])+2*k*(B_[1]-my);
     x.globalAlpha=1;x.strokeStyle='rgba(255,200,58,.8)';x.lineWidth=2;x.setLineDash([3,6]);x.beginPath();x.moveTo(X,Y);const m2x=u*mx+k*B_[0],m2y=u*my+k*B_[1];x.quadraticCurveTo(m2x,m2y,B_[0],B_[1]);x.stroke();x.setLineDash([]);
     x.save();x.translate(X,Y);x.rotate(Math.atan2(dy,dx)+Math.PI/2);const s=Math.max(.34,Math.sin(Math.min(1,f.t)*3.14)*.62);if(!still)for(let i=0;i<3;i++)el(x,['rgba(255,120,40,.5)','rgba(255,190,80,.8)','#fff8e0'][i],0,(16-i*4)*s,(6-i*1.7)*s,(18-i*5)*s*(1+Math.sin(t*38+i)*.12));put('cohete',0,8*s,s,x);x.restore();
     if(f.t>=1){v.fl=null;v.sel=f.to;sysUi(1);snd(620,.5);if(f.k==='sup')toast(`Suministros entregados en ${PLN[f.to].n}`)}}
+  x.restore()}
   x.globalAlpha=1;v.u=(v.u||0)+dt;if(v.u>.5){v.u=0;sysUi()}}
 /* anillo de Umbra: la mitad de atrás se pinta antes que la esfera */
-function ringP(x,X,Y,r,s){x.save();x.translate(X,Y);x.rotate(-.35);x.beginPath();x.rect(-r*3,s>0?0:-r*3,r*6,r*3);x.clip();for(const[a,w,c]of[[1.95,.16,'rgba(196,180,240,.55)'],[1.68,.10,'rgba(150,200,235,.45)']]){x.strokeStyle=c;x.lineWidth=r*w;x.beginPath();x.ellipse(0,0,r*a,r*a*.30,0,0,7);x.stroke()}x.restore()}
-const stP=p=>p===G.pid?`${popN()} habitantes`:!SY[p]?'Sin colonizar':SY[p].nw?'Nave en órbita':SY[p].al?INC[SY[p].al.k].t:SY[p].au?'Autónoma':'En pausa';
-function sysUi(f){const v=SYv;if(!v)return;if(v.sel===undefined)v.sel=G.pid;const L=PLN.map((P,p)=>`<button data-pl="${p}" class="${p===v.sel?'on':''} ${SY[p]&&SY[p].al?'al':''}"><b>${P.n}</b><span>${stP(p)}</span></button>`).join('');const l=$('sysl');if(l._h!==L){const st=[...l.children].map(b=>[b.style.transform,b.style.opacity,b.dataset.s]);l.innerHTML=L;l._h=L;st.forEach((q,i)=>{const b=l.children[i];if(b){b.style.transform=q[0];b.style.opacity=q[1];if(q[2])b.dataset.s=q[2]}})}
-  const h=sysHtml(v.sel),e=$('sysp');if(f||e._h!==h){const y=v.ls===v.sel?e.scrollTop:0;e.innerHTML=h;e._h=h;e.scrollTop=y;v.ls=v.sel}}
-function sysHtml(p){const P=PLN[p],c=SY[p],here=p===G.pid,b=G.bs.find(b=>b.t==='cosmo'&&b.job&&b.job.k!=='sat'&&b.job.to===p),tr=`<ul class="tr">${P.tr.map(x=>`<li>${x}</li>`).join('')}</ul>`;
-  let h=`<div class="hd"><h2>${P.n}</h2><button class="btn alt" data-y="back">Volver${G.pid?` a ${PL().n}`:''}</button></div>`;
+function ringP(x,X,Y,r,s,p){const A=PLN[p].at.map(c=>c*200+55|0);x.save();x.translate(X,Y);x.rotate(-.35);x.beginPath();x.rect(-r*3,s>0?0:-r*3,r*6,r*3);x.clip();for(const[a,w,c]of[[1.95,.16,`rgba(${A},.5)`],[1.68,.10,`rgba(${A[1]},${A[2]},${A[0]},.35)`]]){x.strokeStyle=c;x.lineWidth=r*w;x.beginPath();x.ellipse(0,0,r*a,r*a*.30,0,0,7);x.stroke()}x.restore()}
+const stP=p=>GA.sh.some(f=>f.k==='arc'&&f.to===p)?'Nave arca en camino':p===G.pid?`${popN()} habitantes`:!SY[p]?'Sin colonizar':SY[p].nw?'Nave en órbita':SY[p].al?INC[SY[p].al.k].t:SY[p].au?'Autónoma':'En pausa';
+function sysUi(f){const v=SYv;if(!v)return;const gm=v.g>.5||v.gd>0;if(v.sel===undefined)v.sel=G.pid;const L=gm?SIS.map((q,i)=>`<button class="g ${i===v.gs?'on':''}" data-si="${i}"><b>${gst(i)||i===SCO?q.n:'Sin cartografiar'}</b><span>${stS(i)}</span></button>`).join(''):SIS[v.sy].pl.map(p=>`<button data-pl="${p}" class="${p===v.sel?'on':''} ${SY[p]&&SY[p].al?'al':''}"><b>${PLN[p].n}</b><span>${stP(p)}</span></button>`).join('');const l=$('sysl');if(l._h!==L){const st=[...l.children].map(b=>[b.style.transform,b.style.opacity,b.dataset.s]);l.innerHTML=L;l._h=L;st.forEach((q,i)=>{const b=l.children[i];if(b){b.style.transform=q[0];b.style.opacity=q[1];if(q[2])b.dataset.s=q[2]}})}
+  const h=gm?galHtml(v.gs):sysHtml(v.sel),e=$('sysp'),ky=gm?'g'+v.gs:v.sel;if(f||e._h!==h){const y=v.ls===ky?e.scrollTop:0;e.innerHTML=h;e._h=h;e.scrollTop=y;v.ls=ky}}
+function sysHtml(p){const P=PLN[p],c=SY[p],here=p===G.pid,far=sidOf(p)!==sidOf(G.pid),b=G.bs.find(b=>b.t==='cosmo'&&b.job&&PK.includes(b.job.k)&&b.job.to===p),tr=`<ul class="tr">${P.tr.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  let h=`<div class="hd"><h2>${P.n}</h2><span class="bs"><button class="btn alt" data-y="gal">Galaxia</button><button class="btn alt" data-y="back">Volver</button></span></div>`;
   if(c&&c.al){const q=INC[c.al.k];h+=`<div class="war"><h3>${q.t}</h3><p>${q.x} Si nadie decide en ${Math.ceil(c.al.t/10)*10} s, se las arreglarán solos.</p><div class="ops">${c.al.k==='ata'?`<button class="op" data-y="go" data-i="1"><b>Ir a defenderla</b><span>El ataque empieza cuando lleguéis</span></button><button class="op" data-y="set" data-j="1"><b>Que se defienda sola</b><span>Los daños dependen de sus defensas</span></button>`:q.o.map((o,j)=>`<button class="op" data-y="set" data-j="${j}"><b>${o[0]}</b><span>${o[1]}</span></button>`).join('')}</div></div>`}
   h+=`<p>${P.d}</p>`;
   if(here)return h+`<p class="sec"><b>${G.auto?'Colonia autónoma. ':''}</b>${popN()} habitantes, ánimo ${nf(G.mood)}, salud ${nf(G.sal)}.${G.sat?` ${G.sat} ${G.sat>1?'satélites':'satélite'} en órbita.`:''}</p>${tr}`;
   if(c&&c.nw)return h+tr+`<div class="acts"><button class="btn" data-y="go">Aterrizar</button></div><p class="note" style="margin:8px 0 0">${G.auto?`${PL().n} seguirá viva sin vosotros y os avisará si pasa algo.`:`${PL().n} se quedará en pausa hasta que volváis.`}</p>`;
-  const bar=b?`<div class="sec"><h3>${JOBS[b.job.k].n} en preparación</h3><div class="pb"><i style="width:${nf((b.pr||0)*100)}%"></i><span>${nf((b.pr||0)*100)} % de las piezas</span></div>${ready(b)&&b.pr>=1?`<p class="warn" style="margin-top:6px">${ready(b)}</p>`:''}<div class="acts"><button class="btn" data-y="launch" ${ready(b)?'disabled':''}>Lanzar</button></div></div>`:'';
+  const bar=b?`<div class="sec"><h3>${JOBS[b.job.k].n} en preparación</h3><div class="pb"><i style="width:${nf((b.pr||0)*100)}%"></i><span>${nf((b.pr||0)*100)} % de las piezas</span></div>${ready(b)&&b.pr>=1?`<p class="warn" style="margin-top:6px">${ready(b)}</p>`:''}<div class="acts"><button class="btn" data-y="launch" data-b="${b.id}" ${ready(b)?'disabled':''}>Lanzar</button></div></div>`:'';
   if(c)return h+`<p class="sec"><b>${c.au?'Colonia autónoma':'En pausa hasta que volváis'}.</b> ${c.pop||0} habitantes.${c.au&&tec('comer')?` Envía cada minuto: ${Object.entries(P.ex).map(([g,n])=>`${n} de ${g==='sab'?'saber':GD[g][0].toLowerCase()}`).join(' y ')}.`:''}</p>${tr}<div class="acts"><button class="btn" data-y="go">Ir a ${P.n}</button>${!b&&tec('colon')?`<button class="btn alt" data-y="job" data-k="sup" ${freeC()?'':'disabled'}>${freeC()?'Preparar suministros':'Sin cosmódromo libre'}</button>`:''}</div>${bar}`;
   if(b)return h+tr+bar;
-  const rq=[['Aprender Colonización',tec('colon')],[`${PL().n} tiene que bastarse sola`,G.auto>0],['Un cosmódromo libre',!!freeC()]];
-  return h+tr+`<div class="sec"><h3>Para fundar aquí</h3><div class="chk">${rq.map(r=>`<div class="${r[1]?'y':''}"><b>${r[0]}</b></div>`).join('')}</div></div><div class="acts"><button class="btn" data-y="job" data-k="col" ${rq.every(r=>r[1])?'':'disabled'}>Preparar nave colonia</button></div>`}
-$('sysl').onclick=e=>{const b=e.target.closest('[data-pl]');if(!b||!SYv)return;SYv.sel=+b.dataset.pl;sysUi(1);snd(420,.06)};
+  if(GA.sh.some(f=>f.k==='arc'&&f.to===p))return h+tr+'<p class="note" style="margin:10px 0 0">Una nave arca viene hacia aquí.</p>';
+  const rq=[...(far?[['Aprender Naves arca',tec('arca')],['Dentro del alcance de vuestras naves',nearO(sidOf(p))[0]<=rngS()]]:[['Aprender Colonización',tec('colon')]]),[`${PL().n} tiene que bastarse sola`,G.auto>0],['Un cosmódromo libre',!!freeC()]];
+  return h+tr+`<div class="sec"><h3>Para fundar aquí</h3><div class="chk">${rq.map(r=>`<div class="${r[1]?'y':''}"><b>${r[0]}</b></div>`).join('')}</div></div><div class="acts"><button class="btn" data-y="job" data-k="${far?'arc':'col'}" ${rq.every(r=>r[1])?'':'disabled'}>Preparar ${far?'nave arca':'nave colonia'}</button></div>`}
+$('sysl').onclick=e=>{const b=e.target.closest('[data-pl],[data-si]');if(!b||!SYv)return;if(b.dataset.si){pickS(+b.dataset.si);return}SYv.sel=+b.dataset.pl;sysUi(1);snd(420,.06)};
 $('sysp').onclick=e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled||!SYv)return;const D=b.dataset,p=SYv.sel;
-  if(D.y==='back')closeSys();else if(D.y==='go'){const c=SY[p],k=c&&c.al?c.al.k:undefined;if(c&&c.al)c.al=null;closeSys(p,D.i?k:undefined)}
+  if(D.y==='gal')toGal(SYv.sy);else if(D.y==='ent')toSis(SYv.gs);else if(D.y==='cho'){choose(SYv.gs,+D.j);sysUi(1)}else if(D.y==='gjob'){sel=-1;if(setJob(D.k,SYv.gs))sysUi(1)}
+  else if(D.y==='back')closeSys();else if(D.y==='go'){const c=SY[p],k=c&&c.al?c.al.k:undefined;if(c&&c.al)c.al=null;closeSys(p,D.i?k:undefined)}
   else if(D.y==='set'){settle(p,+D.j);sysUi(1)}else if(D.y==='job'){sel=-1;if(setJob(D.k,p))sysUi(1)}
-  else if(D.y==='launch'){const q=G.bs.find(b=>b.t==='cosmo'&&b.job&&b.job.k!=='sat'&&b.job.to===p);if(q&&!ready(q)){const c=ctr(q);closeSys();cam.x=c.x;cam.y=c.y-60;zt=1.1;setTimeout(()=>launch(q),still?50:1150)}}};
-/* pellizcar hacia fuera, o la rueda, devuelve al planeta */
-{const m=new Map();let d0=0;const L_=$('sysl');/* los nombres también cuentan: un dedo puede caer encima */sysC.onpointerdown=L_.onpointerdown=e=>{if(e.currentTarget===sysC)sysC.setPointerCapture(e.pointerId);m.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(m.size===2){const[a,b]=[...m.values()];d0=Math.hypot(a[0]-b[0],a[1]-b[1])}};
-  sysC.onpointermove=L_.onpointermove=e=>{const q=m.get(e.pointerId);if(!q)return;q[0]=e.clientX;q[1]=e.clientY;if(m.size===2&&SYv&&SYv.t>=1){const[a,b]=[...m.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d>d0*1.22)enter()}};
-  const up=e=>{const q=m.get(e.pointerId);m.delete(e.pointerId);if(!q||!SYv||e.type!=='pointerup'||Math.hypot(q[0]-q[2],q[1]-q[3])>9)return;const l=sysLay(last/1000).l;let k=-1,bd=44;l.forEach((o,p)=>{const z=Math.hypot(o[0]-q[0],o[1]-q[1])-o[2];if(z<bd){bd=z;k=p}});if(k>=0){SYv.sel=k;sysUi(1);snd(420,.06)}};sysC.onpointerup=sysC.onpointercancel=L_.onpointerup=L_.onpointercancel=up;
+  else if(D.y==='launch'){const q=byId[+D.b];if(q&&q.job&&!ready(q)){const c=ctr(q);SYv.end=()=>{cam.x=c.x;cam.y=c.y-60;zt=1.1;lim();launch(q)};closeSys()}}};
+/* gestos. En el sistema: acercar entra en el planeta y alejar lleva a la galaxia. En la galaxia: arrastrar, acercar y alejar */
+{const m=new Map();let d0=0;const L_=$('sysl');/* los nombres también cuentan: un dedo puede caer encima */
+  const two=()=>{const[a,b]=[...m.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
+  sysC.onpointerdown=L_.onpointerdown=e=>{if(e.currentTarget===sysC)sysC.setPointerCapture(e.pointerId);m.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(m.size===2)d0=two()[0]};
+  sysC.onpointermove=L_.onpointermove=e=>{const q=m.get(e.pointerId),v=SYv;if(!q||!v)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];q[0]=e.clientX;q[1]=e.clientY;
+    if(v.g>=1&&!v.gd){if(m.size===1){if(Math.hypot(q[0]-q[2],q[1]-q[3])>7){const V=galView();v.mv=null;v.cx-=dx/(V.B*v.z);v.cy-=dy/(V.B*v.z*GY);galLim()}}else if(m.size===2){const[d,x,y]=two();galZoom(d/d0,x,y);d0=d}}
+    else if(m.size===2&&v.t>=1&&!v.g){const d=two()[0];if(d>d0*1.22)enter();else if(d<d0*.8){m.clear();toGal(v.sy)}}};
+  const up=e=>{const q=m.get(e.pointerId);m.delete(e.pointerId);if(!q||!SYv||e.type!=='pointerup'||Math.hypot(q[0]-q[2],q[1]-q[3])>9||SYv.gd)return;let k=-1,bd=44;
+    if(SYv.g>=1){bd=36;SIS.forEach((s,i)=>{const o=galPos(i),z=Math.hypot(o[0]-q[0],o[1]-q[1])-(gst(i)?4:0);if(z<bd){bd=z;k=i}});if(k>=0)pickS(k);return}
+    const l=sysLay(last/1000).l;l.forEach((o,p)=>{const z=Math.hypot(o[0]-q[0],o[1]-q[1])-o[2];if(z<bd){bd=z;k=p}});if(k>=0){SYv.sel=k;sysUi(1);snd(420,.06)}};sysC.onpointerup=sysC.onpointercancel=L_.onpointerup=L_.onpointercancel=up;
   /* al acercarse se entra en el planeta elegido si hay colonia; si no, se vuelve al vuestro */
-  const enter=()=>{m.clear();const p=SYv.sel;closeSys(p!==G.pid&&SY[p]&&!SY[p].al?p:undefined)};let wh=0;sysC.addEventListener('wheel',e=>{e.preventDefault();if(!SYv||SYv.t<1)return;wh=e.deltaY<0?wh-e.deltaY:0;if(wh>90){wh=0;enter()}},{passive:false})}
+  const enter=()=>{m.clear();const p=SYv.sel;closeSys(p!==G.pid&&SY[p]&&!SY[p].al?p:undefined)};let wh=0;
+  const wheel=e=>{e.preventDefault();const v=SYv;if(!v||v.t<1||v.gd)return;if(v.g>=1){galZoom(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);return}wh=(wh*e.deltaY<0?0:wh)+e.deltaY;if(wh<-90){wh=0;enter()}else if(wh>200){wh=0;toGal(v.sy)}};sysC.addEventListener('wheel',wheel,{passive:false});L_.addEventListener('wheel',wheel,{passive:false})}
 $('sysb').onclick=()=>openSys();
+/* ---------- Vista de la galaxia ----------
+   Coordenadas de la galaxia: de -1 a 1. v.cx, v.cy y v.z son el centro y el aumento de la cámara. GY: inclinación. */
+const GY=.82,GN=820;let GT=null,GP_=null;const GLW={};
+const galView=()=>{const w=innerWidth,h=innerHeight,P=$('sysp').getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches;return port?{X:w/2,Y:(h-P.height)/2+8,B:Math.min(w,h-P.height)/2*.98,x0:0,y1:h-P.height,port}:{X:(P.right+w)/2,Y:h/2,B:Math.min(w-P.right,h)/2*.98,x0:P.right,y1:h,port}};
+/* entre el sistema y la galaxia la cámara se acerca hasta 26 aumentos sobre la estrella, y ese punto no se mueve de sitio */
+function galCam(){const v=SYv,g=ease(v.g);if(v.g>=1)return[v.cx,v.cy,v.z];const Z=26,z=Z**(1-g)*v.z**g,k=(1/z-1/Z)/(1/v.z-1/Z),s=SIS[v.sy];return[s.x+(v.cx-s.x)*k,s.y+(v.cy-s.y)*k,z]}
+let gC=[0,0,1],gV=null;const galPos=i=>[gV.X+(SIS[i].x-gC[0])*gV.B*gC[2],gV.Y+(SIS[i].y-gC[1])*gV.B*gC[2]*GY];
+const galLim=()=>{const v=SYv,r=v.z<1.05?.12:.95;v.cx=clamp(v.cx,-r,r);v.cy=clamp(v.cy,-r,r)};
+function galZoom(k,x,y){const v=SYv,V=galView(),z=clamp(v.z*k,.92,9);if(k>1&&v.z*k>9){let n=-1,m=90;SIS.forEach((s,i)=>{const o=galPos(i),d=Math.hypot(o[0]-x,o[1]-y);if(d<m&&gst(i)>1&&s.pl.length){m=d;n=i}});if(n>=0){v.gs=n;toSis(n);return}}
+  const u=v.cx+(x-V.X)/(V.B*v.z),w=v.cy+(y-V.Y)/(V.B*v.z*GY);v.mv=null;v.z=z;v.cx=u-(x-V.X)/(V.B*z);v.cy=w-(y-V.Y)/(V.B*z*GY);galLim()}
+function openGal(s){if(!SYv)openSys();if(SYv)toGal(s??galPe()??sidOf(G.pid))}
+function toGal(s){const v=SYv;if(!v||v.dir<0)return;if(v.g>=1&&!v.gd){pickS(s);return}if(v.t<1||v.gd){v.wg=s;return}const a=SIS[v.sy],b=SIS[s],d=Math.hypot(a.x-b.x,a.y-b.y);v.fl=null;v.gs=s;v.z=clamp(d?.85/d:2.7,1.15,2.7);v.cx=(a.x+b.x)/2;v.cy=(a.y+b.y)/2;v.gd=1;v.g=.001;snd(180,.6);sysUi(1)}
+function toSis(s){const v=SYv,P=SIS[s].pl;if(!v||v.gd)return;if(!P.length){toast(`${SIS[s].n} no tiene planetas`);return}for(const p in TX)if(!P.includes(+p)&&+p!==G.pid){delete TX[p];delete BL[p]}
+  v.sy=s;v.sel=P.includes(G.pid)?G.pid:P.find(p=>SY[p])??P[0];v.f=P.includes(G.pid)?G.pid:-1;v.n=0;v.gd=-1;v.g=Math.min(v.g,.999);snd(260,.4);sysUi(1)}
+function pickS(s){const v=SYv;v.gs=s;const o=galPos(s),V=gV,m=46;if(o[0]<V.x0+m||o[0]>innerWidth-m||o[1]<m+20||o[1]>V.y1-m)v.mv=[SIS[s].x,SIS[s].y];sysUi(1);snd(420,.06)}
+/* la espiral, píxel a píxel. Se va pintando por franjas mientras se mira el sistema para que al alejar ya esté lista */
+function galTex(n){if(!GT){const c=mk(GN,GN),x=c.getContext('2d');GT={c,x,im:x.createImageData(GN,GN),y:0}}if(GT.ok)return;const D=GT.im.data,st=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+  for(const e=Math.min(GN,GT.y+n);GT.y<e;GT.y++)for(let X=0;X<GN;X++){const u=(X/GN*2-1)*1.1,w=(GT.y/GN*2-1)*1.1,r=Math.hypot(u,w),i=(GT.y*GN+X)*4;D[i+3]=255;if(r>1.09)continue;
+    const n1=nb(u*8+300,w*8+300),n2=nb(u*24+90,w*24+140)*.6+nb(u*55+30,w*55+20)*.4,n3=nb(u*38+400,w*38+200),ph=Math.atan2(w,u)+(n1-.5)*.75-ARM-TWS*Math.log(Math.max(r,.03)/.1),a1=(.5+.5*Math.cos(2*ph))**3,a2=(.5+.5*Math.cos(4*ph+1.3))**4*.4,ed=1-st(r,.62,1.06),core=Math.exp(-r*r/.012)*1.25+Math.exp(-r/.15)*.72;
+    let d=(.12+a1+a2)*ed*(.12+3.2*n2*n2)*Math.exp(-r*.6)*st(r,.03,.24);const du=(.5+.5*Math.cos(2*(ph+.5)))**7*st(r,.07,.2)*ed*(.35+n2),k=1-clamp(du*.95,0,.86),hi=st(n3,.56,.72)*(.25+.75*a1)*ed*st(r,.14,.26),c=st(n1,.35,.7),y=Math.exp(-r*3.2);
+    D[i]=clamp((core*255+d*(105+y*150-c*35)+hi*165)*k,0,255);D[i+1]=clamp((core*212+d*(140+y*60+c*45)+hi*52)*k,0,255);D[i+2]=clamp((core*150+d*(250-y*90)+hi*120)*k,0,255)}
+  if(GT.y>=GN){GT.x.putImageData(GT.im,0,0);GT.im=null;GT.ok=1}}
+const galWarm=()=>galTex(20);
+/* estrellas sueltas: dan nitidez al acercarse */
+function galStars(){if(GP_)return GP_;let r=5150;const R=()=>(r=(r*16807)%2147483647)/2147483647,C=['rgba(188,212,255,.85)','rgba(255,255,255,.95)','rgba(255,226,176,.85)','rgba(159,234,240,.7)','rgba(255,170,205,.75)','rgba(200,215,255,.4)'],l=C.map(()=>[]);
+  for(let i=0;i<3400;i++){const c=R()<.2,q=c?.16*R()**.7*1.6:.1+.92*R()**.8,a=c?R()*6.283:ARM+(i%2)*Math.PI+TWS*Math.log(q/.1)+(R()+R()+R()-1.5)*(R()<.3?2.2:.62);l[c?(R()<.5?2:1):Math.floor(R()*6)].push(Math.cos(a)*q,Math.sin(a)*q,.35+R()**5*1.5)}return GP_={C,l}}
+const glow=t=>{if(GLW[t])return GLW[t];const c=mk(96,96),x=c.getContext('2d'),q=STR[t][2],g=x.createRadialGradient(48,48,0,48,48,48);g.addColorStop(0,`rgba(${q},.95)`);g.addColorStop(.18,`rgba(${q},.5)`);g.addColorStop(.5,`rgba(${q},.13)`);g.addColorStop(1,`rgba(${q},0)`);x.fillStyle=g;x.fillRect(0,0,96,96);return GLW[t]=c};
+function galDraw(x,w,h,t,dt){const v=SYv;galTex(GN);if(v.mv){const k=Math.min(1,dt*5);v.cx+=(v.mv[0]-v.cx)*k;v.cy+=(v.mv[1]-v.cy)*k;if(Math.hypot(v.mv[0]-v.cx,v.mv[1]-v.cy)<.004)v.mv=null}
+  gV=galView();gC=galCam();const V=gV,z=gC[2],U=V.B*z,ge=ease(v.g),PX=(a,b)=>[V.X+(a-gC[0])*U,V.Y+(b-gC[1])*U*GY],o=PX(0,0),a0=clamp(ge*1.6,0,1);
+  x.fillStyle='#040d18';x.fillRect(0,0,w,h);x.globalAlpha=.30;x.drawImage(sysBg(w,h),0,0,w,h);x.globalAlpha=clamp(.88-z*.03,.4,1);x.globalCompositeOperation='lighter';x.imageSmoothingEnabled=true;x.drawImage(GT.c,o[0]-U*1.1,o[1]-U*1.1*GY,U*2.2,U*2.2*GY);x.globalAlpha=1;
+  const S=galStars(),k=.75*Math.min(2.1,z**.42);S.l.forEach((l,c)=>{x.fillStyle=S.C[c];for(let i=0;i<l.length;i+=3){const X=V.X+(l[i]-gC[0])*U,Y=V.Y+(l[i+1]-gC[1])*U*GY;if(X<0||Y<0||X>w||Y>h)continue;const s=l[i+2]*k;x.fillRect(X-s/2,Y-s/2,s,s)}});x.globalCompositeOperation='source-over';
+  x.globalAlpha=a0;const own=ownS(),R=rngS(),me=sidOf(G.pid);
+  if(R<5&&tec('sonda')){x.beginPath();for(const s of own){const p=galPos(s);x.moveTo(p[0]+R*U,p[1]);x.ellipse(p[0],p[1],R*U,R*U*GY,0,0,7)}x.fillStyle='rgba(120,230,235,.085)';x.fill()}
+  const line=(A,B,c,d)=>{x.strokeStyle=c;x.setLineDash(d);x.lineWidth=1.6;x.beginPath();x.moveTo(A[0],A[1]);const mx=(A[0]+B[0])/2+(B[1]-A[1])*.14,my=(A[1]+B[1])/2-(B[0]-A[0])*.14;x.quadraticCurveTo(mx,my,B[0],B[1]);x.stroke();x.setLineDash([]);return(k)=>{const u=1-k;return[u*u*A[0]+2*u*k*mx+k*k*B[0],u*u*A[1]+2*u*k*my+k*k*B[1],Math.atan2(2*u*(my-A[1])+2*k*(B[1]-my),2*u*(mx-A[0])+2*k*(B[0]-mx))]}};
+  SIS.forEach((s,i)=>{if(s.c&&s.c.k==='eco'&&gst(i)>1)line(galPos(i),galPos(SCO),'rgba(200,160,255,.55)',[2,5])});
+  for(const s of own)if(s!==me){const f=line(galPos(s),galPos(me),'rgba(255,200,58,.6)',[2,6]),p=f((t*.09+s*.31)%1);el(x,'#ffe9b0',p[0],p[1],2.4)}
+  SIS.forEach((s,i)=>{const p=galPos(i);if(p[0]<-40||p[1]<-40||p[0]>w+40||p[1]>h+40)return;const g=gst(i),q=STR[s.st],m=Math.min(1.7,.72+z*.17),on=own.includes(i);
+    if(i===SCO){const r=11*m+(still?0:Math.sin(t*1.3));x.strokeStyle='rgba(200,160,255,.9)';x.lineWidth=1.6;x.beginPath();x.arc(p[0],p[1],r,0,7);x.stroke()}
+    else if(!g)el(x,'rgba(225,238,255,.75)',p[0],p[1],1.7*m);
+    else{const r=(g>1||on?17:11)*m*(s.st==='ne'?1.5:1);x.globalCompositeOperation='lighter';x.drawImage(glow(s.st),p[0]-r,p[1]-r,r*2,r*2);x.globalCompositeOperation='source-over';if(s.st==='an'){el(x,'#ffb46a',p[0],p[1],3.8*m);el(x,'#05060d',p[0],p[1],2.5*m)}else el(x,q[1],p[0],p[1],(g>1?3.1:2.4)*m)
+      if(s.st==='pu'&&!still){const a=t*2.2;x.strokeStyle='rgba(160,240,255,.7)';x.lineWidth=1.2;x.beginPath();x.moveTo(p[0]-Math.cos(a)*10*m,p[1]-Math.sin(a)*10*m);x.lineTo(p[0]+Math.cos(a)*10*m,p[1]+Math.sin(a)*10*m);x.stroke()}
+      if(g>1)for(let j=0;j<s.pl.length;j++){const a=j*2.4+t*.12,c=PLN[s.pl[j]];el(x,s.pl[j]===G.pid||SY[s.pl[j]]?'#ffc83a':c.ball[3],p[0]+Math.cos(a)*(8+j*1.7)*m,p[1]+Math.sin(a)*(8+j*1.7)*m*.6,1.35*m)}}
+    if(on){x.strokeStyle='#7fe6df';x.lineWidth=1.8;x.beginPath();x.arc(p[0],p[1],11*m,0,7);x.stroke()}
+    if(i===v.gs){x.strokeStyle='#ffc83a';x.lineWidth=2.2;x.beginPath();x.arc(p[0],p[1],15*m+(still?0:Math.sin(t*3)*1.2),0,7);x.stroke()}
+    if(galPn(i)){const u=still?.5:(t*1.1)%1;x.globalAlpha=a0*(1-u);x.strokeStyle='#ffc83a';x.lineWidth=3;x.beginPath();x.arc(p[0],p[1],(10+u*18)*m,0,7);x.stroke();x.globalAlpha=a0}});
+  for(const f of GA.sh){const to=f.k==='arc'?sidOf(f.to):f.to,L=line(galPos(f.fr),galPos(to),'rgba(255,200,58,.85)',[4,5]),q=L(clamp(f.t/f.d,0,1));x.save();x.translate(q[0],q[1]);x.rotate(q[2]+1.571);const s=f.k==='arc'?.42:.95;if(!still)el(x,'rgba(255,190,80,.8)',0,12*(f.k==='arc'?1:.6),2.4,6+Math.sin(t*30));put(f.k==='arc'?'cohete':'sonda',0,f.k==='arc'?8:6,s,x);x.restore()}
+  galLab(own,z,w,h,ge)}
+const galPn=i=>{const c=SIS[i].c;return GA.st[i]>1&&c&&c.o&&GA.ch[i]===undefined&&(c.k!=='civ'||tec('xeno'))};
+/* nombres: primero los importantes, y solo los que caben sin pisarse */
+function galLab(own,z,w,h,ge){const v=SYv,l=$('sysl').children;if(l.length!==SIS.length)return;const bx=[],pr=SIS.map((s,i)=>[i===v.gs?0:galPn(i)?1:own.includes(i)?2:i===SCO?3:gst(i)>1?4:gst(i)?5:9,i]).sort((a,b)=>a[0]-b[0]);
+  for(const[p,i]of pr){const b=l[i],q=galPos(i),W_=b._w||(b._w=b.offsetWidth||80),X=clamp(q[0]-W_/2,gV.x0+4,w-W_-4),Y=q[1]+16*Math.min(1.35,.8+z*.14);let ok=(p<4||p<9&&z>1.6)&&!(p===1&&z<1.5);if(q[0]<gV.x0-10||q[0]>w+10||q[1]<10||q[1]>gV.y1-6)ok=false;if(ok&&bx.some(o=>X<o[0]+o[2]&&X+W_>o[0]&&Y<o[1]+31&&Y+31>o[1]))ok=p===0;if(ok)bx.push([X,Y,W_]);b.style.visibility=ok?'visible':'hidden';b.style.opacity=ok?clamp(ge*3-2,0,1):0;b.dataset.s='c';b.style.transform=`translate(${X}px,${Y}px)`}}
+const stS=i=>{const f=GA.sh.find(f=>(f.k==='arc'?sidOf(f.to):f.to)===i),s=SIS[i],n=[G.pid,...Object.keys(SY).map(Number)].filter(p=>sidOf(p)===i).length;return f?`${f.k==='son'?'Sonda':f.k==='min'?'Plataforma':'Nave arca'} en camino`:galPn(i)?'Hay que decidir':n?`${n} ${n>1?'colonias':'colonia'}`:GA.mi.includes(i)?'Plataforma':gst(i)>1?s.c?s.c.t.split(':')[0]:`${s.pl.length} planetas`:gst(i)?STR[s.st][0]:i===SCO?'El centro':''};
+const exT=e=>Object.entries(e).map(([g,n])=>`${n} de ${g==='sab'?'saber':GD[g][0].toLowerCase()}`).join(', ').replace(/, ([^,]*)$/,' y $1');
+function galHtml(i){const s=SIS[i],g=gst(i),c=s.c,nP=s.pl.length,pt=nP?`${nP} ${nP>1?'planetas':'planeta'}`:'Sin planetas',sh=GA.sh.find(f=>(f.k==='arc'?sidOf(f.to):f.to)===i),b=G.bs.find(b=>b.t==='cosmo'&&b.job&&(b.job.k==='son'||b.job.k==='min')&&b.job.to===i);
+  let h=`<div class="hd"><h2>${g||i===SCO?s.n:'Sin cartografiar'}</h2><button class="btn alt" data-y="back">Volver</button></div>`;
+  const ch=l=>`<div class="chk">${l.map(r=>`<div class="${r[1]?'y':''}"><b>${r[0]}</b></div>`).join('')}</div>`;
+  const bar=b?`<div class="sec"><h3>${JOBS[b.job.k].n} en preparación</h3><div class="pb"><i style="width:${nf((b.pr||0)*100)}%"></i><span>${nf((b.pr||0)*100)} % de las piezas</span></div>${ready(b)&&b.pr>=1?`<p class="warn" style="margin-top:6px">${ready(b)}</p>`:''}<div class="acts"><button class="btn" data-y="launch" data-b="${b.id}" ${ready(b)?'disabled':''}>Lanzar</button></div></div>`:'';
+  const go=sh?`<div class="sec"><h3>${stS(i)}</h3><div class="pb"><i style="width:${nf(sh.t/sh.d*100)}%"></i><span>Llega en ${Math.ceil((sh.d-sh.t)/5)*5} s</span></div></div>`:'';
+  if(i===SCO&&g<2){const n=ecoN();return h+`<p>El centro de la galaxia. Las señales se pierden mucho antes de llegar. ${n<ECO?`Hace falta saber el camino, y el camino está repartido en cinco ecos: tenéis ${n}.`:'Con los cinco ecos ya conocéis el camino.'}</p>`+(go||bar||`<div class="sec">${ch([['Aprender Sondas interestelares',tec('sonda')],['Tenerlo cartografiado',g>0],[`Los cinco ecos (${n} de ${ECO})`,n>=ECO],['Dentro del alcance de vuestras naves',nearO(i)[0]<=rngS()],['Un cosmódromo libre',!!freeC()]])}${cs(needK('son'))}</div><div class="acts"><button class="btn" data-y="gjob" data-k="son" ${tec('sonda')&&freeC()&&!noGo('son',i)?'':'disabled'}>Preparar sonda</button></div>`)}
+  if(!g){const n=SIS.filter((q,j)=>j&&gst(j)).length;return h+`<p>Un punto de luz sin nombre. Un radiotelescopio puede decir qué clase de estrella es y si tiene planetas.</p><div class="sec">${ch([['Aprender Radioastronomía',tec('teles')],['Un radiotelescopio en marcha',G.bs.some(b=>b.t==='radio'&&b.ef>0)],['Al alcance del radiotelescopio',nearO(i)[0]<=rngR()]])}</div><p class="note" style="margin:10px 0 0">En el mapa: ${n} de ${SCO} estrellas.</p>`}
+  if(i===0){const e=galEx();return h+`<p>Vuestra estrella. Seis planetas y el lugar donde empezó todo.</p>${GA.an?'<p class="sec">El anillo de pliegue está abierto junto a ella.</p>':''}${Object.keys(e).length?`<p class="sec"><b>Cada minuto llegan:</b> ${exT(e)}.</p>`:''}<div class="acts"><button class="btn" data-y="ent">Ver sus planetas</button></div><p class="note" style="margin:10px 0 0">Estrellas en el mapa: ${SIS.filter((q,j)=>j&&gst(j)).length} de ${SCO}. Visitadas: ${SIS.filter((q,j)=>j&&gst(j)>1).length}. Ecos: ${ecoN()} de ${ECO}.</p>`}
+  h+=`<p>${STR[s.st][0]}. ${pt}.</p>`;
+  if(g<2){const d={mina:'Hay mucho material suelto alrededor.',suc:'Algo emite una señal que no parece natural.',civ:'Hay luces que se mueven por su cuenta.',eco:'Su ruido de fondo se parece a una nota que ya conocéis.'}[c&&c.k]||'Parece un sitio tranquilo.';
+    return h+`<p>${d}</p>`+(go||bar||`<div class="sec"><h3>Para enviar una sonda</h3>${ch([['Aprender Sondas interestelares',tec('sonda')],['Dentro del alcance de vuestras naves',nearO(i)[0]<=rngS()],['Un cosmódromo libre',!!freeC()]])}${cs(needK('son'))}</div><div class="acts"><button class="btn" data-y="gjob" data-k="son" ${tec('sonda')&&freeC()&&!noGo('son',i)?'':'disabled'}>Preparar sonda</button></div><p class="note" style="margin:8px 0 0">El viaje dura unos ${Math.round(tSh(i)/10)*10} s.</p>`)}
+  if(c){const o=GA.ch[i];h+=`<div class="sec"><h3>${c.t}</h3><p>${c.x}</p>`;
+    if(c.k==='mina')h+=GA.mi.includes(i)?`<p class="ok">Vuestra plataforma envía cada minuto ${exT(c.ex)}.</p>`:`<p>Una plataforma enviaría cada minuto ${exT(c.ex)}.</p>${sh||b?'':`${cs(needK('min'))}<div class="acts"><button class="btn" data-y="gjob" data-k="min" ${tec('astro')&&freeC()&&!noGo('min',i)?'':'disabled'}>${!tec('astro')?'Aprende Minería de asteroides':!freeC()?'Sin cosmódromo libre':noGo('min',i)||'Preparar plataforma'}</button></div>`}`;
+    else if(c.o)h+=c.k==='civ'&&!tec('xeno')?'<p class="warn">Os hablan, pero no hay forma de entenderlos. Hace falta aprender Xenología.</p>':o!==undefined?`<p class="ok">Elegisteis: ${c.o[o][0].toLowerCase()}. ${c.o[o][1]}.</p>`:`<div class="ops">${c.o.map((q,j)=>`<button class="op" data-y="cho" data-j="${j}"><b>${q[0]}</b><span>${q[1]}</span></button>`).join('')}</div>`;
+    else if(c.k==='eco')h+=`<p class="ok">Ecos encontrados: ${ecoN()} de ${ECO}.</p>`;h+='</div>'}
+  return h+go+bar+(nP?`<div class="acts"><button class="btn ${c?'alt':''}" data-y="ent">Ver ${nP>1?'sus planetas':'su planeta'}</button></div>`:'')}
+/* estrella grande de la vista del sistema, según su tipo */
+function starBig(x,S,k,t){const q=STR[k],pu=1+(still?0:Math.sin(t*.9)*.02),z=k==='bl'||k==='pu'?.55:k==='ro'?.8:k==='az'?1.15:1,R=S[2]*pu*z,X=S[0],Y=S[1];x.globalCompositeOperation='lighter';for(const[m,a]of k==='ne'?[[6,.3],[3,.4]]:[[4.2,.20],[2.1,.34]]){const g=x.createRadialGradient(X,Y,R*.5,X,Y,R*m);g.addColorStop(0,`rgba(${q[2]},${a})`);g.addColorStop(1,`rgba(${q[2]},0)`);x.fillStyle=g;x.fillRect(X-R*m,Y-R*m,R*m*2,R*m*2)}
+  if(k==='pu'){const a=still?.7:t*1.6;x.save();x.translate(X,Y);x.rotate(a);for(const s of[-1,1]){const g=x.createLinearGradient(0,0,0,s*R*9);g.addColorStop(0,'rgba(170,240,255,.55)');g.addColorStop(1,'rgba(170,240,255,0)');x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.lineTo(-R*1.1,s*R*9);x.lineTo(R*1.1,s*R*9);x.fill()}x.restore()}x.globalCompositeOperation='source-over';
+  if(k==='an'){x.save();x.translate(X,Y);x.rotate(-.25);for(const[a,w,c]of[[1.75,.34,'rgba(255,150,60,.55)'],[1.45,.22,'rgba(255,210,140,.8)']]){x.strokeStyle=c;x.lineWidth=R*w;x.beginPath();x.ellipse(0,0,R*a,R*a*.42,0,0,7);x.stroke()}el(x,'#03050b',0,0,R);x.strokeStyle='rgba(255,220,160,.9)';x.lineWidth=2;x.beginPath();x.arc(0,0,R,0,7);x.stroke();x.beginPath();x.rect(-R*3,0,R*6,R*3);x.clip();x.strokeStyle='rgba(255,190,110,.9)';x.lineWidth=R*.2;x.beginPath();x.ellipse(0,0,R*1.5,R*.6,0,0,7);x.stroke();x.restore();return}
+  const g=x.createRadialGradient(X,Y,R*.1,X,Y,R);g.addColorStop(0,'#fffdf2');g.addColorStop(.65,q[1]);g.addColorStop(1,`rgb(${q[2]})`);el(x,g,X,Y,R)}
+/* anillo de pliegue */
+function ringF(x,X,Y,r,t){const a=x.globalAlpha;x.save();x.translate(X,Y+(still?0:Math.sin(t*.8)*2));x.rotate(.3);x.scale(1,.72);const g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba(210,190,255,.95)');g.addColorStop(.5,'rgba(110,190,255,.6)');g.addColorStop(1,'rgba(60,90,190,.25)');el(x,g,0,0,r);for(let i=0;i<3;i++){x.strokeStyle=`rgba(255,255,255,${.5-i*.13})`;x.lineWidth=1.1;x.beginPath();x.arc(0,0,r*(.3+i*.23),t*(1.6-i*.4)+i*2,t*(1.6-i*.4)+i*2+3.6);x.stroke()}x.strokeStyle='#e9e2d2';x.lineWidth=r*.22;x.beginPath();x.arc(0,0,r*1.08,0,7);x.stroke();x.strokeStyle='#1f8f8f';x.lineWidth=r*.07;x.beginPath();x.arc(0,0,r*1.2,0,7);x.stroke();for(let i=0;i<8;i++){const q=i*.785+t*.25;el(x,i%2?'#ffc83a':'#d63a30',Math.cos(q)*r*1.08,Math.sin(q)*r*1.08,r*.1)}x.restore();x.globalAlpha=a}
 /* bucle */
 function sim(s){acc+=s;while(acc>=.1&&!cur){acc-=.1;step(.1);logistics()}if(cur)acc=0}
 function frame(ts){
@@ -1736,7 +1948,7 @@ function frame(ts){
   }
 let hold=0;$('sheet').addEventListener('pointerdown',()=>hold=1);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>setTimeout(()=>hold=0,60));
 const newSeed=()=>Math.floor(Math.random()*1e9)+1;
-function start(sd,o,x){if(o)SY=x?SY:o.sy||{};else if(!x)SY={};LZ.length=0;DR.clear();crT=0;run=true;PSN.fill(0);PSL.fill(0);rc=null;qz=[];cur=null;$('modal').hidden=true;$('title').hidden=true;pl=null;tab='';sel=-1;parts=[];cnt=new Int16Array(H.length);cntT=[];FX=[];MT.clear();BN.clear();foe=null;SRk='';cam.z=Math.min(W,Hh)<700?1.35:1.650;walk=[];if(o)loadObj(o);else newGame(sd,x);uiAll();uiSheet();save()}
+function start(sd,o,x){if(o){if(!x){SY=o.sy||{};GA={...nGA(),...o.ga}}}else if(!x){SY={};GA=nGA()}LZ.length=0;DR.clear();crT=0;run=true;PSN.fill(0);PSL.fill(0);rc=null;qz=[];cur=null;$('modal').hidden=true;$('title').hidden=true;pl=null;tab='';sel=-1;parts=[];cnt=new Int16Array(H.length);cntT=[];FX=[];MT.clear();BN.clear();foe=null;SRk='';cam.z=Math.min(W,Hh)<700?1.35:1.650;walk=[];if(o)loadObj(o);else newGame(sd,x);uiAll();uiSheet();save()}
 try{if(localStorage.getItem('velhara-plano')){globe.on=false;globe.c.hidden=true}}catch(e){}
 let old=null;try{old=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 let v1=0;try{v1=!old&&localStorage.getItem('velhara-1')}catch(e){}
@@ -1750,5 +1962,5 @@ const boot=d=>{if(d&&d.g&&d.g.v>=2)start(0,d.g);requestAnimationFrame(frame)};
 fsUi();
 hot?.snapshot?.(()=>run?{g:saveObj()}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
-window.__v={PLN,TX,INC,JOBS,get SY(){return SY},openSys,closeSys,get sys(){return SYv},goTo,launch,ready,setJob,selfOK,sicken,trouble,surprise,party,LZ,farAl,pm,nextGoal,GOALS,GOALS2,newGame,newSeed,SZ,ENM,WAV,MT,rifts,hitNest,get foe(){return foe},WLD,ports,seaNet,flow,send,lands,cartPos,threats,LANDS,reveal,RS,WS,get FX(){return FX},get wk(){return wk},CHn:()=>CH.filter(Boolean).length,clean,saveObj,step,toScr,toMap,globe,view_:()=>[VW,VH,SD],trace,route,PR_:()=>PR,loadObj,exits,ctr,foot,mid,layPath,suggest,near,H_:()=>H,get G(){return G},H,B,T,NB,build,can,bon,sim,start,linkPath,dist,tot,pay,upCost,techOk,status,byId:()=>byId,ask:()=>cur,pick:i=>{const o=cur[2][i];cur=null;o[2]();if(!cur)nextQ()},bump:()=>ver++,popN,cam,expCost,uiAll};
+window.__v={SIS,PLL,noGo,nearO,rngS,rngR,choose,chart,galPe,galEx,perk,openGal,toGal,toSis,ecoN,get GA(){return GA},PLN,TX,INC,JOBS,get SY(){return SY},openSys,closeSys,get sys(){return SYv},goTo,launch,ready,setJob,selfOK,sicken,trouble,surprise,party,LZ,farAl,pm,nextGoal,GOALS,GOALS2,newGame,newSeed,SZ,ENM,WAV,MT,rifts,hitNest,get foe(){return foe},WLD,ports,seaNet,flow,send,lands,cartPos,threats,LANDS,reveal,RS,WS,get FX(){return FX},get wk(){return wk},CHn:()=>CH.filter(Boolean).length,clean,saveObj,step,toScr,toMap,globe,view_:()=>[VW,VH,SD],trace,route,PR_:()=>PR,loadObj,exits,ctr,foot,mid,layPath,suggest,near,H_:()=>H,get G(){return G},H,B,T,NB,build,can,bon,sim,start,linkPath,dist,tot,pay,upCost,techOk,status,byId:()=>byId,ask:()=>cur,pick:i=>{const o=cur[2][i];cur=null;o[2]();if(!cur)nextQ()},bump:()=>ver++,popN,cam,expCost,uiAll};
 }

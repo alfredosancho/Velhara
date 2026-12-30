@@ -20,7 +20,7 @@ Y después, abrir <http://localhost:8000>.
 
 - **Logística:** todo viaja en carretas por las calles que trazas, o en barcaza entre puertos.
 - **Producción:** trece recursos encadenados, con rendimientos que dependen del terreno y los vecinos.
-- **Civilización:** 49 tecnologías, cinco etapas y una decisión de gobierno en cada salto.
+- **Civilización:** 56 tecnologías, seis etapas y una decisión de gobierno en cada salto.
 - **Energía:** turbinas, placas solares, geotermia y reactores que hay que refrigerar con agua. La que sobra acelera la industria.
 - **Expediciones:** la nave abre la niebla por donde pasa.
 - **Un planeta curvo:** nueve continentes, estaciones, tormentas y ruinas que cuentan qué pasó antes.
@@ -28,6 +28,7 @@ Y después, abrir <http://localhost:8000>.
 - **Ocio y salud:** siete lugares de ocio, cuyo efecto depende de la variedad que cada hogar tiene cerca; brotes que se contagian, clínicas y hospitales.
 - **Inteligencia artificial:** un núcleo que coordina la colonia, drones que reparan, defensas sin gente y un gestor que decide lo corriente. Con todo ello la colonia puede bastarse sola.
 - **Sistema planetario:** al alejar el mapa del todo aparecen otros cinco planetas, cada uno con su terreno, su vegetación y sus reglas. Desde el cosmódromo se lanzan satélites, suministros y naves colonia. Las colonias autónomas siguen vivas sin que nadie las mire y solo llaman por accidentes o ataques inesperados.
+- **Galaxia:** al alejar otra vez aparece una espiral con 31 estrellas más. El radiotelescopio las pone en el mapa, las sondas las visitan y las naves arca fundan colonias en sus 52 planetas. Hay yacimientos, otras civilizaciones y cinco ecos que llevan al centro.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
 - **Pantalla completa** en los navegadores que la permiten.
 
@@ -56,7 +57,9 @@ En `js/velhara.js`, los datos están al principio:
 - `PLN`: planetas, con su rendimiento por edificio, su paleta y los ajustes de su mapa. `SY` guarda las demás colonias y `goTo()` cambia de una a otra.
 - `INC`: imprevistos de una colonia autónoma. `selfOK()`: qué hace falta para serlo. `JOBS`: encargos del cosmódromo.
 - `health()` y `care()`: salud, brotes y ocio de cada hogar.
-- `sysFrame()`: la vista del sistema planetario.
+- `SDAT`: estrellas de la galaxia y lo que hay en cada una. `SIS` les da posición y `genPL()` genera sus planetas, siempre los mismos. No cambies el orden ni las semillas: las partidas guardadas usan esos números.
+- `GA`: lo explorado, común a todas las colonias. `galTick()` mueve las naves y el radiotelescopio.
+- `sysFrame()` y `galDraw()`: las vistas del sistema y de la galaxia.
 - `obra()`: animación de las construcciones.
 - `reactor()`: calor, parada automática y fusión del reactor. `SOL`: rendimiento de las placas en cada estación.
 
