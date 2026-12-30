@@ -554,7 +554,7 @@ const pickFile=()=>{const i=$('file');i.value='';i.click()};
 async function fileLoad(f){if(!f)return;if(f.size>8e6){fsay(FERR.formato,1);return}let q;try{q=JSON.parse(await f.text())}catch(e){fsay(FERR.formato,1);return}try{askLoad(q)}catch(e){fsay(FERR[e.message]||FERR.formato,1)}}
 /* enseña qué se va a cargar antes de sustituir la partida en curso */
 function askLoad(q){const o=clean(q);let w='';const d=q&&q.guardado?new Date(q.guardado):null;if(d&&!isNaN(d))w=` Guardada el ${d.toLocaleDateString('es-ES',{day:'numeric',month:'long'})} a las ${d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}.`;
-  const go=()=>{const prev=run?saveObj():null;try{start(0,o);step(.1);toast('Partida cargada')}catch(e){console.error(e);if(prev)start(0,prev);else{run=false;$('title').hidden=false}fsay('No se ha podido abrir la partida. La anterior sigue como estaba.',1)}};
+  const go=()=>{if(!run&&!LL&&!$('title').hidden){llegada('',go2);return}go2()},go2=()=>{const prev=run?saveObj():null;try{start(0,o);step(.1);toast('Partida cargada')}catch(e){console.error(e);if(prev)start(0,prev);else{run=false;$('title').hidden=false}fsay('No se ha podido abrir la partida. La anterior sigue como estaba.',1)}};
   if(!run&&!old){go();return}
   ask('¿Cargar esta partida?',`${PU[o.rz]?PU[o.rz].n+'. ':''}${ERA[o.era].n} en el año ${anio(o)}, con ${habs(o)} habitantes.${w} Sustituye a la que tienes guardada en este navegador.`,[['Cargar','',go],['Cancelar','La tuya sigue igual',()=>{}]])}
 function save(){if(!run||VI)return;/* de visita: la partida propia ya está guardada */try{localStorage.setItem(KEY,JSON.stringify(saveObj()))}catch(e){}}
@@ -1242,10 +1242,12 @@ atl.addEventListener('load',()=>{if(window.createImageBitmap)createImageBitmap(a
 /* láminas de los pueblos: se cargan solo cuando hacen falta. Al llegar, sus piezas ocupan el sitio de las comunes en AT; a[6] dice de qué lámina son */
 const AT0={...AT},LAM={};let mlR=[],atR=null;
 const encoge=s0=>{const l=[];let s=s0;for(let i=0;i<2;i++){const c=mk(Math.ceil(s.width/2),Math.ceil(s.height/2)),x=c.getContext('2d');x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(s,0,0,c.width,c.height);l.push(c);s=c}return l};
+/* la portada las va pidiendo para que al elegir pueblo ya estén en casa */
+const pideL=()=>{for(const r in PU)if((window.VELHARA_PIEZAS_DE||{})[r]&&!LAM[r])new Image().src=`assets/piezas-${r}.webp?v=`+JSON.stringify(window.VELHARA_PIEZAS_DE[r]).length};
 function sala(r){for(const k in AT)if(AT[k][6])delete AT[k];Object.assign(AT,AT0);atR=null;mlR=[];const I=(window.VELHARA_PIEZAS_DE||{})[r];if(!I)return;const L=LAM[r]||(LAM[r]={im:new Image()});
   const pon=()=>{if(rz_!==r)return;atR=L.bm||L.im;mlR=L.ml;for(const k in PB[r])for(const q of[k,k+'0',k+'1',k+'2',k+'3'])if(I[q])delete AT[q+'*'];for(const k in I)AT[k]=[...I[k],1];if(run)uiSheet(tab==='build'||tab==='menu'?undefined:true)};
   if(L.ok){pon();return}if(L.im.src)return;L.im.onload=()=>{L.ml=encoge(L.im);L.ok=1;pon();if(window.createImageBitmap)createImageBitmap(L.im).then(b=>{L.bm=b;if(rz_===r)atR=b},()=>{})};L.im.src=`assets/piezas-${r}.webp?v=`+JSON.stringify(I).length}
-const lam=a=>a[6]?atR:at_;
+const lam=a=>a[6]?atR:at_,lamOK=()=>atl.complete&&(!RZ||!(window.VELHARA_PIEZAS_DE||{})[rz_]||!!(LAM[rz_]&&LAM[rz_].ok));
 const put=(n,x,y,s=1,c=cx)=>{const a=AT[n];if(!a)return;const im=pk&&(a[6]?mlR:ml)[pk-1],q=im?.5**pk:1;c.drawImage(im||lam(a),a[0]*q,a[1]*q,a[2]*q,a[3]*q,x-a[4]*K*s,y-a[5]*K*s,a[2]*K*s,a[3]*K*s)};
 const nameOf=b=>!AT[b.t]&&!SIN_[b.t]?'almacen':b.t==='hogar'?(b.id%2&&AT['hogar'+b.lv+'b']?'hogar'+b.lv+'b':'hogar'+b.lv):b.t==='espira'?'espira'+(G.won?3:b.pr>.66?2:b.pr>.33?1:0):b.t;
 const SIN_={hogar:1,espira:1},nm=t=>!AT[t]&&!SIN_[t]&&!(B[t]&&B[t].road)?'almacen':t==='hogar'?'hogar0':t==='espira'?'espira3':t;
@@ -1510,7 +1512,7 @@ function draw(ts,dt){
     if(CU%60===0){const a=CH.map((c,k)=>c?[c.u||0,k]:0).filter(Boolean);let px=a.reduce((s,q)=>s+CH[q[1]].width**2,0);if(px>13e6){a.sort((p,q)=>p[0]-q[0]);for(const[u,k]of a){if(px<11e6||u>=CU-2)break;px-=CH[k].width**2;CH[k].width=0;CH[k]=null}}}}
   /* destellos del agua */
   if(!still&&!far&&cx===vx)for(let y=u0&~1;y<=u1;y+=2)for(let x=t0&~1;x<=t1;x+=2){const h=H[y*N+x];if(h.t||h.fog||h.v<.86)continue;const p=(t*.35+h.v*40)%1,a=Math.sin(p*Math.PI)*.5;cx.strokeStyle=`rgba(225,250,245,${a})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(h.x-6+p*5,h.y);cx.quadraticCurveTo(h.x-3+p*5,h.y-2,h.x+p*5,h.y);cx.quadraticCurveTo(h.x+3+p*5,h.y+2,h.x+6+p*5,h.y);cx.stroke()}
-  roadsDraw(t0/CF|0,t1/CF|0,u0/CF|0,u1/CF|0);
+  if(!(LL&&LL.hid))roadsDraw(t0/CF|0,t1/CF|0,u0/CF|0,u1/CF|0);
   if(over)for(let y=u0;y<=u1;y++)for(let x=t0;x<=t1;x++){const h=H[y*N+x];if(h.road&&!h.fog){if(cnt[h.i]>0){const c=cnt[h.i]/(h.road===2?4:2);rect(cx,c>1?'#d63a30b0':c>.6?'#ffc83ab0':'#1d7d4f90',h.x-TS/2+1,h.y-TS/2+1,TS-2,TS-2)}}}
   /* rejilla y casillas buenas al colocar */
   if(pl){for(let y=u0;y<=u1;y++)for(let x=t0;x<=t1;x++){const h=H[y*N+x];if(!h.fog&&good(pl,h))rect(cx,'rgba(255,255,255,.28)',h.x-TS/2+.4,h.y-TS/2+.4,TS-.8,TS-.8)}
@@ -1536,7 +1538,7 @@ function draw(ts,dt){
     for(const[p,h]of PRR[y]){if(h.gx<t0||h.gx>t1||h.fog||GT.has(h.i))continue;if(far&&p.n[0]==='m')continue;
       if(p.big){if(H[p.c].b)continue}else{if(h.road||h.b||(p.f===1&&h.t!==2))continue;const u=H[h.i-N],l=H[h.i-1],w=H[h.i+1];if(u&&(u.road||u.b&&p.f===1)||l&&l.b||w&&w.b)continue}
       put(p.k===3&&G.ne[p.j]<=0?'flor':p.n,p.x,p.y,p.s);if(p.k===3){if(G.ne[p.j]>0){lights.push([p.x,p.y-20,'nido*',p.x,p.y,70]);if(!still&&!far&&Math.random()<dt*2)parts.push({x:p.x,y:p.y-26,l:3,m:3,c:'#6a6070',r:3})}}else if(p.k===2){if(!still&&Math.random()<dt*1.200)parts.push({x:p.x,y:p.y-12,l:3,m:3,c:'#f4ecec',r:3});lights.push([p.x,p.y-12,'fumarola*',p.x,p.y,40])}else if(p.n==='ruina')lights.push([p.x,p.y-20,'ruina*',p.x,p.y,0]);else if((h.mena||p.f&&!far&&nd>.02)&&AT[p.n+'*'])lights.push([p.x,p.y,p.n+'*',p.x,p.y,0,p.s])}
-    for(const b of br[y]||[]){const c=ctr(b),n=nameOf(b),a=AT[n],q=boxT(b.t,b.i);if(b===sb)corners(q[0]-1,q[1]-1,q[2]+2,q[3]+2,'#fff');
+    for(const b of br[y]||[]){if(LL&&LL.hid&&b.t==='nave'||!lamOK())continue;const c=ctr(b),n=nameOf(b),a=AT[n],q=boxT(b.t,b.i);if(b===sb)corners(q[0]-1,q[1]-1,q[2]+2,q[3]+2,'#fff');
       if(b.bt){obra(b,n,c,q,t,far);continue}
       putB(b,n,c,q);if(b.brk){cx.globalAlpha=.42;rect(cx,'#2a2430',q[0]+1,q[1]+1,q[2]-2,q[3]-2);cx.globalAlpha=1;if(!still&&Math.random()<dt*2)parts.push({x:c.x+(Math.random()-.5)*q[2]*.5,y:c.y-8,l:2.600,m:2.600,c:'#4d4752',r:3})}else if(b.hp!==undefined){rect(cx,IN,c.x-11,q[1]+q[3]+1,22,3.500);rect(cx,'#ffc83a',c.x-10,q[1]+q[3]+2,20*clamp(b.hp/hpM(b),0,1),1.500)}
       if(b.t==='turbina')blades(c.x,c.y-43,still||b.brk?.4:t*2.200+b.id);
@@ -2182,26 +2184,47 @@ const hu=(location.hash.match(/^#u=([\w-]{60,400})$/)||[])[1];if(hu)try{history.
 function sim(s){acc+=s;mudo=!!VI;try{while(acc>=.1&&!cur){acc-=.1;step(.1);logistics()}}finally{mudo=false}if(cur)acc=0}
 function frame(ts){
   requestAnimationFrame(frame);
-  const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(FLO)return;
-  if(run&&G){if(!cur){{const q=VI&&NET.ps.get(VI.id);sim(dt*(VI?q&&q.st?q.st.sp:1:spd))}walkers(dt)}if(zt){cam.z+=(zt-cam.z)*Math.min(1,dt*2.4);if(Math.abs(zt-cam.z)<.01)zt=0;lim()}if(!SYv||SYv.dir<0||SYv.t<.05){draw(ts,dt);tune(dt)}if(SYv)sysFrame(ts,dt);ui+=dt;if(ui>.5){ui=0;uiTop();if(VI)visUi();if(NU&&NU.v==='casa'&&NET.ps.size)netUi();if(tab&&tab!=='menu'&&tab!=='build'&&!pt.size&&!hold)uiSheet(true)}sv+=dt;if(sv>15){sv=0;(window.requestIdleCallback||(f=>setTimeout(f,60)))(save,{timeout:2000})}}
+  const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(FLO)return;if(LL&&!llegaF(dt))return;
+  if(run&&G){if(!cur&&!LL){{const q=VI&&NET.ps.get(VI.id);sim(dt*(VI?q&&q.st?q.st.sp:1:spd))}walkers(dt)}if(zt){cam.z+=(zt-cam.z)*Math.min(1,dt*2.4);if(Math.abs(zt-cam.z)<.01)zt=0;lim()}if(!SYv||SYv.dir<0||SYv.t<.05){draw(ts,dt);tune(dt)}if(SYv)sysFrame(ts,dt);ui+=dt;if(ui>.5){ui=0;uiTop();if(VI)visUi();if(NU&&NU.v==='casa'&&NET.ps.size)netUi();if(tab&&tab!=='menu'&&tab!=='build'&&!pt.size&&!hold)uiSheet(true)}sv+=dt;if(sv>15){sv=0;(window.requestIdleCallback||(f=>setTimeout(f,60)))(save,{timeout:2000})}}
   }
 let hold=0;$('sheet').addEventListener('pointerdown',()=>hold=1);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>setTimeout(()=>hold=0,60));
+/* ---------- Portada y llegada ----------
+   js/inicio.js pinta la escena. LL existe mientras dura la bajada: la simulación espera y la interfaz está escondida.
+   hid: la nave todavía no ha tocado suelo, así que ni ella ni su camino se dibujan en el mapa. n: fotogramas del mapa ya pintados bajo las nubes */
+const VIN=window.VelharaInicio;let LL=null;
+const portadaFuera=()=>{$('title').hidden=true;document.body.classList.remove('por');if(VIN)VIN.oculta()};
+function portada(){document.body.classList.add('por');if(VIN)VIN.muestra().then(()=>setTimeout(pideL,400))}
+/* p: pueblo que aterriza, o '' para volver a una colonia que ya existe. go() prepara la partida */
+function llegada(p,go){if(LL)return;const e=$('pue'),q=[$('title'),e];LL={t:0,n:0,hid:!!p,op:0,z:0};document.body.classList.add('lleg');for(const o of q)o.classList.add('sale');const quita=()=>{for(const o of q){o.classList.remove('sale');o.hidden=true}e.innerHTML=''};
+  setTimeout(()=>{try{go()}catch(x){LL=null;document.body.classList.remove('lleg');quita();portadaFuera();throw x}
+    LL.z=cam.z;const nv=()=>G.bs.find(b=>b.t==='nave');
+    LL.ya=VIN&&VIN.baja({p,col:PL().col&&PL().col.sand?PL().col.sand.map(v=>v/255):undefined,abre(){if(LL)LL.op=1;document.body.classList.remove('por')},
+      des(){const b=nv(),c=ctr(b),o=toScr(c.x,c.y-9)||[W/2,Hh/2];return{x:o[0]+LX,y:o[1],e:80*cam.z*1.02}},
+      suelo(){if(!LL||!LL.hid)return;LL.hid=0;const b=nv(),[x,y,w,h]=boxT('nave',b.i);BN.set(b.id,performance.now());FX.push({k:'u',x,y,w,h,t:0,d:1.1,big:1});snd(68,1.3);setTimeout(()=>snd(rz_==='t'?330:520,.7),260)},
+      fin(){llegaFin()}});
+    if(!LL.ya){/* sin escena: un fundido */LL.hid=0;document.body.classList.add('fun');portadaFuera();requestAnimationFrame(()=>{llegaFin();setTimeout(()=>document.body.classList.remove('fun'),700)})}
+    setTimeout(quita,480)},p?70:40)}
+function llegaFin(){if(!LL)return;if(LL.z)cam.z=LL.z;LL=null;lim();document.body.classList.remove('lleg','por','eli');last=performance.now();uiAll();uiSheet();save()}
+/* devuelve si hay que pintar el mapa en este fotograma */
+function llegaF(dt){if(!LL.ya)return!LL.op;if(!LL.op){if(!VIN.nublado)return false;if(++LL.n>7&&lamOK())LL.ya();cam.z=Math.max(zm(),LL.z*.46);return true}LL.t+=dt;const k=clamp((LL.t-.25)/3.1,0,1);cam.z=Math.max(zm(),LL.z*(.46+.54*(ease(k)*.7+(1-(1-k)*(1-k))*.3)));return true}
+addEventListener('pointerdown',e=>{if(LL&&VIN&&VIN.bajando){e.preventDefault();e.stopPropagation();VIN.salta()}},true);
 /* ---------- Elegir pueblo ---------- */
 const pros=P=>`<ul class="pros">${P.si.map(t=>`<li class="y">${t}</li>`).join('')}${P.no.map(t=>`<li>${t}</li>`).join('')}</ul>`;
-function elige(fijo,luego){const e=$('pue');e.innerHTML=`<div class="in"><div class="hd"><h2>¿Quién llega al planeta?</h2>${fijo?'':'<button class="x" data-r="" aria-label="Cerrar">×</button>'}</div><p>Cada pueblo tiene sus edificios, sus tecnologías y su manera de vivir aquí. No se puede cambiar a mitad de partida.</p><div class="cols">${Object.keys(PU).map(r=>{const P=PU[r];return`<section><img src="assets/${r==='n'?'naiu':'torek'}.jpg${MIA?'?v='+MIA:''}" alt="" width="720" height="440"><div><h3>${P.n}</h3><p class="lema">${P.lema}</p><p>${P.x}</p>${pros(P)}<p class="note">Solo ellos tienen: ${P.esp[0].toLowerCase()+P.esp.slice(1)}.</p><button class="btn" data-r="${r}">Empezar con ${P.los}</button></div></section>`}).join('')}</div></div>`;e.hidden=false;e.scrollTop=0;
-  e.onclick=q=>{const b=q.target.closest('[data-r]');if(!b)return;e.hidden=true;e.innerHTML='';if(!b.dataset.r)return;rzN=b.dataset.r;start(newSeed());if(luego)luego()}}
+function elige(fijo,luego){const e=$('pue');portada();document.body.classList.add('eli');e.innerHTML=`<div class="in"><div class="hd"><h2>¿Quién llega al planeta?</h2>${fijo?'':'<button class="x" data-r="" aria-label="Cerrar">×</button>'}</div><p>Cada pueblo tiene sus edificios, sus tecnologías y su manera de vivir aquí. No se puede cambiar a mitad de partida.</p><div class="cols">${Object.keys(PU).map(r=>{const P=PU[r];return`<section><img src="assets/${r==='n'?'naiu':'torek'}.jpg${MIA?'?v='+MIA:''}" alt="" width="720" height="440"><div><h3>${P.n}</h3><p class="lema">${P.lema}</p><p>${P.x}</p>${pros(P)}<p class="note">Solo ellos tienen: ${P.esp[0].toLowerCase()+P.esp.slice(1)}.</p><button class="btn" data-r="${r}">Empezar con ${P.los}</button></div></section>`}).join('')}</div></div>`;e.hidden=false;e.scrollTop=0;
+  e.onclick=q=>{const b=q.target.closest('[data-r]');if(!b)return;if(!b.dataset.r){e.hidden=true;e.innerHTML='';document.body.classList.remove('eli');if(run)portadaFuera();return}const r=b.dataset.r;for(const o of e.querySelectorAll('button'))o.disabled=true;b.textContent='Rumbo al planeta';llegada(r,()=>{rzN=r;start(newSeed());if(luego)luego()})}}
 let rzN='n';/* pueblo de la próxima partida nueva */
 const newSeed=()=>Math.floor(Math.random()*1e9)+1;
-function start(sd,o,x){pueblo(o?o.rz||'':x?x.rz:rzN);if(o){if(!x){SY=o.sy||{};GA={...nGA(),...o.ga}}}else if(!x){SY={};GA=nGA()}LZ.length=0;DR.clear();crT=0;run=true;PSN.fill(0);PSL.fill(0);rc=null;qz=[];cur=null;$('modal').hidden=true;$('title').hidden=true;pl=null;tab='';sel=-1;parts=[];cnt=new Int16Array(H.length);cntT=[];FX=[];MT.clear();BN.clear();foe=null;SRk='';cam.z=Math.min(W,Hh)<700?1.35:1.650;walk=[];if(o)loadObj(o);else newGame(sd,x);uiAll();uiSheet();save();if(GA.fu)setTimeout(()=>{if(run&&GA.fu)fundar()},900)}
+function start(sd,o,x){pueblo(o?o.rz||'':x?x.rz:rzN);if(o){if(!x){SY=o.sy||{};GA={...nGA(),...o.ga}}}else if(!x){SY={};GA=nGA()}LZ.length=0;DR.clear();crT=0;run=true;PSN.fill(0);PSL.fill(0);rc=null;qz=[];cur=null;$('modal').hidden=true;if(!LL)portadaFuera();pl=null;tab='';sel=-1;parts=[];cnt=new Int16Array(H.length);cntT=[];FX=[];MT.clear();BN.clear();foe=null;SRk='';cam.z=Math.min(W,Hh)<700?1.35:1.650;walk=[];if(o)loadObj(o);else newGame(sd,x);uiAll();uiSheet();save();if(GA.fu)setTimeout(()=>{if(run&&GA.fu)fundar()},900)}
 try{if(localStorage.getItem('velhara-plano')){globe.on=false;globe.c.hidden=true}}catch(e){}
 let old=null;try{old=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
 let v1=0;try{v1=!old&&localStorage.getItem('velhara-1')}catch(e){}
 if(v1)$('nota').hidden=false;
-if(old&&old.bs){$('cont').hidden=false;$('new').classList.add('alt');$('new').textContent='Nueva colonia'}
+if(old&&old.bs){$('cont').hidden=false;$('new').classList.add('alt');$('new').textContent='Nueva colonia';try{$('cont').querySelector('span').textContent=`${PU[old.rz]?PU[old.rz].n+', a':'A'}ño ${anio(old)}, ${habs(old)} habitantes`}catch(e){}}
 $('openf').onclick=pickFile;$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';fileLoad(f)};
 addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();fileLoad(e.dataTransfer?.files[0])});
-$('cont').onclick=()=>start(0,old);$('new').onclick=()=>elige();
+$('cont').onclick=()=>llegada('',()=>start(0,old));$('new').onclick=()=>elige();
 const hot=window.claude?.hot;
+if(!run)portada();
 const boot=d=>{if(d&&d.g&&d.g.v>=2)start(0,d.g);if(hu){if(!run&&old&&old.bs)start(0,old);if(run)netOpen(hu);else elige(0,()=>netOpen(hu))}requestAnimationFrame(frame)};
 /* ---------- Versión nueva ----------
    El navegador puede guardar la página unos minutos. Se mira si hay otra publicada: en la portada se carga sola; en partida, se avisa. */

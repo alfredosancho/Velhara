@@ -78,13 +78,17 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 #place .btn{padding:8px 14px}
 #nver{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom));z-index:8;display:flex;gap:4px;background:#fff;border-radius:12px;padding:6px;width:max-content;max-width:94vw}#nver[hidden]{display:none}
 /* elegir pueblo */
-#pue{position:fixed;inset:0;z-index:10;background:var(--ink);overflow:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}#pue[hidden]{display:none}
+#pue{position:fixed;inset:0;z-index:10;background:#0a2433b8;overflow:auto;padding:14px 12px calc(20px + env(safe-area-inset-bottom))}#pue[hidden]{display:none}
 #pue .in{max-width:940px;margin:auto}#pue .in>.hd h2,#pue .in>p{color:#fff}#pue .in>p{opacity:.85;margin-bottom:12px}#pue .x{color:#fff}
 #pue .cols{display:grid;gap:12px}#pue section{background:#fff;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}#pue img{display:block;width:100%;height:auto;background:#24505a}#pue section>div{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
 #pue h3{font:400 24px/1.1 'Dela Gothic One',system-ui,sans-serif}#pue .lema{font-weight:800;margin:4px 0 6px}#pue .btn{width:100%;margin-top:auto}#pue .note{margin:10px 0 12px}
 .pros{list-style:none;margin:10px 0 0;padding:0;font-size:15px;line-height:1.35}.pros li{padding:3px 0 3px 24px;position:relative}.pros li:before{content:'−';position:absolute;left:4px;font-weight:800;color:var(--soft)}.pros .y:before{content:'+';color:#1d7d4f}
 @media(max-height:540px){#pue img{height:42vh;object-fit:cover;object-position:50% 60%}}
 @media(min-width:700px){#pue .cols{grid-template-columns:1fr 1fr}}
+/* el botón, siempre a la vista */
+#pue section>div>*{order:2}#pue section>div>h3,#pue section>div>.lema{order:0}#pue section>div>.btn{order:1;margin:4px 0 12px}#pue section>div>.note{margin-bottom:0}
+/* en el móvil, los dos pueblos lado a lado y el botón a la vista */
+@media(max-width:699px){#pue .cols{grid-auto-flow:column;grid-auto-columns:87%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 4px;scrollbar-width:none}#pue .cols::-webkit-scrollbar{display:none}#pue section{scroll-snap-align:center}}
 /* varios jugadores */
 #net{position:fixed;inset:0;background:#0d3640cc;z-index:9;display:flex;padding:12px;overflow:auto}#net[hidden],#vis[hidden]{display:none}
 #net>div{margin:auto;background:#fff;border-radius:14px;padding:18px;max-width:440px;width:100%}#net label{display:block;font-weight:600}#net input{display:block;width:100%;margin-top:5px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
@@ -113,11 +117,25 @@ textarea{width:100%;height:80px;font:16px monospace;border:2px solid var(--line)
 @media (min-width:700px) and (min-aspect-ratio:1/1){#sysp{right:auto;top:0;width:min(400px,42vw);max-height:none;border-radius:0 14px 14px 0}}
 @media(min-width:800px){#sheet{right:auto;width:430px;max-height:calc(100vh - 140px);border-radius:0 14px 0 0}#place{left:50%;right:auto;transform:translateX(-50%);width:560px}}
 
-#title{position:fixed;inset:0;z-index:8;background:var(--sea);color:#fff;display:flex;flex-direction:column;overflow:auto}
-#title img{position:absolute;inset:0;width:100%;height:calc(100% - 150px);object-fit:cover;object-position:50% 20%}
-#title .w{position:relative;margin-top:auto;background:#fff;color:var(--ink);padding:20px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center}
-#title h1{position:relative;font:400 clamp(46px,14vw,120px)/1 "Dela Gothic One",sans-serif;padding:26px 20px 0;text-align:center}
-#title p{max-width:46ch}#title .acts{margin:0;width:100%;max-width:420px}
+/* Portada */
+#inw{position:fixed;inset:0;z-index:7;pointer-events:none}.por #inw,.lleg #inw{pointer-events:auto}.por #inw{background:#0b2433}
+#ini{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#ini[hidden]{display:none}
+.inifija.por #inw{background:#0b2433 url(../assets/portada.jpg) 60% 100%/cover}
+#title{position:fixed;inset:0;z-index:8;color:#fff;display:flex;flex-direction:column;justify-content:space-between;overflow:auto;padding:calc(26px + env(safe-area-inset-top)) calc(22px + env(safe-area-inset-right)) calc(26px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));background:linear-gradient(to top,#071a28e6,#071a2899 22%,#071a2800 46%)}
+#title h1{font:400 clamp(50px,16.4vw,132px)/.95 "Dela Gothic One",sans-serif;letter-spacing:-.01em;text-shadow:0 2px 30px #06182688}
+#title .w{display:grid;gap:14px;width:100%;max-width:420px}#title .lem{font-size:18px;line-height:1.4;max-width:30ch;text-wrap:balance;text-shadow:0 1px 14px #061826}
+#title .acts{display:grid;gap:9px;margin:0}#title .btn{width:100%;min-height:54px;font-size:17px;border-radius:12px}#title .btn.alt{background:#ffffff24;color:#fff}
+#title #cont span{display:block;font-weight:600;font-size:14px;line-height:1.2;opacity:.9}
+#title #nota{font-size:14px;opacity:.85}#title #ferr{background:#fff;color:var(--coral);border-radius:10px;padding:10px 14px;font-weight:600}#title #ferr[hidden],#title #nota[hidden],#title #cont[hidden]{display:none}
+#title,#pue{transition:opacity .42s ease}#title.sale,#pue.sale{opacity:0;pointer-events:none}
+@media (min-width:700px),(orientation:landscape){#title{background:linear-gradient(to right,#071a28d0,#071a2800 56%)}#title h1{font-size:clamp(44px,9.4vw,136px)}}
+@media (min-width:700px) and (orientation:portrait){#title{background:linear-gradient(to top,#071a28e6,#071a2800 44%)}#title h1{font-size:15vw}}
+#salta{position:absolute;left:0;right:0;bottom:calc(26px + env(safe-area-inset-bottom));text-align:center;color:#fff;font-weight:600;font-size:15px;opacity:0;text-shadow:0 1px 10px #061826}@keyframes salta{0%,100%{opacity:0}25%,75%{opacity:.85}}.lleg.por #salta{animation:salta 1.7s .6s both}
+.eli #title{opacity:0;pointer-events:none;transition:opacity .2s}#title.sale,#pue.sale{opacity:0}
+/* llegada: la interfaz espera fuera y entra cuando la nave ya está en el suelo */
+#top,#bar,#mb,#goal,#alarm,#toasts{transition:transform .65s cubic-bezier(.2,.8,.25,1),opacity .4s}
+.lleg #top{transform:translateY(-110%)}.lleg #bar{transform:translateY(110%)}.lleg #mb{transform:translateX(140%)}.lleg #goal,.lleg #alarm,.lleg #toasts{opacity:0}
+@keyframes funde{from{opacity:1}to{opacity:0}}.fun #inw::after{content:"";position:absolute;inset:0;background:#dfeef0;animation:funde .7s ease forwards}
 
 /* Flota */
 #flb[hidden]{display:none!important}#flb.on{background:var(--sun)!important}
@@ -151,7 +169,6 @@ textarea{width:100%;height:80px;font:16px monospace;border:2px solid var(--line)
 #alarm{right:calc(62px + env(safe-area-inset-right));top:9px;max-width:158px;font-size:14px;line-height:1.2}
 #place{left:calc(var(--lx) + 8px);right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-width:460px;transform:none;margin:0 auto;font-size:14px;padding:8px 10px}
 #modal{padding:10px calc(12px + env(safe-area-inset-right)) 10px calc(12px + env(safe-area-inset-left))}#modal>div{max-width:560px;padding:16px 18px;gap:9px}
-#title{flex-direction:row}#title img{width:calc(100% - var(--tw));height:100%;object-position:50% 38%}
-#title{--tw:clamp(290px,42vw,380px)}#title h1{position:absolute;left:0;top:0;width:calc(100% - var(--tw));font-size:clamp(34px,8.4vw,84px);padding:14px 10px 0}
-#title .w{margin:0 0 0 auto;width:var(--tw);min-height:100%;align-content:center;padding:16px calc(18px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) 18px;gap:10px}#title p{font-size:15px}
+#title{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(14px + env(safe-area-inset-bottom))}#title .w{max-width:330px;gap:9px}#title .btn{min-height:44px;font-size:16px}#title .acts{gap:7px}#title .lem{font-size:15px}
+.lleg #top,.lleg #bar,.lleg #clock{transform:translateX(-180%)}
 }

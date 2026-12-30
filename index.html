@@ -4,7 +4,7 @@
 <meta name="claude:search" content="Velhara es un juego de estrategia y logística en español: fundas una colonia en un planeta de coral y niebla, trazas caminos, encadenas producción, investigas y eliges qué civilización quieres ser. Mapa de casillas cuadradas con edificios y paisaje modelados en 3D, estaciones, tormentas, ruinas, ocio, hospitales, inteligencia artificial y otros planetas que colonizar. Constructor de ciudades, colony sim, city builder.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/velhara.css?v=18">
+<link rel="stylesheet" href="css/velhara.css?v=19">
 <link rel="icon" href="assets/icono-192.png">
 <link rel="apple-touch-icon" href="assets/icono-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -44,19 +44,20 @@
 <div id="flo" hidden></div>
 <input type="file" id="file" accept=".json,application/json" hidden aria-label="Archivo de partida">
 
+<div id="inw"><canvas id="ini" hidden aria-hidden="true"></canvas><span id="salta">Toca para saltar</span></div>
 <div id="title">
-<img src="assets/portada.jpg" alt="La nave de la colonia posada en un pequeño planeta de coral">
 <h1>Velhara</h1>
-<div class="w"><p>Una nave que ya no volverá a despegar y un planeta que parece dormido. Elige qué pueblo llega, traza caminos, produce, aprende y decide qué civilización crece aquí.</p>
-<p id="nota" hidden style="font-size:14px;color:var(--soft)">La colonia de la primera versión, la de casillas hexagonales, no se puede continuar aquí.</p>
-<div class="acts"><button class="btn" id="cont" hidden>Continuar</button><button class="btn" id="new">Fundar la colonia</button><button class="btn alt" id="openf">Cargar partida desde un archivo</button></div>
-<p id="ferr" role="alert" hidden class="warn"></p></div>
+<div class="w"><p class="lem">Un planeta de coral que parece dormido. Una nave que solo puede aterrizar una vez.</p>
+<div class="acts"><button class="btn" id="cont" hidden>Continuar<span></span></button><button class="btn" id="new">Fundar la colonia</button><button class="btn alt" id="openf">Cargar partida</button></div>
+<p id="nota" hidden>La colonia de la primera versión, la de casillas hexagonales, no se puede continuar aquí.</p>
+<p id="ferr" role="alert" hidden></p></div>
 </div>
 
-<script src="js/piezas.js?v=18"></script>
-<script src="js/piezas-n.js?v=18"></script>
-<script src="js/piezas-t.js?v=18"></script>
-<script src="js/pueblos.js?v=18"></script>
-<script src="js/red.js?v=18"></script>
-<script src="js/velhara.js?v=18"></script>
+<script src="js/piezas.js?v=19"></script>
+<script src="js/piezas-n.js?v=19"></script>
+<script src="js/piezas-t.js?v=19"></script>
+<script src="js/pueblos.js?v=19"></script>
+<script src="js/red.js?v=19"></script>
+<script src="js/inicio.js?v=19"></script>
+<script src="js/velhara.js?v=19"></script>
 </body></html>

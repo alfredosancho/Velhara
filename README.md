@@ -44,12 +44,14 @@ Y después, abrir <http://localhost:8000>.
 | `js/velhara.js` | El juego: datos, mundo, reglas, dibujo e interfaz, por secciones |
 | `js/pueblos.js` | Los dos pueblos: qué cambia en edificios, tecnologías, recursos y textos |
 | `js/piezas-n.js`, `js/piezas-t.js` | Posición de las piezas de cada pueblo (generado) |
+| `js/inicio.js` | Portada viva y llegada al planeta (WebGL) |
 | `js/red.js` | Conexión entre aparatos (WebRTC sin servidores) y códigos QR |
 | `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
 | `flota/` | Las travesías: Flota Errante con las naves de cada pueblo (ver abajo) |
 | `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
 | `assets/` | Piezas, portada e iconos |
 | `herramientas/piezas/` | Modelos 3D y su conversión a imágenes |
+| `herramientas/portada/` | Mapas del planeta de la portada |
 | `herramientas/flota/` | Modelos 3D de las naves y su conversión |
 | `pruebas/partida.py` | Prueba automática básica |
 
@@ -79,6 +81,15 @@ El mundo mide 184×184 casillas de paisaje. Las partidas de versiones anteriores
 Si cambia el formato de guardado, hay que subir `v` en `newGame`, convertir las partidas antiguas en `loadObj` y revisar `clean`, que filtra los archivos que se cargan.
 
 Al publicar cambios, sube el número `?v=` de todos los archivos en `index.html` para que ningún navegador mezcle versiones.
+
+## La portada y la llegada
+
+`js/inicio.js` pinta el planeta, las naves y las nubes en un lienzo aparte. Al empezar, `llegada()` prepara la partida debajo, `VelharaInicio.baja()` hace el descenso y avisa cuando la nave toca suelo. Mientras dura, `LL` tiene la simulación parada y la nave del mapa escondida. Un toque la salta. Sin WebGL, o si el sistema pide menos movimiento, hay un fundido.
+
+```bash
+python3 herramientas/portada/planeta.py   # suelo, relieve, nubes y ruido, en assets/portada/
+python3 herramientas/portada/foto.py      # assets/portada.jpg
+```
 
 ## La flota
 
