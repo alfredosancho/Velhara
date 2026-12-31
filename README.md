@@ -31,7 +31,7 @@ Y después, abrir <http://localhost:8000>.
 - **Sistema planetario:** al alejar el mapa del todo aparecen otros cinco planetas, cada uno con su terreno, su vegetación y sus reglas. Desde el cosmódromo se lanzan satélites, suministros y naves colonia. Las colonias autónomas siguen vivas sin que nadie las mire y solo llaman por accidentes o ataques inesperados.
 - **Galaxia:** al alejar otra vez aparece una espiral con 31 estrellas más. El radiotelescopio las pone en el mapa, las sondas las visitan y las naves arca fundan colonias en sus 52 planetas. Hay yacimientos, otras civilizaciones y cinco ecos que llevan al centro.
 - **Flota y travesías:** con el astillero de guerra, el cosmódromo monta naves de combate. Con ellas se sale a buscar a la Cosechadora, la nave madre del Enjambre, en otro juego dentro de este: mapas con patrullas, tiendas y facciones, y combates en tiempo real con pausa. Las naves que vuelven conservan piezas y veteranía, traen recursos, y un convoy que llegue entero funda una colonia en otra estrella.
-- **Varios jugadores:** hasta cuatro en la misma wifi, cada uno con su colonia. Se conectan leyendo un código QR, sin servidores. Los planetas de los demás aparecen en el sistema: se pueden visitar en directo, enviar recursos o drones de refuerzo y compartir el mapa de estrellas.
+- **Varios jugadores:** hasta cuatro, cada uno con su colonia. Quien invita pasa un código de seis letras (o el enlace, o el QR) y los demás entran con eso. Los planetas de los demás aparecen en el sistema: se pueden visitar en directo, enviar recursos o drones de refuerzo y compartir el mapa de estrellas.
 - **Partidas:** guardado automático en el navegador y en archivos `.json`.
 - **Pantalla completa** en los navegadores que la permiten.
 
@@ -45,7 +45,7 @@ Y después, abrir <http://localhost:8000>.
 | `js/pueblos.js` | Los dos pueblos: qué cambia en edificios, tecnologías, recursos y textos |
 | `js/piezas-n.js`, `js/piezas-t.js` | Posición de las piezas de cada pueblo (generado) |
 | `js/inicio.js` | Portada viva y llegada al planeta (WebGL) |
-| `js/red.js` | Conexión entre aparatos (WebRTC sin servidores) y códigos QR |
+| `js/red.js` | Conexión entre aparatos con un código, y códigos QR |
 | `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
 | `flota/` | Las travesías: Flota Errante con las naves de cada pueblo (ver abajo) |
 | `js/piezas.js` | Posición de cada pieza en la imagen (generado) |
@@ -92,6 +92,12 @@ python3 herramientas/portada/planeta.py   # suelo, relieve, nubes y ruido, en as
 python3 herramientas/portada/naves.py     # las dos naves en vuelo y su tren de aterrizaje
 python3 herramientas/portada/foto.py      # assets/portada.jpg
 ```
+
+## Varios jugadores
+
+`js/red.js` no sabe nada del juego. `sala()` saca del código una clave y un canal. Los aparatos se presentan por servidores públicos de mensajes (MQTT, la lista está en `CASAS`) y después se hablan directamente con WebRTC. Si en unos segundos no lo consiguen, los mensajes siguen por el servidor. Todo lo que pasa por ahí va cifrado con la clave del código. Si alguien se cae, vuelve a buscar la partida solo.
+
+Los servidores son de uso público y sin garantías: hay cuatro para que baste con que funcione uno. Sin internet quedan los dos códigos QR de antes.
 
 ## La flota
 

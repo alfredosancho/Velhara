@@ -91,6 +91,8 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 @media(max-width:699px){#pue .cols{grid-auto-flow:column;grid-auto-columns:87%;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -12px;padding:0 12px 4px;scrollbar-width:none}#pue .cols::-webkit-scrollbar{display:none}#pue section{scroll-snap-align:center}}
 /* varios jugadores */
 #net{position:fixed;inset:0;background:#0d3640cc;z-index:9;display:flex;padding:12px;overflow:auto}#net[hidden],#vis[hidden]{display:none}
+#net .qr{margin-top:-6px}#net .qr.mini{width:150px}
+#net .cod{font:800 40px/1.1 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-align:center;color:var(--ink);padding:14px 0 12px;user-select:text;-webkit-user-select:text}#net .ent{display:flex;gap:8px;margin-top:8px}#net .ent input{margin:0;flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em;font-weight:700}#net .ent input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
 #net>div{margin:auto;background:#fff;border-radius:14px;padding:18px;max-width:440px;width:100%}#net label{display:block;font-weight:600}#net input{display:block;width:100%;margin-top:5px;font:16px Figtree,system-ui,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:8px;color:var(--ink);background:#fff;user-select:text;-webkit-user-select:text}
 .qr{display:block;width:min(100%,58vh,340px);margin:10px auto 0;image-rendering:pixelated}.vd{margin-top:10px;border-radius:10px;overflow:hidden;background:#0d3640;aspect-ratio:4/3;max-height:46vh;width:100%}.vd video{width:100%;height:100%;object-fit:cover;display:block}.esp{padding:26px 0;text-align:center}
 .gfs{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-top:8px}.gfs .btn{font-size:14px;padding:6px 8px}
