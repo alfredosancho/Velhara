@@ -67,9 +67,9 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 /* listas de requisitos: marca verde si se cumple */
 .chk{display:grid;gap:8px;font-size:15px}.chk div{position:relative;padding-left:26px;line-height:1.3}.chk div::before{content:"";position:absolute;left:1px;top:2px;width:12px;height:12px;border:2px solid #9db4b8;border-radius:50%}.chk .y::before{background:var(--ok);border-color:var(--ok)}.chk .y::after{content:"";position:absolute;left:6px;top:5px;width:4px;height:7px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg)}.chk b{font-weight:600}.chk span{display:block;color:var(--soft);font-size:14px}
 /* sistema planetario */
-#sys{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:6;display:block}#sys[hidden],#sysl[hidden],#sysp[hidden]{display:none}
+#sy3{position:fixed;inset:0;width:100%;height:100%;z-index:6;display:block;pointer-events:none;background:#06121f}#sys{position:fixed;inset:0;width:100%;height:100%;touch-action:none;z-index:6;display:block}#sy3[hidden],#sys[hidden],#sysl[hidden],#sysp[hidden]{display:none}
 #sysl{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}#sysl button{touch-action:none;position:absolute;left:0;top:0;pointer-events:auto;color:#fff;min-height:44px;padding:0;text-align:center;line-height:1.2;white-space:nowrap}#sysl [data-s=l]{text-align:left}#sysl [data-s=r]{text-align:right}
-#sysl b{display:block;font:400 16px/1.2 "Dela Gothic One",sans-serif}#sysl span{font-size:13px;font-weight:600;color:#b9d3d6}#sysl .jug b{color:#ffe0ea}#sysl .jug span{color:#fff}#sysl .g{min-height:32px;text-shadow:0 0 5px #040d18,0 1px 2px #040d18}#sysl .g b{font-size:13px}#sysl .g span{font-size:12px}#sysl .g[hidden]{display:none}#sysl .on b{color:var(--sun)}#sysl .al span{color:#ffb3a6}
+#sysl b{display:block;font:400 16px/1.2 "Dela Gothic One",sans-serif}#sysl span{font-size:13px;font-weight:600;color:#b9d3d6}#sysl .jug b{color:#ffe0ea}#sysl .jug span{color:#fff}#sysl .g{min-height:32px;text-shadow:0 0 5px #040d18,0 1px 2px #040d18}#sysl .g b{font-size:13px}#sysl .g span{font-size:12px}#sysl .g[hidden]{display:none}#sysl .d3 b{font-size:14px}#sysl .d3{text-shadow:0 0 6px #04101c,0 1px 3px #04101c}#sysl .fl b{color:#ffc83a}#sysl .on b{color:var(--sun)}#sysl .al span{color:#ffb3a6}
 #sysp{position:fixed;left:0;right:0;bottom:0;max-height:47vh;overflow:auto;background:#fff;z-index:6;padding:14px 14px calc(16px + env(safe-area-inset-bottom));border-radius:14px 14px 0 0;overscroll-behavior:contain}
 #sysp .bs{display:flex;gap:6px}#sysp .hd .btn{min-height:44px;padding:6px 12px;font-size:15px}.tr{margin:10px 0 0;padding-left:19px;font-size:15px;display:grid;gap:2px}
 .op{text-align:left;border:2px solid var(--line);border-radius:10px;padding:9px 13px;min-height:48px;width:100%;background:#fff}.op b{display:block}.op span{color:var(--soft);font-size:14px}.ops{display:grid;gap:7px;margin-top:9px}
@@ -105,6 +105,8 @@ svg.i{width:18px;height:18px;flex:none;vertical-align:-4px}
 summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}summary::before{content:'+';width:20px;font-size:20px}details[open] summary::before{content:'−'}
 textarea{width:100%;height:80px;font:16px monospace;border:2px solid var(--line);border-radius:8px;user-select:text;-webkit-user-select:text}
 /* Todo salvo el móvil en horizontal: la gente, el saber, el ánimo y la energía arriba, junto al reloj; debajo, todos los recursos a la vista y sin desplazar */
+/* con el botón de la flota a la vista, el aviso baja un puesto */
+@media (orientation:portrait),(min-height:541px){#mb:has(#flb:not([hidden]))~#alarm{top:calc(var(--th,66px) + 220px)}}
 @media (orientation:portrait),(min-height:541px){#top{display:block}
 #res{display:block;overflow:visible;padding:0}
 #gen{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 6px;margin-right:104px}

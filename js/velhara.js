@@ -1882,9 +1882,9 @@ function flZarpa(o){if(o)flS={on:new Set(),conv:false,len:3,df:'n',...o};if(GA.t
 const flE=()=>$('flo');
 function flAbre(){if(FLO||!GA.tr||VI)return;const f=document.createElement('iframe');f.title='Flota';f.setAttribute('allow','fullscreen');f.src='flota/index.html'+(MIA?'?v='+MIA:'');FLO={f,fin:0};flE().replaceChildren(f);flE().hidden=false;pt.clear();tab='';uiSheet();
   /* si el marco no contesta (sin conexión, o una página que no los permite), se vuelve a la colonia */const F=FLO;setTimeout(()=>{if(FLO===F&&!F.ok){flCierra();toast('No se ha podido abrir la travesía. La flota espera: prueba otra vez en un momento',1)}},15000)}
-function flCierra(){if(!FLO)return;const q=FLO.fin;FLO=null;flE().replaceChildren();flE().hidden=true;last=performance.now();clearTimeout(flT);save();uiAll();if(q)flCuenta(q)}
+function flCierra(){if(!FLO)return;const q=FLO.fin;FLO=null;flE().replaceChildren();flE().hidden=true;if(SYv&&e3()){SYv.fz=0;SYv.mz=2.7}last=performance.now();clearTimeout(flT);save();uiAll();if(q)flCuenta(q)}
 addEventListener('message',e=>{if(!FLO||e.source!==FLO.f.contentWindow||location.origin!=='null'&&e.origin!==location.origin)return;const m=e.data;if(!m||m.de!=='flota')return;const t=GA.tr;
-  if(m.t==='lista'){FLO.ok=1;if(t)FLO.f.contentWindow.postMessage({de:'velhara',t:'ir',tr:{...t,pu:flP()}},location.origin==='null'?'*':location.origin)}
+  if(m.t==='lista'){FLO.ok=1;if(t)FLO.f.contentWindow.postMessage({de:'velhara',t:'ir',tr:{...t,pu:flP(),gal:[SIS[0].x,SIS[0].y,...FL3]}},location.origin==='null'?'*':location.origin)}
   else if(m.t==='volver')flCierra();
   else if(t&&m.id===t.id){if(m.t==='estado'&&typeof m.sv==='string'&&m.sv.length<4e5){t.sv=m.sv;t.se=clamp(m.se|0,0,t.len);t.n=clamp(m.n|0,0,12);clearTimeout(flT);flT=setTimeout(save,1200)}else if(m.t==='fin'&&!FLO.fin)FLO.fin=flFin(m)}});
 /* se acabó la travesía. m: win, ret (dieron la vuelta), naves que vuelven, conv, se, sc. Devuelve lo que hay que contar */
@@ -1965,22 +1965,23 @@ let syBg=null;function sysBg(w,h){const s=Math.min(1,900/Math.max(w,h)),a=Math.c
   for(let y=0;y<b;y++)for(let X=0;X<a;X++){const u=X*.55,v=y*.55,n=nb(u,v)*.7+nb(u*2.3+50,v*2.3+20)*.3,m=nb(u*.6+200,v*.6+90),k=clamp((n-.5)*2.6,0,1),q=clamp((m-.5)*3,0,1),i=(y*a+X)*4;D[i]=6+k*(18+q*44);D[i+1]=22+k*(44-q*22);D[i+2]=36+k*(48+q*28);D[i+3]=255}x.putImageData(im,0,0);
   let r=99;const R_=()=>(r=(r*16807)%2147483647)/2147483647;for(let i=0;i<a*b/900;i++){const z=R_();x.globalAlpha=.25+R_()*.75;el(x,z>.9?'#ffe1b0':z>.8?'#b9dcff':'#fff',R_()*a,R_()*b,z>.96?1.3:.35+z*.5)}x.globalAlpha=1;return c}
 /* dónde va todo: en vertical la estrella queda arriba y los planetas bajan en zigzag; en horizontal, de izquierda a derecha */
-function sysLay(t){const w=innerWidth,h=innerHeight,pn=$('sysp'),P=pn.getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches,l=[],O=plOf(SYv?SYv.sy:0),m=Math.max(4,O.length),mk_=Math.min(1,6.6/m),o0=(m-O.length)/2;
+function sysLay(t){if(e3()&&SYv&&SYv.L)return SYv.L;const w=innerWidth,h=innerHeight,pn=$('sysp'),P=pn.getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches,l=[],O=plOf(SYv?SYv.sy:0),m=Math.max(4,O.length),mk_=Math.min(1,6.6/m),o0=(m-O.length)/2;
   if(port){const B_=h-P.height-14,T0=84,S=clamp((B_-T0)/520,.55,1.5)*Math.min(1.25,w/390);O.forEach((p,k)=>{l[p]=[w*(k%2?.70:.30)+Math.sin(t*.07+k*1.9)*w*.02,T0+(B_-T0)*(k+o0+.42)/m,PLN[p].r*S*mk_,k%2?-1:1]});return{l,s:[w*.5,-26,Math.min(96,w*.2)],port}}
   const x0=P.right,S=clamp((w-x0)/760,.7,1.7)*clamp(h/420,.8,1.35);O.forEach((p,k)=>{l[p]=[x0+112*Math.min(1,S)+(w-x0-150*Math.min(1,S))*(k+o0+.35)/m,h*(k%2?.68:.30)+Math.sin(t*.07+k*1.9)*h*.015,PLN[p].r*S*1.12*mk_,0]});return{l,s:[x0-42,h*.5,Math.min(100,h*.24)],port}}
 const ease=t=>t*t*(3-2*t);
-function openSys(p,fl){if(!run||SYv||VI||still_())return;pl=null;ghost=-1;tab='';sel=-1;uiSheet();uiPlace();let cap=null;
-  if(round_()){draw(last,0);const r=globe.R*dpr,n=Math.ceil(r*2);cap=mk(n,n);const x=cap.getContext('2d');x.beginPath();x.arc(r,r,r,0,7);x.clip();x.drawImage(globe.c,W/2*dpr-r,Hh/2*dpr-r,n,n,0,0,n,n)}
-  const hs=sidOf(p??G.pid);SYv={dir:1,t:0,sy:hs,g:0,gd:0,gs:hs,cx:0,cy:0,z:3,sel:p??G.pid,f:hs===sidOf(G.pid)?G.pid:-1,cap,fl:fl||null,h:''};document.body.classList.add('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=false;sysUi(1);snd(240,.35);}
+function openSys(p,fl){if(!run||SYv||VI||still_())return;if(E3)E3.abre();pl=null;ghost=-1;tab='';sel=-1;uiSheet();uiPlace();let cap=null;
+  if(round_()&&!(e3()&&cam.z>zm()*1.06)){draw(last,0);const r=globe.R*dpr,n=Math.ceil(r*2);cap=mk(n,n);const x=cap.getContext('2d');x.beginPath();x.arc(r,r,r,0,7);x.clip();x.drawImage(globe.c,W/2*dpr-r,Hh/2*dpr-r,n,n,0,0,n,n)}
+  const hs=sidOf(p??G.pid);SYv={dir:1,t:0,sy:hs,g:0,gd:0,gs:hs,cx:0,cy:0,z:3,sel:p??G.pid,f:hs===sidOf(G.pid)?G.pid:-1,cap,fl:fl||null,h:''};if(e3())abre3(SYv);$('sy3').hidden=!e3();document.body.classList.add('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=false;sysUi(1);snd(240,.35);}
 const still_=()=>!!cur;
 /* go: planeta al que se viaja; inc: imprevisto que espera allí */
-function closeSys(go,inc){if(!SYv||SYv.dir<0)return;const to=sidOf(go!==undefined&&(SY[go]||go>=900)?go:G.pid);if(SYv.g>0){toSis(to);SYv.then=()=>closeSys(go,inc);return}SYv.sy=to;SYv.dir=-1;SYv.fl=null;if(go!==undefined&&go!==G.pid&&(SY[go]||go>=900)){SYv.go=go;SYv.inc=inc;SYv.f=go;SYv.cap=null}else{SYv.f=G.pid;cam.z=zm()*1.02;lim()}}
-function sysEnd(){const f=SYv.end;SYv=null;document.body.classList.remove('sy');for(const i of['sys','sysl','sysp'])$(i).hidden=true;uiAll();if(f)f()}
+function closeSys(go,inc){if(!SYv||SYv.dir<0)return;const to=sidOf(go!==undefined&&(SY[go]||go>=900)?go:G.pid);if(SYv.g>0){toSis(to);SYv.then=()=>closeSys(go,inc);return}SYv.sy=to;SYv.dir=-1;SYv.fl=null;SYv.ka=0;if(go!==undefined&&go!==G.pid&&(SY[go]||go>=900)){SYv.go=go;SYv.inc=inc;SYv.f=go;SYv.cap=null}else{SYv.f=G.pid;cam.z=zm()*1.02;lim()}}
+function sysEnd(){const f=SYv.end;SYv=null;document.body.classList.remove('sy');for(const i of['sy3','sys','sysl','sysp'])$(i).hidden=true;$('sysl').style.opacity='';uiAll();if(f)f()}
 function sysFrame(ts,dt){
   const v=SYv,w=innerWidth,h=innerHeight,q=Math.min(2,devicePixelRatio||1),x=sysX,t=still?20:ts/1000;if(sysC.width!==Math.round(w*q)||sysC.height!==Math.round(h*q)){sysC.width=Math.round(w*q);sysC.height=Math.round(h*q)}
-  v.t=clamp(v.t+v.dir*dt/(still?.01:1),0,1);if(v.dir<0&&v.go!==undefined&&v.t<.42){const g=v.go;delete v.go;if(g>=900){if(v.vs)enterVisit(...v.vs)}else goTo(g,v.inc);cam.z=zm();zt=Math.min(W,Hh)<700?1.35:1.65;v.t=.42;last=0}if(v.dir<0&&v.t<=0){sysEnd();return}
+  const D3=e3();v.t=clamp(v.t+v.dir*dt/(still?.01:D3?v.len_||1.55:1),0,1);if(v.dir<0&&v.go!==undefined&&v.t<(D3?.16:.42)){const g=v.go;delete v.go;if(g>=900){if(v.vs)enterVisit(...v.vs)}else goTo(g,v.inc);cam.z=zm();zt=Math.min(W,Hh)<700?1.35:1.65;v.t=D3?.16:.42;if(D3){zt=0;v.zf=1;v.len_=3.4;v.foto=0}last=0}if(v.dir<0&&v.t<=0){if(v.zf)zt=Math.min(W,Hh)<700?1.35:1.65;sysEnd();return}
   if(v.t>=1&&v.wg!==undefined&&!v.g&&!v.fl){const g=v.wg;delete v.wg;toGal(g)}
-  if(v.gd){v.g=clamp(v.g+v.gd*dt/(still?.01:1.15),0,1);if(v.g<=0||v.g>=1){v.gd=0;sysUi(1);if(v.g>=1&&v.irJ){const j=v.irJ;delete v.irJ;if(SIS[j])setTimeout(()=>{if(SYv===v&&v.g>=1&&!v.gd)toSis(j)},still?0:900)}if(!v.g&&v.then){const f=v.then;delete v.then;f()}}}
+  if(v.gd){v.g=clamp(v.g+v.gd*dt/(still?.01:D3?2.1:1.15),0,1);if(v.g<=0||v.g>=1){v.gd=0;sysUi(1);if(v.g>=1&&v.irJ){const j=v.irJ;delete v.irJ;if(SIS[j])setTimeout(()=>{if(SYv===v&&v.g>=1&&!v.gd)toSis(j)},still?0:900)}if(!v.g&&v.then){const f=v.then;delete v.then;f()}}}
+  if(D3){sys3(v,x,w,h,q,t,dt);v.u=(v.u||0)+dt;if(v.u>.5){v.u=0;sysUi()}return}
   const ge=ease(v.g),La=sysLay(t),e=ease(v.t),S=La.s,al=(v.dir>0?clamp(v.t*4,0,1):clamp(v.t/.4,0,1))*clamp(1-ge*1.7,0,1),OR=plOf(v.sy),out=clamp((v.t-.45)/.5,0,1);
   x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);if(v.g>0){x.globalAlpha=1;galDraw(x,w,h,t,dt)}else if(v.t>=1)galWarm();
   if(v.g<1){x.globalAlpha=al;x.drawImage(sysBg(w,h),0,0,w,h);x.save();if(v.g>0){const T_=galPos(v.sy),k=1-.96*ge;x.translate(S[0]+(T_[0]-S[0])*ge,S[1]+(T_[1]-S[1])*ge);x.scale(k,k);x.translate(-S[0],-S[1])}
@@ -2008,7 +2009,7 @@ function sysFrame(ts,dt){
 /* anillo de Umbra: la mitad de atrás se pinta antes que la esfera */
 function ringP(x,X,Y,r,s,p){const A=PLN[p].at.map(c=>c*200+55|0);x.save();x.translate(X,Y);x.rotate(-.35);x.beginPath();x.rect(-r*3,s>0?0:-r*3,r*6,r*3);x.clip();for(const[a,w,c]of[[1.95,.16,`rgba(${A},.5)`],[1.68,.10,`rgba(${A[1]},${A[2]},${A[0]},.35)`]]){x.strokeStyle=c;x.lineWidth=r*w;x.beginPath();x.ellipse(0,0,r*a,r*a*.30,0,0,7);x.stroke()}x.restore()}
 const stP=p=>p>=900?(q=>!q.on?'Sin conexión':q.st.at?'¡Los atacan!':`Jugador, ${q.st.pop} habitantes`)(frOf(p)):GA.sh.some(f=>f.k==='arc'&&f.to===p)?'Nave arca en camino':p===G.pid?`${popN()} habitantes`:!SY[p]?'Sin colonizar':SY[p].nw?'Nave en órbita':SY[p].al?INC[SY[p].al.k].t:SY[p].au?'Autónoma':'En pausa';
-function sysUi(f){const v=SYv;if(!v)return;const gm=v.g>.5||v.gd>0;if(v.sel===undefined)v.sel=G.pid;const L=gm?sisL().map(i=>`<button class="g ${i===v.gs?'on':''} ${frJ(i)>=0?'jug':''}" data-si="${i}"><b>${gst(i)||i===SCO?esc(SIS[i].n):'Sin cartografiar'}</b><span>${stS(i)}</span></button>`).join(''):plOf(v.sy).map(p=>`<button data-pl="${p}" class="${p===v.sel?'on':''} ${SY[p]&&SY[p].al||p>=900&&frOf(p).on&&frOf(p).st.at?'al':''}"><b>${esc(PLN[p].n)}</b><span>${stP(p)}</span></button>`).join('');const l=$('sysl');if(l._h!==L){const st=[...l.children].map(b=>[b.style.transform,b.style.opacity,b.dataset.s]);l.innerHTML=L;l._h=L;st.forEach((q,i)=>{const b=l.children[i];if(b){b.style.transform=q[0];b.style.opacity=q[1];if(q[2])b.dataset.s=q[2]}})}
+function sysUi(f){const v=SYv;if(!v)return;const gm=v.g>.5||v.gd>0;if(v.sel===undefined)v.sel=G.pid;const L=gm?sisL().map(i=>`<button class="g ${i===v.gs?'on':''} ${frJ(i)>=0?'jug':''}" data-si="${i}"><b>${gst(i)||i===SCO?esc(SIS[i].n):'Sin cartografiar'}</b><span>${stS(i)}</span></button>`).join('')+(e3()&&GA.tr?`<button class="g fl" data-fl="1"><b>Vuestra flota</b><span>Mapa ${Math.min(GA.tr.se+1,GA.tr.len)} de ${GA.tr.len}</span></button>`:''):plOf(v.sy).map(p=>`<button data-pl="${p}" class="${e3()?'d3':''} ${p===v.sel?'on':''} ${SY[p]&&SY[p].al||p>=900&&frOf(p).on&&frOf(p).st.at?'al':''}"><b>${esc(PLN[p].n)}</b><span>${stP(p)}</span></button>`).join('');const l=$('sysl');if(l._h!==L){const st=[...l.children].map(b=>[b.style.transform,b.style.opacity,b.dataset.s]);l.innerHTML=L;l._h=L;st.forEach((q,i)=>{const b=l.children[i];if(b){b.style.transform=q[0];b.style.opacity=q[1];if(q[2])b.dataset.s=q[2]}})}
   const h=vzH(gm?galHtml(v.gs):sysHtml(v.sel)),e=$('sysp'),ky=gm?'g'+v.gs:v.sel;if(f||e._h!==h){const y=v.ls===ky?e.scrollTop:0;e.innerHTML=h;e._h=h;e.scrollTop=y;v.ls=ky}}
 function sysHtml(p){if(p>=900)return frHtml(p);const P=PLN[p],c=SY[p],here=p===G.pid,far=sidOf(p)!==sidOf(G.pid),b=G.bs.find(b=>b.t==='cosmo'&&b.job&&PK.includes(b.job.k)&&b.job.to===p),tr=`<ul class="tr">${P.tr.map(x=>`<li>${x}</li>`).join('')}</ul>`;
   let h=`<div class="hd"><h2>${P.n}</h2><span class="bs"><button class="btn alt" data-y="gal">Galaxia</button><button class="btn alt" data-y="back">Volver</button></span></div>`;
@@ -2023,7 +2024,7 @@ function sysHtml(p){if(p>=900)return frHtml(p);const P=PLN[p],c=SY[p],here=p===G
   if(GA.sh.some(f=>f.k==='arc'&&f.to===p))return h+tr+'<p class="note" style="margin:10px 0 0">Una nave arca viene hacia aquí.</p>';
   const rq=[...(far?[[`Aprender ${nT('arca')}`,tec('arca')],['Dentro del alcance de vuestras naves',nearO(sidOf(p))[0]<=rngS()]]:[[`Aprender ${nT('colon')}`,tec('colon')]]),[`${PL().n} tiene que bastarse sola`,G.auto>0],['Un cosmódromo libre',!!freeC()]];
   return h+tr+`<div class="sec"><h3>Para fundar aquí</h3><div class="chk">${rq.map(r=>`<div class="${r[1]?'y':''}"><b>${r[0]}</b></div>`).join('')}</div></div><div class="acts"><button class="btn" data-y="job" data-k="${far?'arc':'col'}" ${rq.every(r=>r[1])?'':'disabled'}>Preparar ${far?'nave arca':'nave colonia'}</button></div>`}
-$('sysl').onclick=e=>{const b=e.target.closest('[data-pl],[data-si]');if(!b||!SYv)return;if(b.dataset.si){pickS(/^j/.test(b.dataset.si)?b.dataset.si:+b.dataset.si);return}SYv.sel=+b.dataset.pl;sysUi(1);snd(420,.06)};
+$('sysl').onclick=e=>{const b=e.target.closest('[data-pl],[data-si],[data-fl]');if(!b||!SYv)return;if(b.dataset.fl){aFlota();return}if(b.dataset.si){pickS(/^j/.test(b.dataset.si)?b.dataset.si:+b.dataset.si);return}elige3(+b.dataset.pl);sysUi(1);snd(420,.06)};
 $('sysp').onclick=e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled||!SYv)return;const D=b.dataset,p=SYv.g>.5&&frJ(SYv.gs)>=0?frJ(SYv.gs):SYv.sel;if(D.y==='jug'){veJ(+D.j);return}
   if(p>=900&&['vis','hp','sa','gf'].includes(D.y)){const q=frOf(p);if(!q)return;if(D.y==='vis')askVisit(q.id);else if(D.y==='hp')ayuda(q.id);else if(D.y==='gf')regala(q.id,D.g);else{tx({k:'sa'},q.id);toast(`Habéis saludado a ${q.n}`)}sysUi(1);return}
   if(D.y==='gal')toGal(SYv.sy);else if(D.y==='ent')toSis(SYv.gs);else if(D.y==='cho'){choose(SYv.gs,+D.j);sysUi(1)}else if(D.y==='gjob'){sel=-1;if(setJob(D.k,SYv.gs))sysUi(1)}
@@ -2033,16 +2034,17 @@ $('sysp').onclick=e=>{const b=e.target.closest('[data-y]');if(!b||b.disabled||!S
 /* gestos. En el sistema: acercar entra en el planeta y alejar lleva a la galaxia. En la galaxia: arrastrar, acercar y alejar */
 {const m=new Map();let d0=0;const L_=$('sysl');/* los nombres también cuentan: un dedo puede caer encima */
   const two=()=>{const[a,b]=[...m.values()];return[Math.hypot(a[0]-b[0],a[1]-b[1]),(a[0]+b[0])/2,(a[1]+b[1])/2]};
-  sysC.onpointerdown=L_.onpointerdown=e=>{if(e.currentTarget===sysC)sysC.setPointerCapture(e.pointerId);m.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(m.size===2)d0=two()[0]};
+  let a0=0,y0=0;sysC.oncontextmenu=e=>e.preventDefault();const ang=()=>{const[a,b]=[...m.values()];return Math.atan2(b[1]-a[1],b[0]-a[0])};sysC.onpointerdown=L_.onpointerdown=e=>{if(SYv)SYv.va=0;if(e.currentTarget===sysC)sysC.setPointerCapture(e.pointerId);m.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(m.size===2){d0=two()[0];a0=ang();y0=two()[2]}};
   sysC.onpointermove=L_.onpointermove=e=>{const q=m.get(e.pointerId),v=SYv;if(!q||!v)return;const dx=e.clientX-q[0],dy=e.clientY-q[1];q[0]=e.clientX;q[1]=e.clientY;
+    if(e3()){if(v.t<1||v.gd||v.dir<0)return;if(m.size===1){if(Math.hypot(q[0]-q[2],q[1]-q[3])>7)gesto3(v,dx,dy,q[0],q[1],e.buttons===2||e.shiftKey)}else if(m.size===2){const[d,x,y]=two(),a=ang(),da=Math.atan2(Math.sin(a-a0),Math.cos(a-a0));dos3(v,d/d0,da,y-y0,dx/2,x,y,enter,()=>m.clear());d0=d;a0=a;y0=y}return}
     if(v.g>=1&&!v.gd){if(m.size===1){if(Math.hypot(q[0]-q[2],q[1]-q[3])>7){const V=galView();v.mv=null;v.cx-=dx/(V.B*v.z);v.cy-=dy/(V.B*v.z*GY);galLim()}}else if(m.size===2){const[d,x,y]=two();galZoom(d/d0,x,y);d0=d}}
     else if(m.size===2&&v.t>=1&&!v.g){const d=two()[0];if(d>d0*1.22)enter();else if(d<d0*.8){m.clear();toGal(v.sy)}}};
   const up=e=>{const q=m.get(e.pointerId);m.delete(e.pointerId);if(!q||!SYv||e.type!=='pointerup'||Math.hypot(q[0]-q[2],q[1]-q[3])>9||SYv.gd)return;let k=-1,bd=44;
     if(SYv.g>=1){bd=36;sisL().forEach(i=>{const o=galPos(i),z=Math.hypot(o[0]-q[0],o[1]-q[1])-(gst(i)?4:0);if(z<bd){bd=z;k=i}});if(k>=0)pickS(k);return}
-    const l=sysLay(last/1000).l;l.forEach((o,p)=>{const z=Math.hypot(o[0]-q[0],o[1]-q[1])-o[2];if(z<bd){bd=z;k=p}});if(k>=0){SYv.sel=k;sysUi(1);snd(420,.06)}};sysC.onpointerup=sysC.onpointercancel=L_.onpointerup=L_.onpointercancel=up;
+    const l=sysLay(last/1000).l;l.forEach((o,p)=>{const z=Math.hypot(o[0]-q[0],o[1]-q[1])-o[2];if(z<bd){bd=z;k=p}});if(k>=0){elige3(k);sysUi(1);snd(420,.06)}};sysC.onpointerup=sysC.onpointercancel=L_.onpointerup=L_.onpointercancel=up;
   /* al acercarse se entra en el planeta elegido si hay colonia; si no, se vuelve al vuestro */
   const enter=()=>{m.clear();const p=SYv.sel;if(p>=900){const q=frOf(p);if(q)askVisit(q.id);return}closeSys(p!==G.pid&&SY[p]&&!SY[p].al?p:undefined)};let wh=0;
-  const wheel=e=>{e.preventDefault();const v=SYv;if(!v||v.t<1||v.gd)return;if(v.g>=1){galZoom(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);return}wh=(wh*e.deltaY<0?0:wh)+e.deltaY;if(wh<-90){wh=0;enter()}else if(wh>200){wh=0;toGal(v.sy)}};sysC.addEventListener('wheel',wheel,{passive:false});L_.addEventListener('wheel',wheel,{passive:false})}
+  const wheel=e=>{e.preventDefault();const v=SYv;if(!v||v.t<1||v.gd)return;if(v.g>=1){galZoom(Math.exp(-e.deltaY*.0016),e.clientX,e.clientY);return}if(e3()){dos3(v,Math.exp(-e.deltaY*.0016),0,0,0,0,0,enter,()=>{});return}wh=(wh*e.deltaY<0?0:wh)+e.deltaY;if(wh<-90){wh=0;enter()}else if(wh>200){wh=0;toGal(v.sy)}};sysC.addEventListener('wheel',wheel,{passive:false});L_.addEventListener('wheel',wheel,{passive:false})}
 $('sysb').onclick=()=>openSys();
 /* ---------- Vista de la galaxia ----------
    Coordenadas de la galaxia: de -1 a 1. v.cx, v.cy y v.z son el centro y el aumento de la cámara. GY: inclinación. */
@@ -2050,14 +2052,14 @@ const GY=.82,GN=820;let GT=null,GP_=null;const GLW={};
 const galView=()=>{const w=innerWidth,h=innerHeight,P=$('sysp').getBoundingClientRect(),port=!LS.matches&&w<h||w<700&&!LS.matches;return port?{X:w/2,Y:(h-P.height)/2+8,B:Math.min(w,h-P.height)/2*.98,x0:0,y1:h-P.height,port}:{X:(P.right+w)/2,Y:h/2,B:Math.min(w-P.right,h)/2*.98,x0:P.right,y1:h,port}};
 /* entre el sistema y la galaxia la cámara se acerca hasta 26 aumentos sobre la estrella, y ese punto no se mueve de sitio */
 function galCam(){const v=SYv,g=ease(v.g);if(v.g>=1)return[v.cx,v.cy,v.z];const Z=26,z=Z**(1-g)*v.z**g,k=(1/z-1/Z)/(1/v.z-1/Z),s=SIS[v.sy];return[s.x+(v.cx-s.x)*k,s.y+(v.cy-s.y)*k,z]}
-let gC=[0,0,1],gV=null;const galPos=i=>[gV.X+(SIS[i].x-gC[0])*gV.B*gC[2],gV.Y+(SIS[i].y-gC[1])*gV.B*gC[2]*GY];
+let gC=[0,0,1],gV=null;const galPos=i=>e3()?E3.pr(pS(i)):[gV.X+(SIS[i].x-gC[0])*gV.B*gC[2],gV.Y+(SIS[i].y-gC[1])*gV.B*gC[2]*GY];
 const galLim=()=>{const v=SYv,r=v.z<1.05?.12:.95;v.cx=clamp(v.cx,-r,r);v.cy=clamp(v.cy,-r,r)};
-function galZoom(k,x,y){const v=SYv,V=galView(),z=clamp(v.z*k,.92,9);if(k>1&&v.z*k>9){let n=-1,m=90;sisL().forEach(i=>{const o=galPos(i),d=Math.hypot(o[0]-x,o[1]-y);if(d<m&&gst(i)>1&&SIS[i].pl.length){m=d;n=i}});if(n!==-1){v.gs=n;toSis(n);return}}
+function galZoom(k,x,y){if(e3())return zoom3(k,x,y);const v=SYv,V=galView(),z=clamp(v.z*k,.92,9);if(k>1&&v.z*k>9){let n=-1,m=90;sisL().forEach(i=>{const o=galPos(i),d=Math.hypot(o[0]-x,o[1]-y);if(d<m&&gst(i)>1&&SIS[i].pl.length){m=d;n=i}});if(n!==-1){v.gs=n;toSis(n);return}}
   const u=v.cx+(x-V.X)/(V.B*v.z),w=v.cy+(y-V.Y)/(V.B*v.z*GY);v.mv=null;v.z=z;v.cx=u-(x-V.X)/(V.B*z);v.cy=w-(y-V.Y)/(V.B*z*GY);galLim()}
 function openGal(s){if(!SYv)openSys();if(SYv)toGal(s??galPe()??sidOf(G.pid))}
 function toGal(s){const v=SYv;if(!v||v.dir<0)return;if(v.g>=1&&!v.gd){pickS(s);return}if(v.t<1||v.gd){v.wg=s;return}const a=SIS[v.sy],b=SIS[s],d=Math.hypot(a.x-b.x,a.y-b.y);v.fl=null;v.gs=s;v.z=clamp(d?.85/d:2.7,1.15,2.7);v.cx=(a.x+b.x)/2;v.cy=(a.y+b.y)/2;v.gd=1;v.g=.001;snd(180,.6);sysUi(1)}
-function toSis(s){const v=SYv,P=SIS[s].pl;if(!v||v.gd)return;if(!P.length){toast(`${SIS[s].n} no tiene planetas`);return}for(const p in TX)if(!P.includes(+p)&&+p!==G.pid){delete TX[p];delete BL[p]}
-  v.sy=s;v.sel=P.includes(G.pid)?G.pid:P.find(p=>SY[p])??P[0];v.f=P.includes(G.pid)?G.pid:-1;v.n=0;v.gd=-1;v.g=Math.min(v.g,.999);snd(260,.4);sysUi(1)}
+function toSis(s){const v=SYv,P=SIS[s].pl;if(!v||v.gd)return;if(!P.length){toast(`${SIS[s].n} no tiene planetas`);return}for(const p in TX)if(!P.includes(+p)&&+p!==G.pid){delete TX[p];delete BL[p]}if(e3()){for(const p of E3.mapas())if(!P.includes(p)&&p!==G.pid)E3.olvida(p);v.zs=1;v.ap={}}
+  v.sy=s;v.sel=P.includes(G.pid)?G.pid:P.find(p=>SY[p])??P[0];v.f=P.includes(G.pid)?G.pid:-1;v.n=0;if(e3())gira3(v);v.gd=-1;v.g=Math.min(v.g,.999);snd(260,.4);sysUi(1)}
 function pickS(s){const v=SYv;v.gs=s;const o=galPos(s),V=gV,m=46;if(o[0]<V.x0+m||o[0]>innerWidth-m||o[1]<m+20||o[1]>V.y1-m)v.mv=[SIS[s].x,SIS[s].y];sysUi(1);snd(420,.06)}
 /* la espiral, píxel a píxel. Se va pintando por franjas mientras se mira el sistema para que al alejar ya esté lista */
 function galTex(n){if(!GT){const c=mk(GN,GN),x=c.getContext('2d');GT={c,x,im:x.createImageData(GN,GN),y:0}}if(GT.ok)return;const D=GT.im.data,st=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
@@ -2095,8 +2097,8 @@ function galDraw(x,w,h,t,dt){const v=SYv;galTex(GN);if(v.mv){const k=Math.min(1,
   galLab(own,z,w,h,ge)}
 const galPn=i=>{const c=SIS[i].c;return GA.st[i]>1&&c&&c.o&&GA.ch[i]===undefined&&(c.k!=='civ'||tec('xeno'))};
 /* nombres: primero los importantes, y solo los que caben sin pisarse */
-function galLab(own,z,w,h,ge){const v=SYv,l=$('sysl').children;const I_=sisL();if(l.length!==I_.length)return;const bx=[],pr=I_.map((i,k)=>[i===v.gs?0:frJ(i)>=0?.5:galPn(i)?1:own.includes(i)?2:i===SCO?3:gst(i)>1?4:gst(i)?5:9,i,k]).sort((a,b)=>a[0]-b[0]);
-  for(const[p,i,k]of pr){const b=l[k],q=galPos(i),W_=b._w||(b._w=b.offsetWidth||80),X=clamp(q[0]-W_/2,gV.x0+4,w-W_-4),Y=q[1]+16*Math.min(1.35,.8+z*.14);let ok=(p<4||p<9&&z>1.6)&&!(p===1&&z<1.5);if(q[0]<gV.x0-10||q[0]>w+10||q[1]<10||q[1]>gV.y1-6)ok=false;if(ok&&bx.some(o=>X<o[0]+o[2]&&X+W_>o[0]&&Y<o[1]+31&&Y+31>o[1]))ok=p===0;if(ok)bx.push([X,Y,W_]);b.style.visibility=ok?'visible':'hidden';b.style.opacity=ok?clamp(ge*3-2,0,1):0;b.dataset.s='c';b.style.transform=`translate(${X}px,${Y}px)`}}
+function galLab(own,z,w,h,ge){const v=SYv,l=$('sysl').children;const I_=sisL();if(l.length<I_.length)return;const bx=flLab(l[I_.length],ge),pr=I_.map((i,k)=>[i===v.gs?0:frJ(i)>=0?.5:galPn(i)?1:own.includes(i)?2:i===SCO?3:gst(i)>1?4:gst(i)?5:9,i,k]).sort((a,b)=>a[0]-b[0]);
+  for(const[p,i,k]of pr){const b=l[k],q=galPos(i),W_=b._w||(b._w=b.offsetWidth||80),X=clamp(q[0]-W_/2,gV.x0+4,w-W_-4),Y0=q[1]+16*Math.min(1.35,.8+z*.14),pisa=Y=>bx.some(o=>X<o[0]+o[2]&&X+W_>o[0]&&Y<o[1]+31&&Y+31>o[1]);let Y=Y0;if(e3()&&p<3&&pisa(Y)&&!pisa(q[1]*2-Y0-33))Y=q[1]*2-Y0-33;let ok=(p<4||p<9&&z>1.6)&&!(p===1&&z<1.5);if(q[0]<gV.x0-10||q[0]>w+10||q[1]<10||q[1]>gV.y1-6)ok=false;if(ok&&pisa(Y))ok=p===0;if(ok)bx.push([X,Y,W_]);b.style.visibility=ok?'visible':'hidden';b.style.opacity=ok?clamp(ge*3-2,0,1):0;b.dataset.s='c';b.style.pointerEvents=ok?'':'none';b.style.transform=`translate(${X}px,${Y}px)`}}
 const stS=i=>{if(frJ(i)>=0)return stP(frJ(i));const f=GA.sh.find(f=>(f.k==='arc'?sidOf(f.to):f.to)===i),s=SIS[i],n=[G.pid,...Object.keys(SY).map(Number)].filter(p=>sidOf(p)===i).length;return f?`${f.k==='son'?'Sonda':f.k==='min'?'Plataforma':'Nave arca'} en camino`:galPn(i)?'Hay que decidir':n?`${n} ${n>1?'colonias':'colonia'}`:GA.mi.includes(i)?'Plataforma':gst(i)>1?s.c?s.c.t.split(':')[0]:`${s.pl.length} planetas`:gst(i)?STR[s.st][0]:i===SCO?'El centro':''};
 const exT=e=>Object.entries(e).map(([g,n])=>`${n} de ${g==='sab'?'saber':GD[g][0].toLowerCase()}`).join(', ').replace(/, ([^,]*)$/,' y $1');
 function galHtml(i){if(frJ(i)>=0)return frHtml(frJ(i),1);const s=SIS[i],g=gst(i),c=s.c,nP=s.pl.length,pt=nP?`${nP} ${nP>1?'planetas':'planeta'}`:'Sin planetas',sh=GA.sh.find(f=>(f.k==='arc'?sidOf(f.to):f.to)===i),b=G.bs.find(b=>b.t==='cosmo'&&b.job&&(b.job.k==='son'||b.job.k==='min')&&b.job.to===i);
@@ -2136,6 +2138,110 @@ const netOn=()=>[...NET.ln.values()].some(l=>l.abierto),frPs=()=>[...NET.ps.valu
 /* cada jugador tiene su propia estrella, cerca de la vuestra: SIS.j0, SIS.j1 y SIS.j2. No cuentan al recorrer SIS, que solo tiene las del mapa */
 const frS=()=>[...NET.ps.values()].filter(p=>p.st).map(p=>'j'+p.k),sisL=()=>[...SIS.keys(),...frS()],frJ=i=>typeof i==='string'?900+ +i.slice(1):-1;
 const JST=['ro','az','na'],JCO=['#ff9ab0','#8fc6ff','#ffc27a'],JPO=(()=>{const h=SIS[0],l=[];for(let k=0;k<3;k++){let b=null,bd=-1;for(let r=.09;r<.25;r+=.01)for(let a=0;a<6.28;a+=.12){const x=h.x+Math.cos(a)*r,y=h.y+Math.sin(a)*r;let d=9;for(const o of[...SIS,...l])d=Math.min(d,Math.hypot(o.x-x,o.y-y));d-=r*.18;if(d>bd){bd=d;b={x,y}}}l.push(b)}return l})();
+/* ---------- El espacio en tres dimensiones ----------
+   js/espacio.js pinta la escena; aquí se mueve la cámara y se decide dónde va cada cosa. Es la misma cámara del planeta a la galaxia:
+     planeta   justo encima de la colonia, con la esfera del mismo tamaño que en el mapa
+     sistema   v.az, v.el (giro e inclinación) y v.zs (aumento; al acercarse, la cámara se va hacia el planeta elegido)
+     galaxia   v.gaz, v.gel, y v.cx, v.cy, v.z como en la vista plana
+   La distancia cambia en proporción, no en pasos iguales: hay casi cuatro mil veces entre un extremo y otro.
+   Sin WebGL 2 nada de esto se usa y queda la vista plana. */
+const E3=window.VelharaEspacio?VelharaEspacio($('sy3')):null,e3=()=>!!(E3&&E3.ok),SU3=E3?E3.SU:1,mez=(a,b,k)=>a+(b-a)*k,gir=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k,sua=(v,a,b)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+/* cada estrella está algo por encima o por debajo del plano */
+const hS=i=>i===SCO?0:Math.sin((typeof i==='string'?40+ +i.slice(1):i+1)*12.9898)*.024,pS=i=>[SIS[i].x,hS(i),SIS[i].y];
+const oR3=(k,m)=>m<2?.76:m===2?.6+k*.4:.46+.54*k/(m-1),rP3=p=>(.058+Math.min(PLN[p].r,30)*.0031)*SU3,STK={pu:1,ne:2,an:3},RS3={bl:.6,pu:.5,ro:.8,az:1.2};
+const col3=s=>STR[s][2].split(',').map(z=>z/255);
+let S3=null;/* medidas de la cámara de cada fotograma */
+const aP3=(v,k,t)=>v.th+k*2.4+(still?0:t*.011);
+function pP3(v,p,t){const O=plOf(v.sy),k=O.indexOf(p),S=pS(v.sy);if(k<0)return S;const a=oR3(k,O.length)*SU3,q=aP3(v,k,t);return[S[0]+Math.cos(q)*a,S[1],S[2]+Math.sin(q)*a]}
+/* el planeta que interesa empieza delante y a la izquierda */
+function gira3(v){const O=plOf(v.sy),k=Math.max(0,O.indexOf(v.f>=0?v.f:v.sel)),V=galView();v.th=(V.port?2.25:2.5)-v.az-k*2.4-(still?0:(last/1000)*.011);v.el=V.port?.80:.50}
+function abre3(v){Object.assign(v,{az:.3,el:.8,gaz:0,gel:galView().port?.98:.82,zs:1,va:0,ka:0,ap:{},th:0});gira3(v);if(v.f>=0)E3.hornea(v.f,PLN[v.f],bOf(v.f));if(v.cap){E3.foto(v.cap);v.ka=1;v.cap=null}else if(round_()&&v.f>=0&&cam.z>zm()*1.06){v.pre=1;zt=0}
+  try{if(!localStorage.getItem('velhara-3d')){localStorage.setItem('velhara-3d','1');setTimeout(()=>{if(SYv===v)toast('Arrastra para girar la vista. Pellizca para acercarte a un planeta o alejarte a la galaxia')},2300)}}catch(e){}}
+function elige3(p){const v=SYv;if(e3()&&p!==v.sel){v.sa=[v.sel,0]}v.sel=p}
+/* coloca la cámara según el momento del viaje. Devuelve lo que hace falta para pintar */
+function cam3(v,t){const w=innerWidth,h=innerHeight,V=gV=galView(),fo=1.05*Math.max(w,h),e=ease(v.t),g=ease(v.g),S=pS(v.sy),Bw=(w-V.x0)/2,Bh=V.y1/2,el0=V.port?.80:.50,nO=plOf(v.sy).length,oM=Math.max(.72,oR3(nO-1,nO)),Ds0=SU3*fo*Math.max((oM+.22)/Bw,(Math.sin(el0)*1.08*oM+.34)/Bh),Ds=Ds0/v.zs;
+  let T=S;const kz=sua(v.zs,1,2.7);if(kz>0&&plOf(v.sy).includes(v.sel)){let P=pP3(v,v.sel,t);if(v.sa&&v.sa[1]<1){const A=pP3(v,v.sa[0],t),k=ease(v.sa[1]);P=P.map((z,i)=>mez(A[i],z,k))}T=S.map((z,i)=>mez(z,P[i],kz))}
+  let D=Ds,az=v.az,el=v.el,x=V.X,y=V.Y,K=null;
+  if(e<1){const f=v.f>=0&&plOf(v.sy).includes(v.f)?v.f:-1,gR=round_()?globe.R:Math.max(W,Hh)*.6,gx=W/2+LX,gy=Hh/2,r=f>=0?rP3(f):0,Dp=f>=0?r*Math.sqrt(1+(fo/gR)**2):Ds0*.5,P=f>=0?pP3(v,f,t):S,ap=v.az-.55,ep=Math.min(1.4,v.el+.42);
+    E3.cam(P,Dp,ap,ep,gx,gy,fo);K={f:fo/gR,d:Dp/r,b:[E3.F.map(z=>-z),E3.R,E3.V]};D=Dp*(Ds/Dp)**e;const k=(D-Dp)/(Ds-Dp);T=P.map((z,i)=>mez(z,T[i],k));az=gir(ap,v.az,e);el=mez(ep,v.el,e);x=mez(gx,V.X,e);y=mez(gy,V.Y,e)}
+  if(g>0){const Dg=fo/(V.B*v.z);D=Ds*(Dg/Ds)**g;const k=(D-Ds)/(Dg-Ds),G_=[v.cx,0,v.cy];T=T.map((z,i)=>mez(z,G_[i],k));az=gir(az,v.gaz,g);el=mez(el,v.gel,g)}
+  E3.cam(T,D,az,el,x,y,fo);return S3={e,g,S,K,w,h,V,sel:Math.sin(el)}}
+/* arco entre dos puntos de la escena, algo levantado. Devuelve sus puntos en pantalla */
+function arc3(A,B,al,n=30){const d=Math.hypot(A[0]-B[0],A[2]-B[2])*al,l=[];for(let i=0;i<=n;i++){const k=i/n;l.push(E3.pr([mez(A[0],B[0],k),mez(A[1],B[1],k)+Math.sin(k*Math.PI)*d,mez(A[2],B[2],k)]))}return l}
+const tira=(x,l)=>{x.beginPath();let b=0;for(const p of l)if(p[2]>0){b?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);b=1}else b=0;x.stroke()},enA=(l,k)=>{const u=clamp(k,0,1)*(l.length-1),i=Math.min(l.length-2,u|0),f=u-i,a=l[i],b=l[i+1];return[mez(a[0],b[0],f),mez(a[1],b[1],f),Math.atan2(b[1]-a[1],b[0]-a[0])]};
+let q3=0,m3n=0,m3t=0;/* en aparatos lentos se pinta con menos puntos */
+function sys3(v,x,w,h,q,t,dt){
+  if(dt<.09&&v.t>=1){m3t+=dt;if(++m3n>=50){const m=m3t/m3n;m3n=m3t=0;if(m>.031&&q3>1&&!E3.fijo)q3=Math.max(1,q3*.78)}}if(!q3)q3=Math.min(2,devicePixelRatio||1);
+  E3.mide(w,h,Math.min(q3,q));if(v.va&&!v.gd){v.az+=v.va*dt;v.va*=Math.exp(-dt*3.4);if(Math.abs(v.va)<.01)v.va=0}if(v.sa){v.sa[1]+=dt/.7;if(v.sa[1]>=1)v.sa=null}
+  if(v.g>=1&&v.zs!==1&&!v.gd)v.zs=1;if(v.mv){const k=Math.min(1,dt*(v.fz?3.4:5));v.cx+=(v.mv[0]-v.cx)*k;v.cy+=(v.mv[1]-v.cy)*k;if(!v.fz&&Math.hypot(v.mv[0]-v.cx,v.mv[1]-v.cy)<.004)v.mv=null}
+  if(v.mz){v.z*=(v.mz/v.z)**Math.min(1,dt*3.2);if(!v.fz&&Math.abs(v.mz/v.z-1)<.01)v.mz=0}
+  const foto=()=>{const r=globe.R*dpr,n=Math.ceil(r*2),c=mk(n,n);c.getContext('2d').drawImage(globe.c,W/2*dpr-r,Hh/2*dpr-r,n,n,0,0,n,n);E3.foto(c)};
+  /* si el mapa estaba cerca, primero se aleja hasta que se ve el planeta entero */
+  if(v.pre){v.t=0;E3.c.style.opacity=0;$('sysl').style.opacity=0;cam.z*=(zm()*.98/cam.z)**Math.min(1,dt*4.6);if(v.dir<0||cam.z<=zm()*1.012||still){v.pre=0;cam.z=zm();lim();draw(last,0);foto();v.ka=1}else return}
+  /* al volver, foto nueva del mapa para pegarla en la esfera */
+  if(v.dir<0&&v.go===undefined&&v.f>=0&&round_()&&(v.t<.29&&!v.foto||v.t<.17)){if(v.zf&&!v.foto)draw(last,0);foto();if(!v.foto)v.ka=0;v.foto=v.kb=1}
+  if(v.kb)v.ka=Math.min(1,v.ka+dt*4);
+  const C=cam3(v,t),{e,g,S}=C,O=plOf(v.sy),al=v.dir>0?clamp(v.t*14,0,1):clamp(v.t/(round_()?.07:.3),0,1),out=sua(v.t,.45,.9),port=C.V.port,ds=sua(g,.35,.85),sis=1-sua(g,.05,.4),me=sidOf(G.pid),own=ownS();E3.c.style.opacity=al;{const b=$('sysl').firstChild,G_=!!b&&b.dataset.si!==undefined,m=v.g>.5||v.gd>0;if(v.gm!==m){v.gm=m;sysUi(1)}$('sysl').style.opacity=G_?ds:v.g<.5?1:0}
+  {const n=1-sua(g,.55,1),z=1/(1+.24*Math.max(0,v.z-1));E3.fondo(n,{ex:mez(1.15*z*clamp(C.sel/.8,.42,1.1),.13,n),pu:mez(clamp(.26+.13*v.z,.36,.62),.75,n)})}
+  /* las demás estrellas, siempre en su sitio */
+  const mg=Math.min(1.7,.72+v.z*.17);for(const i of sisL()){if(i===v.sy&&g<.999)continue;const p=E3.pr(pS(i));if(!p[2])continue;const k=gst(i),s=SIS[i],r=mez(1.1,(i===SCO?4.4:k>1||own.includes(i)?3.5:k?2.5:1.25)*mg,ds)*(s.st==='ne'&&k?1.25:1);E3.estrella(p[0],p[1],r,k||i===SCO?col3(s.st):[.82,.90,1],k||i===SCO?STK[s.st]||0:0,t,1,k?.9:.35)}
+  const Sp=E3.pr(S),st=SIS[v.sy].st,Rs=(RS3[st]||1)*.150*SU3,sR=Math.max(Rs*Sp[2],3.5*mg*sua(g,.2,.9),.8),lu=C.e<1?C.e:1;
+  /* de una en una se hornean los planetas que falten */
+  if(v.t>.12||v.dir<0){const f=O.find(p=>!E3.hay(p,PLN[p]));if(f!==undefined)E3.hornea(f,PLN[f],bOf(f))}
+  E3.orbitas(S,O.map((p,k)=>[oR3(k,O.length),aP3(v,k,t),p===v.sel?1:0]),col3(st),mez(.5,1,out)*sis);
+  const L=[],cu=[{d:Sp[3],s:1}];O.forEach(p=>{const P=pP3(v,p,t),X=E3.pr(P);L[p]=[X[0],X[1],rP3(p)*X[2],0];cu.push({d:X[3],p,P,X})});cu.sort((a,b)=>b.d-a.d);
+  for(const c of cu){if(c.s){if(Sp[2])E3.estrella(Sp[0],Sp[1],sR,col3(st),STK[st]||0,t,1);continue}const p=c.p;if(!E3.hay(p,PLN[p]))continue;const a=v.ap[p]=Math.min(1,(v.ap[p]??(p===v.f?1:0))+dt*3),r=L[p][2],D=c.P.map((z,i)=>S[i]-z),n=Math.hypot(...D)||1,m=c.P.map((z,i)=>E3.C[i]-z),q_=Math.hypot(...m)||1,sl=D.map((z,i)=>z/n+m[i]/q_*.85),c0=C.K&&p===v.f?C.K:null,lz=c0?sl.map((z,i)=>mez(m[i]/q_*1.1-E3.R[i]*.55+E3.V[i]*.35,z,lu)):sl,town=p===G.pid?popN():SY[p]&&SY[p].s?SY[p].pop||20:p>=900&&frOf(p)?frOf(p).st.pop:0;
+    E3.planeta(p,PLN[p],c.P,rP3(p),lz,{gi:-(still?0:t*(.0050+p%7*.0006))+p*.37,nu:still?0:t*.0013,ci:town?Math.min(1.1,.5+town/160):0,a:a*sua(r,.5,2),in:.28+(p*7%5)*.07,ya:p*1.9,k:c0?{...c0,a:v.ka*(1-sua(e,v.dir>0?.05:.02,v.dir>0?.55:.4)),l:1-lu}:null})}
+  v.L={l:L,s:[Sp[0],Sp[1],sR],port};
+  /* encima, lo que se dibuja con líneas: rutas, naves, marcas y nombres */
+  x.setTransform(q,0,0,q,0,0);x.clearRect(0,0,w,h);const a1=al*out*sis;
+  if(a1>.01){x.globalAlpha=a1;x.lineCap='round';if(v.sy===0&&GA.an){const p=E3.pr([S[0]+.27*SU3*Math.cos(v.th+1.1),S[1]+.10*SU3,S[2]+.27*SU3*Math.sin(v.th+1.1)]);const r=p[2]*.062*SU3;ringF(x,p[0],p[1],r,t);v.rF=[p[0]-r,p[1]-r,r*2,r*2]}
+    const ow=[G.pid,...Object.keys(SY).filter(k=>SY[k].s).map(Number)].filter(p=>L[p]);for(let a=1;a<ow.length;a++){const B_=ow[a],l=arc3(pP3(v,ow[0],t),pP3(v,B_,t),.24).filter(p=>Math.hypot(p[0]-L[ow[0]][0],p[1]-L[ow[0]][1])>L[ow[0]][2]+4&&Math.hypot(p[0]-L[B_][0],p[1]-L[B_][1])>L[B_][2]+4);if(l.length<3)continue;const c=tec('comer')&&SY[B_]&&SY[B_].au;x.strokeStyle=c?'rgba(255,200,58,.8)':'rgba(255,255,255,.36)';x.lineWidth=1.6;x.setLineDash([2,6]);tira(x,l);x.setLineDash([]);if(c){const k=enA(l,1-(t*.11+a*.37)%1);el(x,'#ffe9b0',k[0],k[1],2.6)}}
+    O.forEach(p=>{const[X,Y,r]=L[p];if(p===G.pid&&G.sat)for(let i=0;i<G.sat;i++){const z=t*.7+i*6.283/G.sat,zx=Math.cos(z)*r*1.5,zy=Math.sin(z)*r*1.5*C.sel;if(Math.sin(z)<0&&Math.hypot(zx,zy)<r)continue;x.globalAlpha=a1;el(x,'#fff',X+zx,Y+zy,Math.max(1.2,r*.055))}
+      if(p===v.sel){const R=r*(PLN[p].rg?1.32:1.16)+6+(still?0:Math.sin(t*3)*1.2);x.globalAlpha=a1;x.strokeStyle='#ffc83a';x.lineWidth=2.2;for(let i=0;i<4;i++){x.beginPath();x.arc(X,Y,R,i*1.571+.785-.34,i*1.571+.785+.34);x.stroke()}}
+      if(SY[p]&&(SY[p].al||SY[p].nw)){const u=still?.5:(t*1.1)%1;x.globalAlpha=a1*(1-u);x.strokeStyle=SY[p].nw?'#ffc83a':'#ff6a55';x.lineWidth=3;x.beginPath();x.arc(X,Y,r+6+u*18,0,7);x.stroke()}});
+    x.globalAlpha=a1;if(v.fl&&v.t>=1&&L[v.fl.from]&&L[v.fl.to]){const f=v.fl;f.t+=dt/(still?.2:5.5);const k=ease(Math.min(1,f.t)),l=arc3(pP3(v,f.from,t),pP3(v,f.to,t),.34,44),p=enA(l,k);x.strokeStyle='rgba(255,200,58,.8)';x.lineWidth=2;x.setLineDash([3,6]);tira(x,[[p[0],p[1],1],...l.slice(Math.ceil(k*44))]);x.setLineDash([]);
+      x.save();x.translate(p[0],p[1]);x.rotate(p[2]+Math.PI/2);const s=Math.max(.34,Math.sin(Math.min(1,f.t)*3.14)*.62);if(!still)for(let i=0;i<3;i++)el(x,['rgba(255,120,40,.5)','rgba(255,190,80,.8)','#fff8e0'][i],0,(16-i*4)*s,(6-i*1.7)*s,(18-i*5)*s*(1+Math.sin(t*38+i)*.12));put('cohete',0,8*s,s,x);x.restore();
+      if(f.t>=1){v.fl=null;elige3(f.to);sysUi(1);snd(620,.5);if(f.k==='sup')toast(`Suministros entregados en ${PLN[f.to].n}`)}}}
+  if(v.g<.5)lab3(v,L,O,a1,w);if(ds>0)gal3(v,x,w,h,t,g,ds,own,me);x.globalAlpha=1}
+/* nombres de los planetas: debajo si caben; si no, encima o a un lado */
+function lab3(v,L,O,a,w){const l=$('sysl').children;if(l.length!==O.length)return;const S=v.L.s,bx=O.map(p=>[L[p][0]-L[p][2]*.8,L[p][1]-L[p][2]*.8,L[p][2]*1.6,L[p][2]*1.6]);bx.push([S[0]-S[2]*1.05,S[1]-S[2]*1.05,S[2]*2.1,S[2]*2.1]);if(v.rF)bx.push(v.rF);
+  O.map((p,k)=>[p===v.sel?0:SY[p]||p===G.pid?1:2,-L[p][1],p,k]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).forEach(([pr,,p,k])=>{const b=l[k],[X,Y,r]=L[p],W_=b._w||(b._w=b.offsetWidth||80),H_=40,R=r*(PLN[p].rg?1.25:1),o=[[X-W_/2,Y+R+7,'c'],[X-W_/2,Y-R-H_-6,'c'],[X+R*1.2+9,Y-H_/2,'l'],[X-R*1.2-9-W_,Y-H_/2,'r']];v.lo=v.lo||{};
+    const ok=q=>{const x=clamp(q[0],gV.x0+5,Math.max(gV.x0+5,w-W_-5));if(Math.abs(x-q[0])>(q[2]==='c'?W_*.42:2)||q[1]<8||q[1]+H_>gV.y1-2)return null;return bx.some((c,i)=>i!==k&&x<c[0]+c[2]&&x+W_>c[0]&&q[1]<c[1]+c[3]&&q[1]+H_-4>c[1])?null:[x,q[1],W_,H_]};
+    let n=v.lo[p]||0,z=ok(o[n]);for(let i=0;!z&&i<4;i++){z=ok(o[i]);if(z)n=i}const vis=!!z||pr===0;if(!z)z=[clamp(o[0][0],gV.x0+5,w-W_-5),clamp(o[0][1],8,gV.y1-H_),W_,H_];v.lo[p]=n;if(vis)bx.push(z);b._a=mez(b._a??0,vis?1:0,.16);if(vis&&b._a<.02)b._a=.02;v.lx=v.lx||{};const u=v.lx[p],f=u&&v.g===0&&v.t>=1&&Math.hypot(u[0]-z[0],u[1]-z[1])<150?.2:1,X_=u?mez(u[0],z[0],f):z[0],Y_=u?mez(u[1],z[1],f):z[1];v.lx[p]=[X_,Y_];b.style.opacity=a*b._a;b.style.pointerEvents=vis?'':'none';b.style.transform=`translate(${X_.toFixed(1)}px,${Y_.toFixed(1)}px)`;b.dataset.s=o[n][2]})}
+/* marcas de la galaxia: alcance, rutas, sondas y qué estrella es cuál */
+function gal3(v,x,w,h,t,g,a0,own,me){const R=rngS(),se=S3.sel,m=Math.min(1.7,.72+v.z*.17);x.globalAlpha=a0;x.lineCap='round';
+  if(R<5&&tec('sonda')){x.beginPath();for(const s of own){let b=0;for(let i=0;i<=60;i++){const q=i*.10472,p=E3.pr([SIS[s].x+Math.cos(q)*R,0,SIS[s].y+Math.sin(q)*R]);if(p[2]){b?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]);b=1}}x.closePath()}x.fillStyle='rgba(120,230,235,.085)';x.fill('nonzero')}
+  const line=(A,B,c,d,al=.16)=>{const l=arc3(A,B,al);x.strokeStyle=c;x.setLineDash(d);x.lineWidth=1.6;tira(x,l);x.setLineDash([]);return k=>enA(l,k)};
+  /* el pie de cada estrella en el plano da la profundidad */
+  x.lineWidth=1;for(const i of sisL()){if(!gst(i)&&i!==v.gs)continue;const p=E3.pr(pS(i)),b=E3.pr([SIS[i].x,0,SIS[i].y]);if(!p[2]||!b[2]||Math.abs(p[1]-b[1])<9||p[0]<-40||p[0]>w+40)continue;x.strokeStyle='rgba(170,225,235,.38)';x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(b[0],b[1]);x.stroke();x.beginPath();x.ellipse(b[0],b[1],4*m,4*m*se,0,0,7);x.stroke()}
+  SIS.forEach((s,i)=>{if(s.c&&s.c.k==='eco'&&gst(i)>1)line(pS(i),pS(SCO),'rgba(200,160,255,.55)',[2,5])});
+  for(const s of own)if(s!==me){const p=line(pS(s),pS(me),'rgba(255,200,58,.6)',[2,6])((t*.09+(+s||0)*.31)%1);el(x,'#ffe9b0',p[0],p[1],2.4)}
+  for(const j of frS()){const c=JCO[+j.slice(1)],p=line(pS(j),pS(me),c,[2,6])(still?.5:(t*.12)%1);el(x,c,p[0],p[1],2.6)}
+  const aro=(p,r,c,l)=>{x.strokeStyle=c;x.lineWidth=l;x.beginPath();x.ellipse(p[0],p[1],r,r*se,0,0,7);x.stroke()};
+  sisL().forEach(i=>{const s=SIS[i],p=E3.pr(pS(i));if(!p[2]||p[0]<-40||p[1]<-40||p[0]>w+40||p[1]>h+40)return;const k=gst(i);if(k>1)for(let j=0;j<s.pl.length;j++){const a=j*2.4+t*.12,c=PLN[s.pl[j]],r=(8.5+j*1.8)*m;el(x,s.pl[j]===G.pid||SY[s.pl[j]]?'#ffc83a':c.ball[3],p[0]+Math.cos(a)*r,p[1]+Math.sin(a)*r*se,1.35*m)}
+    if(i===SCO&&!k)aro(p,14*m,'rgba(200,160,255,.75)',1.6);if(frJ(i)>=0)aro(p,13*m,JCO[+i.slice(1)],2.2);if(own.includes(i))aro(p,13*m,'#7fe6df',1.8);if(i===v.gs)aro(p,18*m+(still?0:Math.sin(t*3)*1.4),'#ffc83a',2.2);
+    if(galPn(i)){const u=still?.5:(t*1.1)%1;x.globalAlpha=a0*(1-u);aro(p,(12+u*20)*m,'#ffc83a',3);x.globalAlpha=a0}});
+  for(const f of GA.sh){const to=f.k==='arc'?sidOf(f.to):f.to,q=line(pS(f.fr),pS(to),'rgba(255,200,58,.85)',[4,5],.22)(clamp(f.t/f.d,0,1));x.save();x.translate(q[0],q[1]);x.rotate(q[2]+1.571);const s=f.k==='arc'?.42:.95;if(!still)el(x,'rgba(255,190,80,.8)',0,12*(f.k==='arc'?1:.6),2.4,6+Math.sin(t*30));put(f.k==='arc'?'cohete':'sonda',0,f.k==='arc'?8:6,s,x);x.restore()}
+  if(GA.tr)flo3(x,t,m,se);galLab(own,v.z,w,h,sua(g,.3,1))}
+/* la travesía de la flota: de vuestra estrella a la guarida de la Cosechadora, con una parada por mapa */
+const FL3=(()=>{const h=SIS[0];let b=null,m=-1;for(let a=0;a<6.28;a+=.05){let d=9;for(let k=.35;k<=1.01;k+=.13)for(const s of[...SIS.slice(1),...JPO])d=Math.min(d,Math.hypot(h.x+Math.cos(a)*.42*k-s.x,h.y+Math.sin(a)*.42*k-s.y));const e=Math.hypot(h.x+Math.cos(a)*.42,h.y+Math.sin(a)*.42);if(e<.86&&d>m){m=d;b=a}}return[Math.cos(b)*.42,Math.sin(b)*.42]})();
+const pF3=k=>[SIS[0].x+FL3[0]*k,hS(0)*(1-k)+.05*Math.sin(k*3.14),SIS[0].y+FL3[1]*k],kF3=()=>GA.tr?(clamp(GA.tr.se||0,0,GA.tr.len-1)+.62)/GA.tr.len:0;
+function flo3(x,t,m,se){const l=[],n=GA.tr.len,k0=kF3();for(let i=0;i<=40;i++)l.push(E3.pr(pF3(i/40)));x.lineWidth=2;x.strokeStyle='rgba(255,115,82,.34)';x.setLineDash([2,6]);tira(x,l.slice(Math.floor(k0*40)));x.setLineDash([]);x.strokeStyle='rgba(143,216,255,.85)';tira(x,l.slice(0,Math.ceil(k0*40)+1));
+  for(let i=1;i<n;i++){const p=E3.pr(pF3(i/n));x.strokeStyle=i/n<k0?'#8fd8ff':'rgba(255,170,140,.8)';x.fillStyle='#0b2026';x.lineWidth=1.6;x.beginPath();x.ellipse(p[0],p[1],3.4*m,3.4*m*Math.max(.5,se),0,0,7);x.fill();x.stroke()}
+  const f=E3.pr(pF3(1)),u=still?.5:t*1.5%1;x.strokeStyle='#ff5a3c';x.lineWidth=2;x.beginPath();x.arc(f[0],f[1],4.5*m,0,7);x.stroke();const a=x.globalAlpha;x.globalAlpha=a*(1-u);x.beginPath();x.arc(f[0],f[1],(4.5+u*9)*m,0,7);x.stroke();x.globalAlpha=a;
+  const p=E3.pr(pF3(k0)),q=E3.pr(pF3(Math.min(1,k0+.03))),d=Math.atan2(q[1]-p[1],q[0]-p[0]);for(const[i,j,s]of[[0,0,1.25],[-7,-5.5,.85],[-7,5.5,.85]]){const s_=s*m,X=p[0]+(Math.cos(d)*i-Math.sin(d)*j)*m,Y=p[1]+(Math.sin(d)*i+Math.cos(d)*j)*m;x.save();x.translate(X,Y);x.rotate(d);x.fillStyle='#ffc83a';x.strokeStyle='#0b2026';x.lineWidth=1;x.beginPath();x.moveTo(6*s_,0);x.lineTo(-4*s_,3.6*s_);x.lineTo(-2.4*s_,0);x.lineTo(-4*s_,-3.6*s_);x.closePath();x.stroke();x.fill();x.restore()}}
+/* rótulo de la flota: va el primero y los demás se apartan */
+function flLab(b,g){if(!b||!GA.tr||!e3())return[];const p=E3.pr(pF3(kF3())),W_=b._w||(b._w=b.offsetWidth||100),X=clamp(p[0]+13,gV.x0+4,innerWidth-W_-4),Y=p[1]-15,ok=p[0]>gV.x0&&p[0]<innerWidth&&p[1]>10&&p[1]<gV.y1-10;b.style.visibility=ok?'visible':'hidden';b.style.opacity=ok?clamp(g*3-2,0,1):0;b.dataset.s='l';b.style.transform=`translate(${X}px,${Y}px)`;return ok?[[X,Y,W_]]:[]}
+/* tocar la flota: la cámara va hasta ella y se abre su mapa */
+function aFlota(){const v=SYv;if(!GA.tr||VI||!v||v.fz||v.gd)return;const p=pF3(kF3());v.fz=1;v.mv=[p[0],p[2]];v.mz=15;snd(150,.8);setTimeout(()=>{if(SYv===v&&v.fz)flAbre()},still?0:1050)}
+/* dedos y ratón */
+function gesto3(v,dx,dy,X,Y,gi){if(v.fz)return;v.mz=0;if(v.g>=1&&!gi){cam3(v,last/1000);const a=E3.suelo(X-dx,Y-dy),b=E3.suelo(X,Y);v.mv=null;v.cx+=a[0]-b[0];v.cy+=a[1]-b[1];galLim();return}
+  if(v.g>=1){v.gaz-=dx*.0062;v.gel=clamp(v.gel+dy*.0048,.32,1.5)}else{v.az-=dx*.0062;v.el=clamp(v.el+dy*.0048,.10,1.5);{const n=performance.now(),d=clamp(n-(v.tg||0),8,60);v.tg=n;v.va=clamp(mez(v.va||0,-dx*6.2/d,.35),-1.5,1.5)}}}
+function dos3(v,k,da,dy,dx,X,Y,entra,suelta){if(v.fz)return;if(v.g>=1){v.gaz+=da;v.gel=clamp(v.gel+dy*.0042,.32,1.5);galZoom(k,X,Y);return}
+  v.az+=da;v.el=clamp(v.el+dy*.0042,.10,1.5);v.zs=clamp(v.zs*k,.45,6.5);if(k<1&&v.zs<.56){suelta();toGal(v.sy)}else if(k>1&&v.zs>3.6){const p=v.sel;if(p===G.pid||SY[p]&&!SY[p].al||p>=900&&frOf(p)){suelta();entra()}}}
+function zoom3(k,X,Y){const v=SYv,t=last/1000,z=clamp(v.z*k,.8,14);v.mz=0;if(k>1&&v.z*k>14){let n=-1,m=230;sisL().forEach(i=>{const o=galPos(i),d=Math.hypot(o[0]-X,o[1]-Y);if(d<m&&gst(i)>1&&SIS[i].pl.length){m=d;n=i}});if(n!==-1){v.gs=n;toSis(n);return}}
+  cam3(v,t);const a=E3.suelo(X,Y);v.mv=null;v.z=z;cam3(v,t);const b=E3.suelo(X,Y);v.cx+=a[0]-b[0];v.cy+=a[1]-b[1];galLim()}
 /* mismo tipo de mundo con otros colores, para no confundirlo con el vuestro */
 const gira=(c,a)=>{const[r,g,b]=c,Y=.299*r+.587*g+.114*b,I=.596*r-.274*g-.322*b,Q=.211*r-.523*g+.312*b,s=Math.sin(a),k=Math.cos(a),i=I*k-Q*s,q=I*s+Q*k;return[Y+.956*i+.621*q,Y-.272*i-.647*q,Y-1.106*i+1.703*q].map(z=>Math.round(clamp(z,0,255)))},JGI=[2.1,-1.7,3.6];
 /* su planeta se dibuja como el mundo en el que está, con otro mapa */
@@ -2271,7 +2377,7 @@ function sim(s){acc+=s;mudo=!!VI;try{while(acc>=.1&&!cur){acc-=.1;step(.1);logis
 function frame(ts){
   requestAnimationFrame(frame);
   const dt=Math.min(.1,(ts-last)/1000||0);last=ts;if(FLO)return;if(LL&&!llegaF(dt))return;
-  if(run&&G){if(!cur&&!LL){{const q=VI&&NET.ps.get(VI.id);sim(dt*(VI?q&&q.st?q.st.sp:1:spd))}walkers(dt)}if(zt){cam.z+=(zt-cam.z)*Math.min(1,dt*2.4);if(Math.abs(zt-cam.z)<.01)zt=0;lim()}if(!SYv||SYv.dir<0||SYv.t<.05){draw(ts,dt);tune(dt)}if(SYv)sysFrame(ts,dt);ui+=dt;if(ui>.5){ui=0;uiTop();if(VI)visUi();if(NU&&NU.v==='casa'&&NET.ps.size)netUi();if(tab&&tab!=='menu'&&tab!=='build'&&!pt.size&&!hold)uiSheet(true)}sv+=dt;if(sv>15){sv=0;(window.requestIdleCallback||(f=>setTimeout(f,60)))(save,{timeout:2000})}}
+  if(run&&G){if(!cur&&!LL){{const q=VI&&NET.ps.get(VI.id);sim(dt*(VI?q&&q.st?q.st.sp:1:spd))}walkers(dt)}if(zt){cam.z+=(zt-cam.z)*Math.min(1,dt*2.4);if(Math.abs(zt-cam.z)<.01)zt=0;lim()}if(E3&&!E3.pre&&!LL){E3.pre=1;(window.requestIdleCallback||(f=>setTimeout(f,900)))(()=>E3.prepara(),{timeout:6000})}if(!SYv||SYv.dir<0&&(!e3()||SYv.t<.3)||SYv.t<.05){draw(ts,dt);tune(dt)}if(SYv)sysFrame(ts,dt);ui+=dt;if(ui>.5){ui=0;uiTop();if(VI)visUi();if(NU&&NU.v==='casa'&&NET.ps.size)netUi();if(tab&&tab!=='menu'&&tab!=='build'&&!pt.size&&!hold)uiSheet(true)}sv+=dt;if(sv>15){sv=0;(window.requestIdleCallback||(f=>setTimeout(f,60)))(save,{timeout:2000})}}
   }
 let hold=0;$('sheet').addEventListener('pointerdown',()=>hold=1);for(const x of['pointerup','pointercancel'])addEventListener(x,()=>setTimeout(()=>hold=0,60));
 /* ---------- Portada y llegada ----------
@@ -2323,5 +2429,5 @@ mirar();setInterval(mirar,300000);document.addEventListener('visibilitychange',m
 fsUi();
 hot?.snapshot?.(()=>run?{g:VI?VI.o:saveObj()}:{});
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
-window.__v={get PR(){return PR},allana,dmDedo,dmPico,dmNo,dmTick,cIx,fIx,PU,PB,PT,pueblo,get RZ(){return RZ},set rzN(r){rzN=r},elige,vz,AT,hurt,mkE,defend,spawn,NET,netOpen,get VI(){return VI},get NU(){return NU},askVisit,exitVisit,regala,ayuda,netTick,copia,refresca,SIS,PLL,noGo,nearO,rngS,rngR,choose,chart,galPe,galEx,perk,openGal,toGal,toSis,ecoN,get GA(){return GA},PLN,TX,INC,JOBS,get SY(){return SY},openSys,closeSys,get sys(){return SYv},goTo,launch,ready,setJob,selfOK,sicken,trouble,surprise,party,LZ,farAl,pm,nextGoal,GOALS,GOALS2,flAbre,flZarpa,flFin,fundar,get FLO(){return FLO},newGame,newSeed,SZ,ENM,WAV,MT,rifts,hitNest,get foe(){return foe},WLD,ports,seaNet,flow,send,lands,cartPos,threats,LANDS,reveal,RS,WS,get FX(){return FX},get wk(){return wk},CHn:()=>CH.filter(Boolean).length,clean,saveObj,step,toScr,toMap,globe,view_:()=>[VW,VH,SD],trace,route,PR_:()=>PR,loadObj,exits,ctr,foot,mid,layPath,suggest,near,H_:()=>H,get G(){return G},H,B,T,NB,build,can,bon,sim,start,linkPath,dist,tot,pay,upCost,techOk,status,byId:()=>byId,ask:()=>cur,pick:i=>{const o=cur[2][i];cur=null;o[2]();if(!cur)nextQ()},bump:()=>ver++,popN,cam,expCost,uiAll};
+window.__v={E3,get PR(){return PR},allana,dmDedo,dmPico,dmNo,dmTick,cIx,fIx,PU,PB,PT,pueblo,get RZ(){return RZ},set rzN(r){rzN=r},elige,vz,AT,hurt,mkE,defend,spawn,NET,netOpen,get VI(){return VI},get NU(){return NU},askVisit,exitVisit,regala,ayuda,netTick,copia,refresca,SIS,PLL,noGo,nearO,rngS,rngR,choose,chart,galPe,galEx,perk,openGal,toGal,toSis,ecoN,get GA(){return GA},PLN,TX,INC,JOBS,get SY(){return SY},openSys,closeSys,get sys(){return SYv},goTo,launch,ready,setJob,selfOK,sicken,trouble,surprise,party,LZ,farAl,pm,nextGoal,GOALS,GOALS2,flAbre,flZarpa,flFin,fundar,get FLO(){return FLO},newGame,newSeed,SZ,ENM,WAV,MT,rifts,hitNest,get foe(){return foe},WLD,ports,seaNet,flow,send,lands,cartPos,threats,LANDS,reveal,RS,WS,get FX(){return FX},get wk(){return wk},CHn:()=>CH.filter(Boolean).length,clean,saveObj,step,toScr,toMap,globe,view_:()=>[VW,VH,SD],trace,route,PR_:()=>PR,loadObj,exits,ctr,foot,mid,layPath,suggest,near,H_:()=>H,get G(){return G},H,B,T,NB,build,can,bon,sim,start,linkPath,dist,tot,pay,upCost,techOk,status,byId:()=>byId,ask:()=>cur,pick:i=>{const o=cur[2][i];cur=null;o[2]();if(!cur)nextQ()},bump:()=>ver++,popN,cam,expCost,uiAll};
 }

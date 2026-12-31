@@ -45,6 +45,7 @@ Y después, abrir <http://localhost:8000>.
 | `js/pueblos.js` | Los dos pueblos: qué cambia en edificios, tecnologías, recursos y textos |
 | `js/piezas-n.js`, `js/piezas-t.js` | Posición de las piezas de cada pueblo (generado) |
 | `js/inicio.js` | Portada viva y llegada al planeta (WebGL) |
+| `js/espacio.js` | Planetas, estrellas y galaxia en 3D (WebGL 2). Lo usan Velhara y la flota |
 | `js/red.js` | Conexión entre aparatos con un código, y códigos QR |
 | `js/qr/` | Lector y generador de QR: jsQR (Apache 2.0) y qrcode-generator (MIT) |
 | `flota/` | Las travesías: Flota Errante con las naves de cada pueblo (ver abajo) |
@@ -73,7 +74,7 @@ En `js/velhara.js`, los datos están al principio:
 - `SDAT`: estrellas de la galaxia y lo que hay en cada una. `SIS` les da posición y `genPL()` genera sus planetas, siempre los mismos. No cambies el orden ni las semillas: las partidas guardadas usan esos números.
 - `GA`: lo explorado, común a todas las colonias. `galTick()` mueve las naves y el radiotelescopio.
 - `flHtml()`, `flZarpa()`, `flAbre()` y `flFin()`: el hangar, la salida, el marco con la travesía y lo que trae al acabar. `NVS`: cascos que caben en el hangar.
-- `sysFrame()` y `galDraw()`: las vistas del sistema y de la galaxia.
+- `sys3()` y `cam3()`: las vistas del sistema y de la galaxia, con una sola cámara que va del planeta a la galaxia. `sysFrame()` y `galDraw()` son la versión plana, para aparatos sin WebGL 2.
 - `obra()`: animación de las construcciones.
 - `reactor()`: calor, parada automática y fusión del reactor. `SOL`: rendimiento de las placas en cada estación.
 

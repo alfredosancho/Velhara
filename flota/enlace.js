@@ -22,7 +22,7 @@ function zarpa(tr){const c=!!tr.conv;G={v:9,df:has(DF,tr.df)?tr.df:'n',len:cl(tr
 function sumin(tr){const n=(tr.en|0)-(G.en|0);if(n<1)return;G.en=tr.en|0;G.scrap+=60*n;if(G.full){addR('f',30*n);addR('v',30*n)}save();if(scene=='map')show('map');setTimeout(()=>toast(G.full?`Llegan suministros de casa: combustible, víveres y ${60*n} de chatarra`:`Llegan suministros de casa: +${60*n} de chatarra`,3600),900)}
 const cargaN=async(l,t)=>{const e=$('nvc');e.hidden=false;const b=e.querySelector('i');b.style.width='0';e.querySelector('p').textContent=t;await nvLoad(l,k=>{b.style.width=k*100+'%'});e.hidden=true};
 const deP=p=>FLOTA_NAVES.l.filter(k=>k[0]==p),todas=()=>nvLoad(FLOTA_NAVES.l.slice());
-async function ir(tr){TR=tr;NV=tr.pu==='t'?'t':'n';document.documentElement.classList.add('emb');let j=null;if(tr.sv)try{j=chk(JSON.parse(tr.sv));if(j.tv!==tr.id)j=null}catch(e){j=null}
+async function ir(tr){TR=tr;if(Array.isArray(tr.gal)&&tr.gal.length===4&&tr.gal.every(Number.isFinite))CIE.gal=tr.gal;NV=tr.pu==='t'?'t':'n';document.documentElement.classList.add('emb');let j=null;if(tr.sv)try{j=chk(JSON.parse(tr.sv));if(j.tv!==tr.id)j=null}catch(e){j=null}
  const s=j?j.sector:0,fs=[...new Set(SEC[reg(s)].f.map(f=>NFA[f]).concat('e'))];await cargaN([...deP(NV),...fs.flatMap(deP),...FLOTA_NAVES.l.filter(k=>/estacion/.test(k)&&fs.includes(k[0]))],j?'Alcanzando a la flota':'Preparando la flota');
  last=0;requestAnimationFrame(frame);if(j){G=j;sumin(tr);resume()}else{zarpa(tr);sumin(tr)}todas()}
 function trFin(st,win,ret){const viva=st.fleet.filter(s=>!esAp(s)),col=!!st.full&&st.fleet.some(s=>s.h=='colonia');scene='title';B=null;$('hud').hidden=true;camp=null;
