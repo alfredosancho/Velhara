@@ -23,6 +23,7 @@ hogar:{n:'Vaina',d:'Hogar para 5. Bebe mucha agua y come poco.',cost:{fib:13,agu
 huerto:{n:'Frutal de coral',d:'Comida. No quiere tierra llana: rinde según el coral vivo que tenga alrededor. En la Penumbra da menos de la mitad.',cost:{fib:11}},
 pozo:{n:'Raíz bebedora',d:'Agua del subsuelo, en cualquier sitio. Junto al mar o al hielo da casi el doble.',cost:{fib:10,pie:4}},
 tala:{n:'Recolectora',d:'Fibra. Recoge lo que el coral suelta, sin cortarlo: rinde algo menos y no ensucia.',rate:7.8,pol:0},
+derribo:{n:'Deshacer montaña',d:'Arrastra por las montañas que sobran. Las raíces las abren desde el borde y dejan roca llana donde plantar edificios, con algo de piedra.'},
 cantera:{rate:4.6},mina:{rate:4.6},almacen:{n:'Despensa'},
 telar:{n:'Hilandera',d:'2 fibra dan 1 seda.'},
 turbina:{n:'Molinillo',d:'5 de energía. En colina o costa. No lleva metal.',cost:{fib:16,tel:6}},
@@ -79,6 +80,7 @@ w:[[/\bcomida\b/g,'sal'],[/\bComida\b/g,'Sal'],[/\bfibra\b/g,'arcilla'],[/\bFibr
 B:{
 nave:{n:'Nave yunque',d:'Un solo bloque tallado, con patas de forja. Bajó a plomo, que era lo previsto. Refugio y almacén.'},
 hogar:{n:'Celda',d:'Hogar tallado en piedra para 5. Gasta sal y muy poca agua.',cost:{pie:13}},
+derribo:{d:'Arrastra por las montañas que sobran. Los torek las deshacen a mano desde el borde: más deprisa, sin gastar nada y con el doble de piedra.'},
 huerto:{n:'Molino de sales',d:'Sal, de la que viven los torek. Rinde lo mismo todo el año, y más sobre roca.',cost:{pie:8},pol:.4},
 tala:{n:'Barrera',d:'Arcilla, en terreno llano. Cuanto más llano pise, mejor.',cost:{pie:7}},
 cantera:{rate:7.8,cost:{pie:7}},mina:{rate:7.6,cost:{fib:12,pie:18}},

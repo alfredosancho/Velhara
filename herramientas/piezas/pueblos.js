@@ -4,6 +4,7 @@ import * as F from './formas.js';
 import {RoundedBoxGeometry as RB} from './node_modules/three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {crudo,liso,arco,tronco,MODELS,C,seed,rnd,G,add,box,cyl,dome,ball,ring,lathe,V,tube,rod,win,door,crate,lamp,bush,pad,tiles,rock,coral,m,GLOW} from './modelos.js';
 import {semilla,yunque} from './arribo.js';
+import {picadero} from './hipico.js';
 const N_=()=>m(...GLOW.n),T_=()=>m(...GLOW.t);
 /* loma lisa de roca. pr: perfil del centro al borde */
 const vr=(x,y)=>{const f=(a,b)=>{const q=Math.sin(a*127.1+b*311.7)*43758.5453;return q-Math.floor(q)},X=Math.floor(x),Y=Math.floor(y),u=x-X,v=y-Y,k=u*u*(3-2*u),l=v*v*(3-2*v);return(f(X,Y)*(1-k)+f(X+1,Y)*k)*(1-l)+(f(X,Y+1)*(1-k)+f(X+1,Y+1)*k)*l};
@@ -28,6 +29,7 @@ const trenza=(g,x,z,r,h,n,gr,cs=['#9a8258','#b8a06c'],y=.05)=>{for(let i=0;i<n;i
 const flor=(g,x,y,z,r,c1,c2,n=6)=>{F.roseta(g,x,y,z,n,r,r*.62,[c1,c2],{sube:.55,cae:.55,nervio:'#fff3d6'});F.gajo(g,x,y,z,r*.22,r*.3,['#f0b83e','#ffe08a','#fff3c0'],{n:6,punta:0})};
 const estambre=(g,p,r=.026,b=.075)=>{tube(g,p,r,'!#8fbf62',22);const q=p[p.length-1];ball(g,b,...q,m(...GLOW.n));for(let i=0;i<5;i++){const a=i*1.257;ball(g,b*.42,q[0]+Math.cos(a)*b*.95,q[1]-b*.35,q[2]+Math.sin(a)*b*.95,'!#ffd98a')}};
 export const NAIU={
+hipico:[4,3,g=>{seed(91);F.prado(g,4,3,'#9dae68');picadero(g,'n');vaina(g,-1.18,-.94,.36,.80,RO,.1,{pu:1,n:9,cal:5});vaina(g,0,-1.0,.43,1.02,CR,.1,{pu:1,n:10,cal:5});vaina(g,1.18,-.94,.36,.80,MO,.1,{pu:1,n:9,cal:5});flor(g,-.60,.12,-.80,.15,'#f08aa4','#ffc6d4');flor(g,.60,.12,-.80,.15,'#ffd98a','#fff0c0');lamp(g,-1.76,-1.10,.6);lamp(g,1.70,-1.10,.6);bush(g,-1.72,1.26,.12);bush(g,1.72,1.26,.12);}],
 nave:[4,4,g=>{seed(5);F.prado(g,4,4,'#93a862');raices(g,0,0,.80,9,0,.3);semilla(g,1);
   /* lengua de hoja para bajar */{const s=G();g.add(s);s.position.set(0,.74,.42);F.hoja(s,0,.10,0,1.5708,1.22,.62,VC,{borde:'#e9f7b8',nervio:'#e2b566',sube:-.06,cae:1.02,pliega:.12,ancho:.30})}
   for(const[x,z,c]of[[1.62,1.10,C.teal],[1.70,.78,C.yel],[-1.62,1.12,C.red],[-1.72,.80,C.teal]])crate(g,x,z,.32,c,0,.1);for(const[x,z]of[[1.6,1.66],[-1.7,1.66],[-1.7,-1.62],[1.55,-1.66]])lamp(g,x,z,.8);for(const[x,z]of[[-.42,1.68],[.46,1.70],[1.72,-.6],[-1.74,-.5]])bush(g,x,z,.13);flor(g,0,.12,1.80,.12,'#c79ae6','#ecd6f8')}],
@@ -79,6 +81,7 @@ const casa=(g,x,z,r,h,cs,y=.1,{al=.75,pu=0,ve=3,muro=PA,nerv=6}={})=>{F.torre(g,
 const pilar=(g,x,z,r,h,y=.1,gem=1)=>{lathe(g,[[0,0],[r*1.6,0],[r*1.6,.05],[r*1.15,.10],[r,.14],[r*.8,h-.12],[r*1.15,h-.06],[r*1.3,h],[0,h]],x,y,z,CAL,28);for(let i=0;i<8;i++){const a=i*.785;tube(g,[[x+Math.cos(a)*r*1.0,y+.16,z+Math.sin(a)*r*1.0],[x+Math.cos(a)*r*.84,y+h-.14,z+Math.sin(a)*r*.84]],r*.13,'!#8287a6',4)}if(gem)F.gema(g,x,y+h,z,r*.95,r*3.6,'#ffb45e',0,0,'#ff8a34')};
 const mesa=(g,x,z,R,h,y=.1,n=48)=>{F.torre(g,R*.97,R,h,x,y,z,PA,{hil:Math.max(1,Math.round(h/.13))});add(g,new THREE.CylinderGeometry(R*.93,R*.93,.03,n),'!#767b98',x,y+h,z)};
 export const TOREK={
+hipico:[4,3,g=>{seed(92);F.enlosado(g,4,3,'#7d829c');picadero(g,'t');casa(g,-1.18,-.96,.36,.40,VDG,.1,{pu:1,ve:0});casa(g,0,-1.0,.44,.52,COB,.1,{pu:1,ve:0});casa(g,1.18,-.96,.36,.40,VDG,.1,{pu:1,ve:0});for(const x of[-.60,.60])pilar(g,x,-.86,.065,.46);lamp(g,-1.80,-1.2,.6);lamp(g,1.80,-1.2,.6);F.geoda(g,-1.74,.1,1.26,.13,6);F.geoda(g,1.74,.1,1.26,.13,6,'#c79af0','#8a6ae0')}],
 nave:[4,4,g=>{seed(5);F.enlosado(g,4,4,'#7d829c');yunque(g,1);
   /* losa bajo la quilla y escalinata */mesa(g,0,0,.92,.16);for(let i=0;i<4;i++)box(g,.86-i*.05,.10,.17,0,.09+i*.095,1.50-i*.15,CAL,.02);for(const k of[-1,1])pilar(g,k*.58,1.66,.075,.50);
   for(const[x,z,c]of[[1.68,.74,C.yel],[1.70,.40,C.teal],[-1.70,.72,C.teal],[-1.68,.38,C.red]])crate(g,x,z,.28,c,.2*x,.12);for(const k of[-1,1])pilar(g,k*1.62,-1.64,.09,.72);F.geoda(g,-1.72,.1,-.55,.17,6);F.geoda(g,1.74,.1,-.6,.15,6,'#c79af0','#8a6ae0');lamp(g,-1.76,1.76,.7);lamp(g,1.76,1.76,.7)}],
@@ -130,7 +133,7 @@ rail:[2.5,2.5,g=>{seed(31);F.enlosado(g,2.46,2.46,'#7d829c');mesa(g,-.04,.06,.86
 dron:[1,1,g=>{const y=.1;const o=add(g,new THREE.SphereGeometry(.15,28,18),'!#8c90b0',0,y+.06,0);o.scale.set(1.15,.75,1);add(g,new THREE.TorusGeometry(.155,.022,10,36),OR,0,y+.06,0,Math.PI/2);ball(g,.05,0,y+.07,.13,m('#a8f0ff','#4fd0ff'));F.cupula(g,.09,.06,0,y+.14,0,COB,{nerv:0,remate:0,filas:2,n:10});for(const k of[-1,1])for(const z of[-1,1]){rod(g,[k*.10,y+.08,z*.07],[k*.25,y+.13,z*.18],.02,CAL);add(g,new THREE.TorusGeometry(.075,.018,8,24),'!#cb6c3c',k*.27,y+.14,z*.19,Math.PI/2);add(g,new THREE.CylinderGeometry(.06,.06,.01,20),m('#ffc062','#ff9a3a'),k*.27,y+.14,z*.19)}}]};
 /* lo que falta en cada pueblo y no se hace */
 const SIN={n:['estufa','reactor','arpon'],t:['estufa','invernadero','mantas','manta']};
-const COMUN=['almacen','cantera','mina','fundicion','telar','taller','vidrieria','invernadero','estufa','plaza','jardin','escuela','turbina','solar','reactor','geo','labo','espira0','espira1','espira2','espira3','puerto','resinera','vigia','chorro','arpon','mantas','manta','bobina','canto','escudo','circuitos','teatro','banos','noria','estadio','museo','suenos','clinica','hospital','nucleo','hangar','refin','montaje','cosmo','radio','tala','pozo','farola','cohete','sonda','bote'];
+const COMUN=['almacen','cantera','mina','fundicion','telar','taller','vidrieria','invernadero','estufa','plaza','jardin','escuela','turbina','solar','reactor','geo','labo','espira0','espira1','espira2','espira3','puerto','resinera','vigia','chorro','arpon','mantas','manta','bobina','canto','escudo','circuitos','teatro','banos','noria','estadio','museo','suenos','clinica','hospital','hipico','nucleo','hangar','refin','montaje','cosmo','radio','tala','pozo','farola','cohete','sonda','bote'];
 export const PROPIOS={n:NAIU,t:TOREK};
 export const lista=p=>[...new Set([...Object.keys(PROPIOS[p]),...COMUN.filter(k=>!SIN[p].includes(k)&&MODELS[k])])];
 export const modelo=(p,n)=>{const q=PROPIOS[p][n];if(!q){const[w,h,f]=MODELS[n];return[w,h,g=>{liso(n==='hospital');try{f(g)}finally{liso(0)}}]}return[q[0],q[1],g=>{crudo(1);try{q[2](g)}finally{crudo(0)}}]};

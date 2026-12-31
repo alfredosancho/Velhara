@@ -1,0 +1,30 @@
+// Centro hípico: los unicornios (sueltos, para moverlos por el mapa) y el picadero. Cada pueblo pone sus cuadras en pueblos.js
+import * as THREE from 'three';
+import * as F from './formas.js';
+import {seed,rnd,G,add,ball,tube,rod,m} from './modelos.js';
+import {brazo} from './arribo.js';
+const TAU=Math.PI*2;
+/* capa, sombra de la capa, crines, cascos, cuerno [color, luz] */
+const PELO={'':['#fffaf2','#e6d6dc',['#ef6f9a','#f2b84a','#5fc4b8','#8f86e0'],'#d9a441',['#ffe9a8','#ffc84a']],
+  n:['#fff3f3','#efc9d6',['#d9548f','#f39ab8','#a873c8','#7fd0b0'],'#7fae5a',['#d4ffea','#6cf5cf']],
+  t:['#8b90b8','#575c84',['#c4623a','#f0a45c','#ffd08a','#c4623a'],'#d9a441',['#a8f0ff','#4fd0ff']]};
+/* d: rumbo, 0 a la derecha y girando hacia abajo. f: 0 a 3, momento del trote */
+export function unicornio(g,d,f,p=''){seed(3);const[CA,SO,CR,CS,LU]=PELO[p],s=G();g.add(s);s.rotation.y=-d*Math.PI/4;const ph=f*Math.PI/2,al=.018*Math.abs(Math.sin(ph)),o=G();s.add(o);o.position.y=al;const cs=[SO,CA],br=(q,r0,r1,c=cs,b=.10)=>brazo(o,q,r0,r1,c,0,b);
+  /* cuerpo: grupa, vientre y pecho en una sola curva */F.malla(o,28,30,(u,v)=>{const a=u*TAU,x=-.30+.60*v,w=Math.sin(Math.PI*Math.min(1,Math.max(0,v)))**.62,r=(.142+.020*Math.cos(v*TAU*1.0))*w;return[x,.435+Math.sin(a)*r*1.12+.012*Math.cos(v*TAU),Math.cos(a)*r*.92]},(u,v)=>F.mix(SO,CA,.5+.5*Math.sin(u*TAU)*.9),F.pinta(0,.12),1);
+  br([[.18,.44,0],[.29,.56,0],[.36,.70,0],[.40,.79,0]],.118,.060,[CA,CA]);br([[.375,.80,0],[.45,.775,0],[.55,.715,0]],.074,.042,[CA,CA]);ball(o,.044,.555,.712,0,'!'+SO);
+  for(const k of[-1,1]){ball(o,.017,.462,.800,k*.058,'!#1d2230');ball(o,.0065,.470,.808,k*.071,'!#ffffff');const e=add(o,new THREE.ConeGeometry(.024,.085,10),'!'+CA,.375,.885,k*.042);e.rotation.set(k*.25,0,.12);ball(o,.008,.585,.722,k*.020,'!#6a4a5a')}
+  /* ancas y hombros */for(const k of[-1,1]){const a=ball(o,.108,-.185,.425,k*.045,'!'+CA);a.scale.set(1.05,1.12,.80);const b=ball(o,.098,.180,.425,k*.045,'!'+CA);b.scale.set(1,1.15,.78)}ball(o,.034,-.285,.50,0,'!'+CR[0]);
+  /* cuerno en espiral */{const h=G();o.add(h);h.position.set(.435,.845,0);h.rotation.z=-.62;add(h,new THREE.ConeGeometry(.026,.27,16),m(...LU),0,.12,0);const q=[];for(let i=0;i<=40;i++){const t=i/40,r=.027*(1-t)+.003,a=t*TAU*4;q.push([Math.cos(a)*r,-.012+.25*t,Math.sin(a)*r])}tube(h,q,.0055,'!#c98a2e',90)}
+  /* crines y cola: mechones de colores */for(let i=0;i<9;i++){const t=i/8,x=.385-.20*t,y=.875-.33*t,k=i%2?1:-1,c=CR[i%CR.length];br([[x,y,0],[x-.065,y+.02,k*.05],[x-.10,y-.075,k*.085],[x-.075-.03*Math.sin(ph),y-.165,k*.095]],.034,.010,[c,F.mix(c,'#ffffff',.25).getStyle()],.3)}for(const k of[-1,0,1])br([[.41,.875,k*.02],[.465,.872,k*.04],[.505,.825,k*.055]],.024,.008,[CR[k+1],CR[k+1]],.3);
+  for(let i=0;i<6;i++){const c=CR[i%CR.length],z=(i-2.5)*.018,w=Math.sin(ph+i)*.025;br([[-.285,.50,z*.6],[-.40,.52,z+w*.5],[-.475,.40-.01*i,z*1.6+w],[-.455-.012*i,.235,z*2.1+w*1.4]],.032,.012,[c,F.mix(c,'#ffffff',.25).getStyle()],.3)}
+  /* patas: trote en diagonal */for(const[x,z,q]of[[.185,.070,0],[.185,-.070,Math.PI],[-.195,.074,Math.PI],[-.195,-.074,0]]){const a=ph+q,sw=Math.sin(a)*.115,li=Math.max(0,Math.cos(a))*.075,fr=x>0?1:-1,kx=x+sw*.55+(fr>0?.028:-.012)+li*.35,fx=x+sw-(li*.55),fy=.045+li-al;ball(o,.063,x,.385,z,'!'+CA);brazo(o,[[x,.385,z],[kx,.225+li*.45,z],[fx,fy+.02,z]],.062,.027,[CA,SO],0,.10);const h=add(o,new THREE.CylinderGeometry(.027,.036,.05,14),'!'+CS,fx,fy,z);h.rotation.z=-sw*1.6;for(let j=0;j<5;j++)ball(o,.016,fx+Math.cos(j*1.257)*.024,fy+.036,z+Math.sin(j*1.257)*.024,'!'+CA)}
+}
+/* pista, valla, saltos y arco de entrada. Centro en (0, .42) */
+const CZ=.42,RX=1.66,RZ=.88;
+export function picadero(g,p=''){const y=.115,AR={'':['#e6c58e','#cda468'],n:['#f3dcb4','#d9b98a'],t:['#d8c6b4','#b39c8c']}[p],PO={'':['!#fffaf0','!#fffaf0','!#cf4630'],n:['!#8fbf62','!#a8d264','!#ef7fa2'],t:['!#8287a6','!#f0b45a','!#c4623a']}[p];
+  F.malla(g,96,14,(u,v)=>{const a=u*TAU,r=1-v*.999,k=1+.012*Math.sin(a*7)+.008*Math.sin(a*13);return[Math.cos(a)*(RX-.04)*r*k,y+.012*Math.sin(v*3)+.012,CZ+Math.sin(a)*(RZ-.04)*r*k]},(u,v)=>{const t=1-v,h=Math.exp(-Math.pow((t-.68)/.17,2));return F.mix(AR[0],AR[1],h*.8).multiplyScalar(.96+.05*Math.sin(u*190+v*31)+.04*rnd())},F.pinta(0,.04,1),1);
+  /* centro de hierba o de cristal */if(p==='t')F.geoda(g,0,y,CZ,.17,9,'#8fe9ff','#c79af0');else{F.malla(g,60,8,(u,v)=>{const a=u*TAU,r=1-v*.999;return[Math.cos(a)*.66*r,y+.03+.03*Math.sin(v*1.57),CZ+Math.sin(a)*.24*r]},(u,v)=>F.col(p?'#9cc45c':'#8fb552').multiplyScalar(.85+.2*rnd()),F.pinta(1,.05,1),1);for(let i=0;i<9;i++){const a=i*.698,X=Math.cos(a)*.46,Z=CZ+Math.sin(a)*.14;for(let j=0;j<5;j++)ball(g,.022,X+Math.cos(j*1.257)*.027,y+.075,Z+Math.sin(j*1.257)*.027,['!#ff9ab8','!#ffe08a','!#c9a4ee'][i%3]);ball(g,.017,X,y+.088,Z,'!#f0a93a')}}
+  /* valla, abierta por delante */const n=26,at=i=>{const a=Math.PI/2+.17+(TAU-.34)*i/(n-1);return[Math.cos(a)*RX,Math.sin(a)*RZ+CZ]};for(let i=0;i<n;i++){const[x,z]=at(i);rod(g,[x,y-.02,z],[x,y+.24,z],p==='t'?.036:.026,PO[0]);ball(g,p==='n'?.040:.034,x,y+.255,z,i%2?PO[2]:PO[1])}for(const h of[.11,.20]){const q=[];for(let i=0;i<n;i++){const[x,z]=at(i);q.push(new THREE.Vector3(x,y+h+(p==='n'?.012*Math.sin(i*2.1):0),z))}add(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(q),150,.017,8),PO[1])}
+  /* saltos: delante y detrás */for(const z of[CZ+.56,CZ-.56]){for(const k of[-1,1]){rod(g,[0,y,z+k*.17],[0,y+.22,z+k*.17],.026,PO[0]);ball(g,.034,0,y+.235,z+k*.17,PO[2])}for(const h of[.08,.15])for(let i=0;i<6;i++)rod(g,[0,y+h,z-.17+i*.0567],[0,y+h,z-.17+(i+1)*.0567],.017,i%2?'!#ffffff':PO[2])}
+  /* arco con un cuerno */{const z=CZ+RZ;for(const k of[-1,1]){rod(g,[k*.27,y-.02,z],[k*.27,y+.42,z],.040,PO[0]);ball(g,.052,k*.27,y+.44,z,PO[2])}tube(g,[[-.27,y+.42,z],[-.15,y+.53,z],[0,y+.57,z],[.15,y+.53,z],[.27,y+.42,z]],.032,PO[1],30);const L=PELO[p][4],c=add(g,new THREE.ConeGeometry(.042,.30,16),m(...L),0,y+.74,z);const q=[];for(let i=0;i<=40;i++){const t=i/40,r=.043*(1-t)+.004,a=t*TAU*4;q.push([Math.cos(a)*r,y+.59+.28*t,z+Math.sin(a)*r])}tube(g,q,.008,'!#c98a2e',90)}
+}

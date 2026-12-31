@@ -22,7 +22,7 @@ with sync_playwright() as p:
     pg.goto(f'http://127.0.0.1:{sv.server_port}/bake.html');pg.wait_for_function('window.ready',timeout=20000)
     if sys.argv[1:]==['title']:
         pg.evaluate("one('mata0')");open('out/title.jpg','wb').write(base64.b64decode(pg.evaluate('titleImg()').split(',')[1]));os._exit(0)
-    pg.evaluate('p=>pueblo(p)',PU);car=[f'car_{g}_{d}' for g in pg.evaluate('goods') for d in range(8)]
+    pg.evaluate('p=>pueblo(p)',PU);car=[f'car_{g}_{d}' for g in pg.evaluate('goods') for d in range(8)]+[f'uni_{d}_{f}' for d in range(8) for f in range(4)]
     ns=sys.argv[1:] or pg.evaluate('p=>names(p)',PU)+car+([] if PU else [f'abrojo_{i}' for i in range(4)]+[f'costron_{i}' for i in range(8)]+[f'velo_{i}' for i in range(3)]+[f'{k}_{i}' for k in('barco','barreno','escupidor','pinzas','madrepora') for i in range(8)])
     for n in ns:
         t=time.time()

@@ -52,6 +52,7 @@ Y después, abrir <http://localhost:8000>.
 | `assets/` | Piezas, portada e iconos |
 | `herramientas/piezas/` | Modelos 3D y su conversión a imágenes |
 | `herramientas/portada/` | Mapas del planeta de la portada |
+| `herramientas/piezas/hipico.js` | Unicornios y picadero del centro hípico |
 | `herramientas/flota/` | Modelos 3D de las naves y su conversión |
 | `pruebas/partida.py` | Prueba automática básica |
 
